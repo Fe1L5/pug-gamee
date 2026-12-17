@@ -173,6 +173,11 @@
       gap: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(52, 211, 153, 0.16);
       backdrop-filter: blur(6px);
+      transition: bottom 0.18s ease;
+    }
+
+    .money-hud.shifted-for-buffs {
+      bottom: 84px;
     }
 
     .money-tag {
@@ -189,6 +194,50 @@
       color: #34d399;
       font-variant-numeric: tabular-nums;
       line-height: 1;
+    }
+
+    /* ВІДЖЕТ АКТИВНИХ ЕНЕРГЕТИКІВ У НИЖНЬОМУ ЛІВОМУ КУТКУ */
+    .energy-buffs-hud {
+      position: fixed;
+      bottom: 20px;
+      left: 28px;
+      z-index: 55;
+      display: none;
+      flex-direction: row;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .energy-buffs-hud.visible {
+      display: flex;
+    }
+
+    .energy-buff-pill {
+      background: rgba(12, 16, 23, 0.94);
+      border: 1.5px solid rgba(163, 230, 53, 0.72);
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      cursor: help;
+    }
+
+    .energy-buff-pill.green {
+      border-color: rgba(34, 197, 94, 0.78);
+    }
+
+    .energy-buff-pill.pink {
+      border-color: rgba(244, 114, 182, 0.85);
+    }
+
+    .energy-buff-timer {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffb300;
+      font-variant-numeric: tabular-nums;
     }
 
     .camera-stage {
@@ -304,6 +353,15 @@
       opacity: 1;
     }
 
+    .pug-snow-goggles {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .pug-snow-goggles.equipped {
+      opacity: 1;
+    }
+
     .pug-tracksuit {
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -323,8 +381,10 @@
     }
 
     .small-slots-row {
-      display: grid;
-      grid-template-columns: repeat(4, 56px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 320px;
       gap: 10px;
     }
 
@@ -364,8 +424,10 @@
     .center-slots-grid {
       display: grid;
       grid-template-columns: repeat(3, 92px);
-      grid-template-rows: repeat(2, 92px);
       gap: 16px;
+      max-height: 316px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .slot-medium {
@@ -537,9 +599,9 @@
       box-shadow: 0 12px 26px rgba(192, 132, 252, 0.3);
     }
 
-    .gopro-icon-broken {
-      width: 46px;
-      height: 38px;
+    .gopro-icon-broken, .glove-icon, .balaclava-icon, .tracksuit-icon, .goggles-icon, .monster-icon, .bag-icon {
+      width: 42px;
+      height: 42px;
       pointer-events: none;
     }
 
@@ -548,17 +610,10 @@
       height: 34px;
     }
 
-    .glove-icon, .balaclava-icon, .tracksuit-icon {
-      width: 40px;
-      height: 40px;
-      pointer-events: none;
-    }
-
-    /* Підказка-опис при наведенні курсором */
     .item-tooltip {
       position: fixed;
-      z-index: 50;
-      width: 280px;
+      z-index: 80;
+      width: 295px;
       background: rgba(13, 16, 22, 0.97);
       border: 1.5px solid rgba(255, 179, 0, 0.55);
       border-radius: 14px;
@@ -940,6 +995,226 @@
     }
 
     /* МОДАЛЬНЕ ВІКНО КОДІВ */
+    .inv-caption-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ach-btn {
+      width: 36px;
+      height: 36px;
+      padding: 4px;
+      flex-shrink: 0;
+      background: rgba(255, 179, 0, 0.1);
+      border: 1.5px solid rgba(255, 179, 0, 0.55);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .ach-btn:hover {
+      background: rgba(255, 179, 0, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .ach-btn svg {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ach-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.84);
+      backdrop-filter: blur(7px);
+      z-index: 67;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .ach-overlay.open {
+      display: flex;
+    }
+
+    .ach-card {
+      width: min(560px, 94vw);
+      max-height: 88vh;
+      background: #10141c;
+      border: 2px solid rgba(255, 179, 0, 0.5);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ach-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+
+    .ach-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffb300;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .ach-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9aa7b8;
+      margin-left: 10px;
+    }
+
+    .ach-close-btn {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #d6dde6;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .ach-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .ach-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ach-row.unlocked.common { border-color: rgba(156, 163, 175, 0.55); }
+    .ach-row.unlocked.rare { border-color: rgba(56, 189, 248, 0.6); background: rgba(56, 189, 248, 0.06); }
+    .ach-row.unlocked.epic { border-color: rgba(168, 85, 247, 0.7); background: rgba(168, 85, 247, 0.09); }
+
+    .ach-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1b2a3a;
+      border: 3px solid #9ca3af;
+    }
+
+    .ach-row.unlocked.rare .ach-avatar { border-color: #38bdf8; }
+    .ach-row.unlocked.epic .ach-avatar { border-color: #a855f7; box-shadow: 0 0 14px rgba(168, 85, 247, 0.55); }
+
+    .ach-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ach-row.locked .ach-avatar {
+      background: rgba(148, 163, 184, 0.14);
+      border: 3px solid rgba(148, 163, 184, 0.22);
+      font-size: 26px;
+      font-weight: 900;
+      color: rgba(203, 213, 225, 0.5);
+    }
+
+    .ach-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .ach-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #f5f7fa;
+    }
+
+    .ach-row.locked .ach-name { color: #cbd5e1; }
+
+    .ach-desc {
+      font-size: 13px;
+      color: #aab6c6;
+      line-height: 1.3;
+    }
+
+    .ach-row.locked .ach-desc { letter-spacing: 3px; color: #64748b; }
+
+    .ach-rarity {
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #9ca3af;
+    }
+
+    .ach-row.rare .ach-rarity { color: #38bdf8; }
+    .ach-row.epic .ach-rarity { color: #c084fc; }
+
+    .ach-toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px 10px 12px;
+      background: rgba(16, 20, 28, 0.97);
+      border: 2px solid #ffb300;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      transition: transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .ach-toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    .ach-toast .ach-avatar { width: 46px; height: 46px; }
+
+    .ach-toast-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffb300;
+    }
+
+    .ach-toast-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
     .codes-overlay {
       position: fixed;
       inset: 0;
@@ -1057,7 +1332,7 @@
     }
 
     .shop-card {
-      width: min(560px, 95vw);
+      width: min(580px, 95vw);
       background: #10141c;
       border: 2px solid rgba(52, 211, 153, 0.45);
       border-radius: 20px;
@@ -1115,16 +1390,16 @@
 
     .shop-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
     .shop-tab-btn {
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 11px 12px;
+      font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: #b8c2cf;
       background: rgba(255, 255, 255, 0.04);
       border: 1.5px solid rgba(255, 255, 255, 0.12);
@@ -1419,7 +1694,7 @@
     }
 
     .journey-modal-card {
-      width: min(500px, 95vw);
+      width: min(540px, 96vw);
       background: #10141c;
       border: 2px solid rgba(255, 179, 0, 0.4);
       border-radius: 18px;
@@ -1488,13 +1763,13 @@
     .route-selector {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
     }
 
     .route-option-btn {
-      padding: 8px 6px;
-      font-size: 11.5px;
+      padding: 8px 5px;
+      font-size: 11px;
       font-weight: 800;
       color: #cbd5e1;
       background: rgba(255, 255, 255, 0.04);
@@ -1517,6 +1792,7 @@
       color: #e6ecf3;
       letter-spacing: 0.4px;
       text-align: center;
+      min-height: 22px;
     }
 
     .difficulty-label span {
@@ -1526,6 +1802,12 @@
 
     .difficulty-label span.hard-diff {
       color: #ff5252;
+    }
+
+    .difficulty-label span.impossible-diff {
+      color: #ff2d6c;
+      font-weight: 900;
+      text-transform: uppercase;
     }
 
     .route-req-note {
@@ -1928,18 +2210,18 @@
             <path d="M52 145 C32 162, 28 192, 38 214 C44 224, 54 216, 56 196 Z" fill="#d8b484" />
             <path d="M108 145 C128 162, 132 192, 122 214 C116 224, 106 216, 104 196 Z" fill="#d8b484" />
 
-            <!-- Спортивний костюм -->
+            <!-- Спортивний костюм: чорний з білими полосками -->
             <g class="pug-tracksuit" id="pugTracksuit">
-              <path d="M47 132 C47 116, 113 116, 113 132 L117 224 L43 224 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.2" />
-              <line x1="80" y1="122" x2="80" y2="224" stroke="#93c5fd" stroke-width="2" />
-              <line x1="51" y1="138" x2="46" y2="216" stroke="#f8fafc" stroke-width="2.6" />
-              <line x1="109" y1="138" x2="114" y2="216" stroke="#f8fafc" stroke-width="2.6" />
-              <path d="M50 144 C31 161, 27 192, 37 214 L46 214 C41 193, 44 167, 56 152 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8" />
-              <path d="M110 144 C129 161, 133 192, 123 214 L114 214 C119 193, 116 167, 104 152 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8" />
-              <rect x="52" y="218" width="21" height="50" rx="7" fill="#1e40af" stroke="#172554" stroke-width="2" />
-              <rect x="87" y="218" width="21" height="50" rx="7" fill="#1e40af" stroke="#172554" stroke-width="2" />
-              <line x1="56" y1="224" x2="56" y2="262" stroke="#f8fafc" stroke-width="2" />
-              <line x1="104" y1="224" x2="104" y2="262" stroke="#f8fafc" stroke-width="2" />
+              <path d="M47 132 C47 116, 113 116, 113 132 L117 224 L43 224 Z" fill="#111318" stroke="#f8fafc" stroke-width="2" />
+              <line x1="80" y1="122" x2="80" y2="224" stroke="#f8fafc" stroke-width="2" />
+              <line x1="51" y1="138" x2="46" y2="216" stroke="#ffffff" stroke-width="3" />
+              <line x1="109" y1="138" x2="114" y2="216" stroke="#ffffff" stroke-width="3" />
+              <path d="M50 144 C31 161, 27 192, 37 214 L46 214 C41 193, 44 167, 56 152 Z" fill="#181b22" stroke="#f8fafc" stroke-width="1.6" />
+              <path d="M110 144 C129 161, 133 192, 123 214 L114 214 C119 193, 116 167, 104 152 Z" fill="#181b22" stroke="#f8fafc" stroke-width="1.6" />
+              <rect x="52" y="218" width="21" height="50" rx="7" fill="#111318" stroke="#f8fafc" stroke-width="1.8" />
+              <rect x="87" y="218" width="21" height="50" rx="7" fill="#111318" stroke="#f8fafc" stroke-width="1.8" />
+              <line x1="56" y1="224" x2="56" y2="262" stroke="#ffffff" stroke-width="2.4" />
+              <line x1="104" y1="224" x2="104" y2="262" stroke="#ffffff" stroke-width="2.4" />
             </g>
 
             <!-- Рукавички -->
@@ -1979,6 +2261,16 @@
               <ellipse cx="80" cy="84" rx="6.5" ry="4" fill="#0d0b0a" />
             </g>
 
+            <!-- Білі очки для сніжного скейту -->
+            <g class="pug-snow-goggles" id="pugSnowGoggles">
+              <path d="M47 67 Q80 58 113 67" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+              <rect x="52" y="62" width="25" height="14" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+              <rect x="83" y="62" width="25" height="14" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+              <rect x="55" y="64.5" width="19" height="9" rx="3" fill="#38bdf8" />
+              <rect x="86" y="64.5" width="19" height="9" rx="3" fill="#38bdf8" />
+              <line x1="77" y1="68" x2="83" y2="68" stroke="#ffffff" stroke-width="3" />
+            </g>
+
             <!-- GoPro на голові -->
             <g class="head-gopro" id="headGopro">
               <path d="M46 66 Q80 54 114 66" fill="none" stroke="#1e242d" stroke-width="5" stroke-linecap="round" />
@@ -1995,12 +2287,15 @@
           </svg>
         </div>
 
-        <div class="zone-caption">Обладнання мопса (4)</div>
+        <div class="zone-caption" id="equipZoneCaption">Обладнання мопса (4)</div>
         <div class="small-slots-row" id="smallSlotsRow"></div>
       </div>
 
       <div class="center-grid-zone">
-        <div class="zone-caption">Інвентар (6)</div>
+        <div class="inv-caption-row">
+          <button class="ach-btn" id="achBtn" type="button" title="Досягнення" aria-label="Досягнення"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M14 3 L22 22 L30 22 L24 3 Z" fill="#dc2626"/><path d="M34 3 L26 22 L18 22 L24 3 Z" fill="#2563eb"/><circle cx="24" cy="31" r="13" fill="#fbbf24" stroke="#b45309" stroke-width="2.2"/><circle cx="24" cy="31" r="9" fill="none" stroke="#f59e0b" stroke-width="1.6"/><path d="M24 24.5 L26.2 29 L31 29.6 L27.5 33 L28.4 37.8 L24 35.4 L19.6 37.8 L20.5 33 L17 29.6 L21.8 29 Z" fill="#fff7ed" stroke="#b45309" stroke-width="0.8" stroke-linejoin="round"/></svg></button>
+          <div class="zone-caption" id="invZoneCaption">Інвентар (6) · Клік по енергетику — випити</div>
+        </div>
         <div class="center-slots-grid" id="centerSlotsGrid"></div>
       </div>
 
@@ -2024,7 +2319,10 @@
     </div>
   </section>
 
-  <!-- МОДАЛЬНЕ ВІКНО РЕЄСТРАЦІЇ (НІК + ПАРОЛЬ) -->
+  <!-- ГЛОБАЛЬНИЙ ВІДЖЕТ АКТИВНИХ ЕНЕРГЕТИКІВ -->
+  <div class="energy-buffs-hud" id="energyBuffsHud"></div>
+
+  <!-- МОДАЛЬНЕ ВІКНО РЕЄСТРАЦІЇ -->
   <div class="reg-overlay" id="regOverlay">
     <div class="reg-card">
       <div class="reg-header">
@@ -2056,7 +2354,6 @@
         <button class="mp-choice-btn" id="mpJoinTabBtn" type="button">Увійти по коду</button>
       </div>
 
-      <!-- ПАНЕЛЬ СТВОРЕННЯ ЛОБІ -->
       <div class="mp-panel" id="mpCreatePanel">
         <div class="mp-code-box">
           <div>
@@ -2082,7 +2379,6 @@
         </div>
       </div>
 
-      <!-- ПАНЕЛЬ ВХОДУ ПО КОДУ -->
       <div class="mp-panel" id="mpJoinPanel" style="display:none;">
         <div class="mp-code-label">Введи код лобі (наприклад, код свого створеного лобі):</div>
         <div class="mp-join-row">
@@ -2090,7 +2386,7 @@
           <button class="mp-mini-btn" id="mpCheckJoinBtn" type="button">Увійти</button>
         </div>
         <div style="font-size:12px; color:#94a3b8; line-height:1.35;">
-          Якщо обраний у лобі транспорт не відкритий у тебе (немає потрібного спорядження або підписників), увійти в лобі не вийде.
+          Якщо обраний у лобі транспорт не відкритий у тебе (немає потрібного спорядження), увійти в лобі не вийде.
         </div>
       </div>
 
@@ -2114,6 +2410,27 @@
     </div>
   </div>
 
+  <!-- ДОСЯГНЕННЯ -->
+  <div class="ach-overlay" id="achOverlay">
+    <div class="ach-card">
+      <div class="ach-header">
+        <div style="display:flex;align-items:baseline;">
+          <div class="ach-title">Досягнення</div>
+          <div class="ach-count" id="achCount"></div>
+        </div>
+        <button class="ach-close-btn" id="closeAchBtn" type="button">Закрити</button>
+      </div>
+      <div class="ach-list" id="achList"></div>
+    </div>
+  </div>
+  <div class="ach-toast" id="achToast">
+    <div class="ach-avatar" id="achToastAvatar"></div>
+    <div>
+      <div class="ach-toast-label">Нове досягнення!</div>
+      <div class="ach-toast-name" id="achToastName"></div>
+    </div>
+  </div>
+
   <!-- МАГАЗИН + СВИНКА ХРЯК -->
   <div class="shop-overlay" id="shopOverlay">
     <div class="shop-card">
@@ -2128,6 +2445,7 @@
       <div class="shop-tabs">
         <button class="shop-tab-btn active" data-tab="gear" type="button">Спорядження</button>
         <button class="shop-tab-btn" data-tab="cameras" type="button">Камери</button>
+        <button class="shop-tab-btn" data-tab="energy" type="button">Енергетики</button>
       </div>
 
       <div class="shop-items-list" id="shopItemsList"></div>
@@ -2147,7 +2465,7 @@
           <span class="khryak-name-tag">Хряк</span>
         </div>
         <div class="khryak-speech-bubble" id="khryakSpeech">
-          Хрю! Електричка плоска, а Сапсан загострений і летить 250 км/год! Відео на електричці дає x1.5, на тепловозі — x2, а на Сапсані — x2.5.
+          Хрю! Білі очки для сніжного скейту за $250 відкривають Сапсан, а після проходження Сапсану відкриється Літак!
         </div>
       </div>
     </div>
@@ -2188,7 +2506,7 @@
           <span class="tt-chance-pill" id="ttChancePill">Шанс: 55%</span>
         </div>
         <div class="tt-footage-hint">
-          Перемісти GoPro в обладнання мопса, увімкни запис (<b>G</b>) і протримайся 90 с. Відео з <b>електрички</b> дає <b>x1.5</b>, з <b>тепловозу</b> — <b>x2</b>, а з <b>Сапсану</b> — <b>x2.5</b> до грошей!
+          Перемісти GoPro в обладнання мопса, увімкни запис (<b>G</b>) і протримайся 90 с. Рожевий Monster дає <b>x2 грошей</b>, зелений і Рожевий — <b>x2 удачі (шанс зальоту)</b> на 3 хв.
         </div>
       </div>
 
@@ -2215,6 +2533,7 @@
           <button class="route-option-btn active" id="routeElectricBtn" type="button">Електричка<br/>85 км/год</button>
           <button class="route-option-btn" id="routeDieselCoalBtn" type="button">Тепловоз<br/>110 км/год</button>
           <button class="route-option-btn" id="routeSapsanBtn" type="button">Сапсан<br/>250 км/год</button>
+          <button class="route-option-btn" id="routePlaneBtn" type="button">Літак<br/>550 км/год</button>
         </div>
 
         <div class="difficulty-label" id="journeyDifficultyLabel">Складність: <span>Легка · 85 км/год</span></div>
@@ -2282,21 +2601,30 @@
   <script>
     const TOTAL_RIDE_DURATION = 90;
     const ACCEL_DURATION = 10;
+    const PLANE_TAKEOFF_SEC = 12;
+    const PLANE_MAX_SPEED_KMH = 550;
     const SAPSAN_MAX_SPEED_KMH = 250;
-    const SAPSAN_REQUIRED_FOLLOWERS = 2000;
     const DIESEL_COAL_MAX_SPEED_KMH = 110;
     const ELECTRIC_MAX_SPEED_KMH = 85;
     const TRAIN_MAX_SPEED_KMH = 50;
+    const MENU_TRAIN_SPEED_KMH = 42;
     const INITIAL_GRIP_PCT = 50;
     const MAX_LOBBY_PLAYERS = 4;
+    const ENERGY_BUFF_DURATION_SEC = 180;
+    const BASE_INVENTORY_SLOTS = 6;
+    const BASE_EQUIPMENT_SLOTS = 4;
+    const BACKPACK_BONUS_SLOTS = 6;
+    const BAG_BONUS_SLOTS = 4;
     const CAMERA_ITEMS = ["gopro", "gopro_clean", "gopro_pro"];
     const GLOVE_ITEMS = ["gloves", "gloves_grip"];
-    const STORAGE_ACTIVE_USER_KEY = "mops_zaceper_active_user_v2";
-    const STORAGE_PROFILES_KEY = "mops_zaceper_profiles_v2";
-    const STORAGE_LOBBIES_KEY = "mops_zaceper_lobbies_v1";
-    const MP_CHANNEL_NAME = "mops_zaceper_mp_channel_v1";
+    const ENERGY_ITEMS = ["monster_classic", "monster_green", "monster_pink"];
+    const STORAGE_ACTIVE_USER_KEY = "mops_zaceper_active_user_v3";
+    const STORAGE_PROFILES_KEY = "mops_zaceper_profiles_v3";
+    const STORAGE_LOBBIES_KEY = "mops_zaceper_lobbies_v2";
+    const MP_CHANNEL_NAME = "mops_zaceper_mp_channel_v2";
 
     function getRouteMaxSpeed(mode = state.routeMode) {
+      if (mode === "plane") return PLANE_MAX_SPEED_KMH;
       if (mode === "sapsan") return SAPSAN_MAX_SPEED_KMH;
       if (mode === "diesel_coal") return DIESEL_COAL_MAX_SPEED_KMH;
       if (mode === "electric") return ELECTRIC_MAX_SPEED_KMH;
@@ -2304,6 +2632,7 @@
     }
 
     function getRouteName(mode) {
+      if (mode === "plane") return "Літак (550 км/год)";
       if (mode === "sapsan") return "Сапсан (250 км/год)";
       if (mode === "diesel_coal") return "Тепловоз (110 км/год)";
       if (mode === "electric") return "Електричка (85 км/год)";
@@ -2313,6 +2642,9 @@
     const state = {
       screen: "menu",
       routeMode: "electric",
+      sapsanCompleted: false,
+      achievements: {},
+      energyDrunk: 0,
       username: "",
       password: "",
       money: 25,
@@ -2326,6 +2658,11 @@
       usedCodes: [],
       inventorySlots: ["gopro", null, null, null, null, null],
       equipmentSlots: [null, null, null, null],
+      energyBuffs: {
+        classicSec: 0,
+        greenSec: 0,
+        pinkSec: 0
+      },
       owned: {
         gopro: true,
         gopro_clean: false,
@@ -2333,7 +2670,10 @@
         gloves: false,
         gloves_grip: false,
         balaclava: false,
-        tracksuit: false
+        tracksuit: false,
+        snow_goggles: false,
+        backpack: false,
+        bag: false
       },
       equipped: {
         head: false,
@@ -2342,14 +2682,15 @@
         gloves: false,
         glovesGrip: false,
         balaclava: false,
-        tracksuit: false
+        tracksuit: false,
+        snowGoggles: false
       },
       multiplayer: {
         activeRide: false,
-        mode: "create", // "create" | "join"
+        mode: "create",
         lobbyCode: "",
         lobbyRoute: "electric",
-        players: [], // масив нікнеймів (макс 4)
+        players: [],
         started: false
       },
       ride: {
@@ -2362,6 +2703,53 @@
         lastOutcome: "win"
       }
     };
+
+    function getMaxInventorySlots() {
+      return BASE_INVENTORY_SLOTS + (state.owned.backpack ? BACKPACK_BONUS_SLOTS : 0);
+    }
+
+    function getMaxEquipmentSlots() {
+      return BASE_EQUIPMENT_SLOTS + (state.owned.bag ? BAG_BONUS_SLOTS : 0);
+    }
+
+    function normalizeSlotArraysToCapacity() {
+      const targetInv = getMaxInventorySlots();
+      const targetEq = getMaxEquipmentSlots();
+
+      if (!Array.isArray(state.inventorySlots)) {
+        state.inventorySlots = [];
+      }
+      if (state.inventorySlots.length < targetInv) {
+        while (state.inventorySlots.length < targetInv) {
+          state.inventorySlots.push(null);
+        }
+      } else if (state.inventorySlots.length > targetInv) {
+        const overflow = state.inventorySlots.splice(targetInv);
+        overflow.forEach((itemId) => {
+          if (itemId) {
+            const emptyIdx = state.inventorySlots.findIndex((s) => s === null);
+            if (emptyIdx !== -1) state.inventorySlots[emptyIdx] = itemId;
+          }
+        });
+      }
+
+      if (!Array.isArray(state.equipmentSlots)) {
+        state.equipmentSlots = [];
+      }
+      if (state.equipmentSlots.length < targetEq) {
+        while (state.equipmentSlots.length < targetEq) {
+          state.equipmentSlots.push(null);
+        }
+      } else if (state.equipmentSlots.length > targetEq) {
+        const overflowEq = state.equipmentSlots.splice(targetEq);
+        overflowEq.forEach((itemId) => {
+          if (itemId) {
+            const emptyInv = state.inventorySlots.findIndex((s) => s === null);
+            if (emptyInv !== -1) state.inventorySlots[emptyInv] = itemId;
+          }
+        });
+      }
+    }
 
     const mpChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(MP_CHANNEL_NAME) : null;
 
@@ -2412,7 +2800,10 @@
     function serializeProgressSnapshot() {
       return {
         password: state.password || "",
-        routeMode: state.routeMode,
+        routeMode: state.routeMode === "plane" ? "electric" : state.routeMode,
+        sapsanCompleted: Boolean(state.sapsanCompleted),
+        achievements: { ...state.achievements },
+        energyDrunk: state.energyDrunk,
         money: state.money,
         followers: state.followers,
         clipsRecorded: state.clipsRecorded,
@@ -2423,6 +2814,7 @@
         usedCodes: [...state.usedCodes],
         inventorySlots: [...state.inventorySlots],
         equipmentSlots: [...state.equipmentSlots],
+        energyBuffs: { ...state.energyBuffs },
         owned: { ...state.owned },
         equipped: { ...state.equipped }
       };
@@ -2432,7 +2824,10 @@
       state.username = nick;
       state.password = (snap && snap.password) || "";
       if (!snap) return;
-      state.routeMode = snap.routeMode || "electric";
+      state.routeMode = snap.routeMode === "dimension4" ? "electric" : (snap.routeMode || "electric");
+      state.sapsanCompleted = Boolean(snap.sapsanCompleted);
+      state.achievements = (snap.achievements && typeof snap.achievements === "object") ? { ...snap.achievements } : {};
+      state.energyDrunk = typeof snap.energyDrunk === "number" ? snap.energyDrunk : 0;
       state.money = typeof snap.money === "number" ? snap.money : 25;
       state.followers = typeof snap.followers === "number" ? snap.followers : 0;
       state.clipsRecorded = typeof snap.clipsRecorded === "number" ? snap.clipsRecorded : 0;
@@ -2441,12 +2836,6 @@
       state.recordedCameraTier = snap.recordedCameraTier || "broken";
       state.recordedRouteMode = snap.recordedRouteMode || "train";
       state.usedCodes = Array.isArray(snap.usedCodes) ? [...snap.usedCodes] : [];
-      state.inventorySlots = Array.isArray(snap.inventorySlots) && snap.inventorySlots.length === 6
-        ? [...snap.inventorySlots]
-        : ["gopro", null, null, null, null, null];
-      state.equipmentSlots = Array.isArray(snap.equipmentSlots) && snap.equipmentSlots.length === 4
-        ? [...snap.equipmentSlots]
-        : [null, null, null, null];
       state.owned = {
         gopro: true,
         gopro_clean: false,
@@ -2455,7 +2844,23 @@
         gloves_grip: false,
         balaclava: false,
         tracksuit: false,
+        snow_goggles: false,
+        backpack: false,
+        bag: false,
         ...(snap.owned || {})
+      };
+      state.inventorySlots = Array.isArray(snap.inventorySlots) && snap.inventorySlots.length >= BASE_INVENTORY_SLOTS
+        ? [...snap.inventorySlots]
+        : ["gopro", null, null, null, null, null];
+      state.equipmentSlots = Array.isArray(snap.equipmentSlots) && snap.equipmentSlots.length >= BASE_EQUIPMENT_SLOTS
+        ? [...snap.equipmentSlots]
+        : [null, null, null, null];
+      normalizeSlotArraysToCapacity();
+      state.inventorySlots = state.inventorySlots.map((it) => (it === "monster_yellow" ? null : it));
+      state.energyBuffs = {
+        classicSec: (snap.energyBuffs && typeof snap.energyBuffs.classicSec === "number") ? snap.energyBuffs.classicSec : 0,
+        greenSec: (snap.energyBuffs && typeof snap.energyBuffs.greenSec === "number") ? snap.energyBuffs.greenSec : 0,
+        pinkSec: (snap.energyBuffs && typeof snap.energyBuffs.pinkSec === "number") ? snap.energyBuffs.pinkSec : 0
       };
       state.equipped = {
         head: false,
@@ -2465,6 +2870,7 @@
         glovesGrip: false,
         balaclava: false,
         tracksuit: false,
+        snowGoggles: false,
         ...(snap.equipped || {})
       };
       syncEquippedFlags();
@@ -2517,6 +2923,8 @@
     function resetFullGame() {
       const keepNick = state.username;
       const keepPass = state.password;
+      state.routeMode = "electric";
+      state.sapsanCompleted = false;
       state.money = 25;
       state.followers = 0;
       state.clipsRecorded = 0;
@@ -2528,6 +2936,11 @@
       state.usedCodes = [];
       state.inventorySlots = ["gopro", null, null, null, null, null];
       state.equipmentSlots = [null, null, null, null];
+      state.energyBuffs = {
+        classicSec: 0,
+        greenSec: 0,
+        pinkSec: 0
+      };
       state.owned = {
         gopro: true,
         gopro_clean: false,
@@ -2535,7 +2948,10 @@
         gloves: false,
         gloves_grip: false,
         balaclava: false,
-        tracksuit: false
+        tracksuit: false,
+        snow_goggles: false,
+        backpack: false,
+        bag: false
       };
       state.equipped = {
         head: false,
@@ -2544,7 +2960,8 @@
         gloves: false,
         glovesGrip: false,
         balaclava: false,
-        tracksuit: false
+        tracksuit: false,
+        snowGoggles: false
       };
       state.multiplayer.activeRide = false;
       state.multiplayer.started = false;
@@ -2563,12 +2980,14 @@
       codesOverlay.classList.remove("open");
       regOverlay.classList.remove("open");
       mpOverlay.classList.remove("open");
+      achOverlay.classList.remove("open");
       if (keepNick) {
         state.username = keepNick;
         state.password = keepPass;
         saveRegisteredProgress();
       }
       renderSlots();
+      syncEnergyBuffsHUD();
     }
 
     // ==================== ЗВУКОВИЙ РУШІЙ ПОТЯГА ====================
@@ -2694,30 +3113,30 @@
         });
       }
 
-      update(dt, speedKmh, slipActive) {
+      update(dt, speedKmh, slipActive, isAirborne = false) {
         if (!this.ctx) return;
         const isMoving = speedKmh > 1.5;
         const activeEngine = this.running || isMoving;
         if (!activeEngine) return;
 
         if (this.masterGain && !this.running && isMoving) {
-          this.masterGain.gain.setTargetAtTime(0.45, this.ctx.currentTime, 0.25);
+          this.masterGain.gain.setTargetAtTime(0.32, this.ctx.currentTime, 0.25);
         }
 
-        const norm = Math.min(1, Math.max(0, speedKmh / SAPSAN_MAX_SPEED_KMH));
+        const norm = Math.min(1, Math.max(0, speedKmh / PLANE_MAX_SPEED_KMH));
         const windBoost = slipActive ? 1.5 : 1.0;
 
-        this.windFilter.frequency.setTargetAtTime(190 + norm * 1100 * windBoost, this.ctx.currentTime, 0.08);
-        this.windGain.gain.setTargetAtTime(Math.min(0.62, (0.025 + norm * 0.42) * windBoost), this.ctx.currentTime, 0.08);
+        this.windFilter.frequency.setTargetAtTime(220 + norm * 1250 * windBoost, this.ctx.currentTime, 0.08);
+        this.windGain.gain.setTargetAtTime(Math.min(0.66, (0.03 + norm * 0.45) * windBoost), this.ctx.currentTime, 0.08);
 
-        const moveFactor = isMoving ? (0.35 + norm * 0.65) : 0.0;
-        this.engineOsc.frequency.setTargetAtTime(36 + norm * 42, this.ctx.currentTime, 0.12);
-        this.engineGain.gain.setTargetAtTime(0.24 * moveFactor, this.ctx.currentTime, 0.12);
+        const moveFactor = isMoving ? (0.42 + norm * 0.58) : 0.0;
+        this.engineOsc.frequency.setTargetAtTime((isAirborne ? 62 : 36) + norm * 52, this.ctx.currentTime, 0.12);
+        this.engineGain.gain.setTargetAtTime(0.26 * moveFactor, this.ctx.currentTime, 0.12);
 
-        this.engineSubOsc.frequency.setTargetAtTime(22 + norm * 20, this.ctx.currentTime, 0.12);
-        this.engineSubGain.gain.setTargetAtTime(0.28 * moveFactor, this.ctx.currentTime, 0.12);
+        this.engineSubOsc.frequency.setTargetAtTime((isAirborne ? 34 : 22) + norm * 24, this.ctx.currentTime, 0.12);
+        this.engineSubGain.gain.setTargetAtTime(0.3 * moveFactor, this.ctx.currentTime, 0.12);
 
-        if (isMoving) {
+        if (isMoving && !isAirborne) {
           const interval = Math.max(0.11, 1.25 - norm * 1.08);
           this.clackTimer += dt;
           if (this.clackTimer >= interval) {
@@ -2730,7 +3149,19 @@
 
     const trainAudio = new TrainAudioEngine();
 
-    // ==================== КАТАЛОГ ПРЕДМЕТІВ ====================
+    // ==================== КАТАЛОГ ПРЕДМЕТІВ ТА ЕНЕРГЕТИКІВ ====================
+    function makeMonsterCanSvg(accentColor, stripeColor, labelText) {
+      return `
+        <svg class="monster-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="6" width="20" height="5" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+          <rect x="12" y="11" width="24" height="31" rx="6" fill="#0f172a" stroke="${accentColor}" stroke-width="2.2" />
+          <rect x="13.5" y="15" width="21" height="4" fill="${stripeColor}" opacity="0.85" />
+          <path d="M18 22 L21 34 M24 21 L24 35 M30 22 L27 34" stroke="${accentColor}" stroke-width="2.6" stroke-linecap="round" />
+          <text x="24" y="40" text-anchor="middle" font-size="6.5" font-weight="900" fill="${accentColor}">${labelText}</text>
+        </svg>
+      `;
+    }
+
     const itemsCatalog = {
       gopro: {
         id: "gopro",
@@ -2790,16 +3221,30 @@
             <circle cx="27.5" cy="24.5" r="1.6" fill="#141110" />
           </svg>`
       },
+      snow_goggles: {
+        id: "snow_goggles",
+        title: "Очки для сніжного скейту",
+        desc: "Білі очки за $250. Потрібні та вдягнуті, щоб розблокувати Сапсан (250 км/год).",
+        iconHtml: `
+          <svg class="goggles-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 21 Q24 14 42 21" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="8" y="17" width="14" height="11" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+            <rect x="26" y="17" width="14" height="11" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+            <rect x="10.5" y="19.5" width="9" height="6" rx="2" fill="#38bdf8" />
+            <rect x="28.5" y="19.5" width="9" height="6" rx="2" fill="#38bdf8" />
+            <line x1="22" y1="22.5" x2="26" y2="22.5" stroke="#ffffff" stroke-width="2.5" />
+          </svg>`
+      },
       tracksuit: {
         id: "tracksuit",
         title: "Спортивний костюм",
-        desc: "Потрібен та вдягнутий для виїзду на тепловоз (110 км/год) та загострений Сапсан (250 км/год, від 2000 підписників). Відео з Сапсану дає x2.5.",
+        desc: "Чорний спортивний костюм з білими полосками. Потрібен та вдягнутий для тепловозу (110 км/год) та Сапсану (250 км/год).",
         iconHtml: `
           <svg class="tracksuit-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 12 L34 12 L37 28 L31 28 L31 42 L17 42 L17 28 L11 28 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2" />
-            <line x1="24" y1="12" x2="24" y2="42" stroke="#dbeafe" stroke-width="1.8" />
-            <line x1="15" y1="14" x2="13" y2="27" stroke="#ffffff" stroke-width="1.8" />
-            <line x1="33" y1="14" x2="35" y2="27" stroke="#ffffff" stroke-width="1.8" />
+            <path d="M14 12 L34 12 L37 28 L31 28 L31 42 L17 42 L17 28 L11 28 Z" fill="#111318" stroke="#f8fafc" stroke-width="2" />
+            <line x1="24" y1="12" x2="24" y2="42" stroke="#f8fafc" stroke-width="1.6" />
+            <line x1="15.5" y1="13.5" x2="13" y2="27" stroke="#ffffff" stroke-width="2.2" />
+            <line x1="32.5" y1="13.5" x2="35" y2="27" stroke="#ffffff" stroke-width="2.2" />
           </svg>`
       },
       gloves: {
@@ -2824,8 +3269,288 @@
             <rect x="21" y="7" width="6" height="14" rx="3" fill="#fbbf24" stroke="#78350f" stroke-width="2" />
             <rect x="29" y="9" width="5.5" height="12" rx="2.8" fill="#fbbf24" stroke="#78350f" stroke-width="2" />
           </svg>`
+      },
+      backpack: {
+        id: "backpack",
+        title: "Рюкзак",
+        desc: "Додає +6 додаткових слотів в інвентар (разом 12 слотів замість 6).",
+        iconHtml: `
+          <svg class="bag-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 15 C17 9, 31 9, 31 15" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" />
+            <rect x="12" y="15" width="24" height="25" rx="7" fill="#d97706" stroke="#78350f" stroke-width="2.2" />
+            <rect x="16" y="25" width="16" height="11" rx="3.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.8" />
+            <line x1="16" y1="21" x2="32" y2="21" stroke="#fde68a" stroke-width="2" />
+          </svg>`
+      },
+      bag: {
+        id: "bag",
+        title: "Сумка",
+        desc: "Додає +4 додаткових слоти до екіпіровки мопса (разом 8 слотів замість 4).",
+        iconHtml: `
+          <svg class="bag-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 17 C16 8, 32 8, 32 17" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" />
+            <rect x="10" y="17" width="28" height="22" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.2" />
+            <rect x="19" y="25" width="10" height="7" rx="2" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.5" />
+          </svg>`
+      },
+      monster_classic: {
+        id: "monster_classic",
+        title: "Класичний Monster",
+        desc: "Дає на 3 хв +5% до сили тапа Пробілом. Баф не стакається, але повторне вживання продовжує час на +3 хв.",
+        iconHtml: makeMonsterCanSvg("#a3e635", "#65a30d", "M")
+      },
+      monster_green: {
+        id: "monster_green",
+        title: "Зелений Monster",
+        desc: "Дає на 3 хв x2 до удачі (шанс зальоту відео). Баф не стакається, але повторне вживання продовжує час на +3 хв.",
+        iconHtml: makeMonsterCanSvg("#22c55e", "#16a34a", "x2★")
+      },
+      monster_pink: {
+        id: "monster_pink",
+        title: "Рожевий Monster",
+        desc: "Дає на 3 хв усі бафи інших монстрів: +5% до Пробілу, x2 до грошей за відео та x2 до удачі зальоту. Баф не стакається, але час продовжується на +3 хв.",
+        iconHtml: makeMonsterCanSvg("#f472b6", "#ec4899", "ALL")
       }
     };
+
+    const activeBuffMeta = {
+      classic: {
+        cls: "",
+        key: "classicSec",
+        icon: makeMonsterCanSvg("#a3e635", "#65a30d", "M"),
+        title: "Класичний Monster",
+        desc: "Діє баф +5% до сили тапа Пробілом. Баф не стакається — повторне вживання лише продовжує час."
+      },
+      green: {
+        cls: "green",
+        key: "greenSec",
+        icon: makeMonsterCanSvg("#22c55e", "#16a34a", "x2★"),
+        title: "Зелений Monster",
+        desc: "Діє баф x2 до удачі (шанс зальоту відео). Баф не стакається — повторне вживання лише продовжує час."
+      },
+      pink: {
+        cls: "pink",
+        key: "pinkSec",
+        icon: makeMonsterCanSvg("#f472b6", "#ec4899", "ALL"),
+        title: "Рожевий Monster",
+        desc: "Діють усі бафи інших монстрів: +5% до Пробілу, x2 до грошей за відео та x2 до удачі зальоту. Баф не стакається — повторне вживання лише продовжує час."
+      }
+    };
+
+    function formatBuffCountdown(sec) {
+      const total = Math.max(0, Math.ceil(sec));
+      const mins = Math.floor(total / 60);
+      const rem = total % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function showActiveBuffTooltip(event, buffType) {
+      const meta = activeBuffMeta[buffType];
+      if (!meta) return;
+      tooltipTitle.textContent = meta.title;
+      tooltipDesc.textContent = meta.desc;
+      tooltipActionHint.textContent = "Активний ефект · Час іде в реальному часі";
+      positionTooltip(event.clientX, event.clientY);
+      itemTooltip.classList.add("visible");
+    }
+
+    function syncEnergyBuffsHUD() {
+      const hud = document.getElementById("energyBuffsHud");
+      if (!hud) return;
+      const activeList = [];
+      ["classic", "green", "pink"].forEach((type) => {
+        const meta = activeBuffMeta[type];
+        const sec = state.energyBuffs[meta.key];
+        if (sec > 0) {
+          activeList.push({ type, meta, sec });
+        }
+      });
+
+      if (activeList.length === 0) {
+        hud.classList.remove("visible");
+        hud.innerHTML = "";
+        moneyBalanceVal.parentElement?.classList.remove("shifted-for-buffs");
+        return;
+      }
+
+      hud.classList.add("visible");
+      moneyBalanceVal.parentElement?.classList.add("shifted-for-buffs");
+      hud.innerHTML = activeList.map(({ type, meta, sec }) => `
+        <div class="energy-buff-pill ${meta.cls}" data-buff-type="${type}">
+          <div style="width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0;pointer-events:none;">
+            ${meta.icon.replace('class="monster-icon"', 'style="width:24px;height:24px;"')}
+          </div>
+          <div class="energy-buff-timer" style="pointer-events:none;">${formatBuffCountdown(sec)}</div>
+        </div>
+      `).join("");
+
+      hud.querySelectorAll(".energy-buff-pill").forEach((pill) => {
+        const bType = pill.dataset.buffType;
+        pill.addEventListener("mouseenter", (e) => showActiveBuffTooltip(e, bType));
+        pill.addEventListener("mousemove", (e) => {
+          if (itemTooltip.classList.contains("visible")) {
+            positionTooltip(e.clientX, e.clientY);
+          }
+        });
+        pill.addEventListener("mouseleave", hideHoverTooltip);
+      });
+    }
+
+    const achOverlay = document.getElementById("achOverlay");
+    const achBtn = document.getElementById("achBtn");
+    const closeAchBtn = document.getElementById("closeAchBtn");
+    const achList = document.getElementById("achList");
+    const achCount = document.getElementById("achCount");
+    const achToast = document.getElementById("achToast");
+    const achToastAvatar = document.getElementById("achToastAvatar");
+    const achToastName = document.getElementById("achToastName");
+    let achToastTimer = null;
+
+    const ACH_RARITY_LABEL = { common: "Звичайна", rare: "Рідкісна", epic: "Епічна" };
+    const ACH_SVG_OPEN = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">';
+    const ACHIEVEMENTS = [
+      {
+        id: "first_hitch",
+        title: "Начинаючий",
+        desc: "Первий зацеп",
+        rarity: "common",
+        route: "train",
+        icon: ACH_SVG_OPEN + '<rect x="3" y="30" width="42" height="3" fill="#64748b"/><rect x="4" y="16" width="26" height="14" rx="2" fill="#2563eb"/><rect x="7" y="19" width="5" height="5" fill="#bae6fd"/><rect x="14" y="19" width="5" height="5" fill="#bae6fd"/><rect x="21" y="19" width="5" height="5" fill="#bae6fd"/><rect x="31" y="20" width="13" height="10" rx="2" fill="#dc2626"/><rect x="35" y="22" width="5" height="4" fill="#bae6fd"/><rect x="36" y="14" width="4" height="7" fill="#374151"/><circle cx="10" cy="32" r="2.6" fill="#374151"/><circle cx="24" cy="32" r="2.6" fill="#374151"/><circle cx="38" cy="32" r="2.6" fill="#374151"/></svg>'
+      },
+      {
+        id: "electric_panel",
+        title: "Електрощиток",
+        desc: "Дзи дзип дзиии",
+        rarity: "common",
+        route: "electric",
+        icon: ACH_SVG_OPEN + '<rect x="3" y="33" width="42" height="3" fill="#64748b"/><rect x="5" y="19" width="38" height="14" rx="3" fill="#f1f5f9"/><rect x="5" y="26" width="38" height="3" fill="#0284c7"/><rect x="9" y="21" width="5" height="4" fill="#7dd3fc"/><rect x="17" y="21" width="5" height="4" fill="#7dd3fc"/><rect x="25" y="21" width="5" height="4" fill="#7dd3fc"/><rect x="33" y="21" width="6" height="4" fill="#7dd3fc"/><path d="M18 19 L24 9 L30 19" fill="none" stroke="#cbd5e1" stroke-width="1.8"/><path d="M26 4 L20 11 L25 11 L22 17 L30 8 L25 8 Z" fill="#fde047" stroke="#f59e0b" stroke-width="0.8"/><circle cx="12" cy="36" r="2.4" fill="#374151"/><circle cx="36" cy="36" r="2.4" fill="#374151"/></svg>'
+      },
+      {
+        id: "warm_thing",
+        title: "Тепла штучка",
+        desc: "Огник огник жарко жарко",
+        rarity: "rare",
+        route: "diesel_coal",
+        icon: ACH_SVG_OPEN + '<rect x="3" y="35" width="42" height="3" fill="#64748b"/><rect x="5" y="20" width="14" height="15" rx="2" fill="#16a34a"/><rect x="8" y="22" width="8" height="6" fill="#bae6fd"/><rect x="19" y="24" width="24" height="11" rx="2" fill="#15803d"/><rect x="5" y="31" width="38" height="2.5" fill="#facc15"/><rect x="34" y="14" width="5" height="10" fill="#374151"/><circle cx="33" cy="9" r="3.5" fill="#94a3b8" opacity="0.8"/><circle cx="29" cy="5" r="2.6" fill="#cbd5e1" opacity="0.6"/><circle cx="11" cy="38" r="2.4" fill="#374151"/><circle cx="36" cy="38" r="2.4" fill="#374151"/></svg>'
+      },
+      {
+        id: "wind_in_face",
+        title: "Вітер в лице",
+        desc: "Ох старий сапсан помню одного з садовими перчатками",
+        rarity: "rare",
+        route: "sapsan",
+        icon: ACH_SVG_OPEN + '<path d="M2 14 H14 M0 20 H10 M3 26 H12" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/><path d="M8 33 V22 Q8 17 14 17 H30 Q40 17 46 31 Q46 33 44 33 Z" fill="#f8fafc"/><path d="M30 17 Q38 18 43 27 L31 27 Z" fill="#0b1220"/><rect x="8" y="27" width="37" height="3" fill="#dc2626"/><rect x="8" y="30" width="37" height="1.6" fill="#f97316"/><rect x="11" y="20" width="16" height="4" rx="1.5" fill="#7dd3fc"/><circle cx="14" cy="35" r="2.4" fill="#374151"/><circle cx="34" cy="35" r="2.4" fill="#374151"/></svg>'
+      },
+      {
+        id: "immortal",
+        title: "Я бесмертний?",
+        desc: "Хтоти реально бесмертний?",
+        rarity: "epic",
+        route: "plane",
+        icon: ACH_SVG_OPEN + '<path d="M4 34 L12 33" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/><path d="M8 14 L12 14 L16 22 L11 22 Z" fill="#1d4ed8"/><path d="M6 24 Q6 20 12 20 H34 Q42 20 45 25 Q42 29 34 29 H12 Q6 29 6 24 Z" fill="#f8fafc"/><rect x="8" y="24.5" width="36" height="1.8" fill="#dc2626"/><path d="M30 27 L18 27 L11 38 L19 38 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8"/><path d="M36 21.5 L41 22.5 L38 25 L35 25 Z" fill="#0f172a"/><rect x="14" y="22" width="2" height="2" rx="1" fill="#7dd3fc"/><rect x="19" y="22" width="2" height="2" rx="1" fill="#7dd3fc"/><rect x="24" y="22" width="2" height="2" rx="1" fill="#7dd3fc"/></svg>'
+      },
+      {
+        id: "inserted",
+        title: "Вставлений",
+        desc: "Целих 10 банок, а мені?",
+        rarity: "rare",
+        counter: "energy",
+        icon: makeMonsterCanSvg("#a3e635", "#65a30d", "M").replace('class="monster-icon"', 'style="width:100%;height:100%;"')
+      }
+    ];
+
+    function renderAchievements() {
+      const doneCount = ACHIEVEMENTS.filter((a) => state.achievements[a.id]).length;
+      achCount.textContent = `${doneCount} / ${ACHIEVEMENTS.length}`;
+      achList.innerHTML = ACHIEVEMENTS.map((a) => {
+        if (state.achievements[a.id]) {
+          return `
+            <div class="ach-row unlocked ${a.rarity}">
+              <div class="ach-avatar">${a.icon}</div>
+              <div class="ach-info">
+                <div class="ach-rarity">${ACH_RARITY_LABEL[a.rarity]}</div>
+                <div class="ach-name">${a.title}</div>
+                <div class="ach-desc">${a.desc}</div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="ach-row locked">
+            <div class="ach-avatar">?</div>
+            <div class="ach-info">
+              <div class="ach-name">${a.title}</div>
+              <div class="ach-desc">???</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function showAchievementToast(a) {
+      achToastAvatar.style.borderColor = a.rarity === "epic" ? "#a855f7" : a.rarity === "rare" ? "#38bdf8" : "#9ca3af";
+      achToastAvatar.innerHTML = a.icon;
+      achToastName.textContent = a.title;
+      achToast.classList.add("show");
+      clearTimeout(achToastTimer);
+      achToastTimer = setTimeout(() => achToast.classList.remove("show"), 4200);
+    }
+
+    function unlockAchievement(id) {
+      if (state.achievements[id]) return;
+      const a = ACHIEVEMENTS.find((x) => x.id === id);
+      if (!a) return;
+      state.achievements[id] = true;
+      saveRegisteredProgress();
+      showAchievementToast(a);
+      if (achOverlay.classList.contains("open")) renderAchievements();
+    }
+
+    function unlockRouteAchievement(route) {
+      const a = ACHIEVEMENTS.find((x) => x.route === route);
+      if (a) unlockAchievement(a.id);
+    }
+
+    achBtn.addEventListener("click", () => {
+      hideHoverTooltip();
+      renderAchievements();
+      achOverlay.classList.add("open");
+    });
+    closeAchBtn.addEventListener("click", () => achOverlay.classList.remove("open"));
+    achOverlay.addEventListener("click", (e) => {
+      if (e.target === achOverlay) achOverlay.classList.remove("open");
+    });
+
+    function drinkEnergyFromSlot(invIndex) {
+      const itemId = state.inventorySlots[invIndex];
+      if (!ENERGY_ITEMS.includes(itemId)) return false;
+
+      if (itemId === "monster_classic") {
+        state.energyBuffs.classicSec += ENERGY_BUFF_DURATION_SEC;
+      } else if (itemId === "monster_green") {
+        state.energyBuffs.greenSec += ENERGY_BUFF_DURATION_SEC;
+      } else if (itemId === "monster_pink") {
+        state.energyBuffs.pinkSec += ENERGY_BUFF_DURATION_SEC;
+      }
+
+      state.inventorySlots[invIndex] = null;
+      state.energyDrunk = (state.energyDrunk || 0) + 1;
+      if (state.energyDrunk >= 10) unlockAchievement("inserted");
+      saveRegisteredProgress();
+      renderSlots();
+      syncEnergyBuffsHUD();
+      return true;
+    }
+
+    function hasSpaceBonusBuff() {
+      return state.energyBuffs.classicSec > 0 || state.energyBuffs.pinkSec > 0;
+    }
+
+    function hasMoneyBonusBuff() {
+      return state.energyBuffs.pinkSec > 0;
+    }
+
+    function hasLuckBonusBuff() {
+      return state.energyBuffs.greenSec > 0 || state.energyBuffs.pinkSec > 0;
+    }
 
     function syncEquippedFlags() {
       state.equipped.head = CAMERA_ITEMS.some((id) => state.equipmentSlots.includes(id));
@@ -2835,12 +3560,14 @@
       state.equipped.glovesGrip = state.equipmentSlots.includes("gloves_grip");
       state.equipped.balaclava = state.equipmentSlots.includes("balaclava");
       state.equipped.tracksuit = state.equipmentSlots.includes("tracksuit");
+      state.equipped.snowGoggles = state.equipmentSlots.includes("snow_goggles");
       if (!state.equipped.head) {
         state.goproRecording = false;
       }
     }
 
     function upgradeOrPlaceItem(newItemId, oldItemId) {
+      normalizeSlotArraysToCapacity();
       if (oldItemId) {
         state.owned[oldItemId] = false;
         const eqIdx = state.equipmentSlots.indexOf(oldItemId);
@@ -2881,6 +3608,10 @@
       const itemId = state.inventorySlots[invIndex];
       if (!itemId) return;
 
+      if (drinkEnergyFromSlot(invIndex)) {
+        return;
+      }
+
       if (CAMERA_ITEMS.includes(itemId) && swapExclusiveSlotCategory(invIndex, itemId, CAMERA_ITEMS)) {
         return;
       }
@@ -2916,6 +3647,28 @@
     const shopData = {
       gear: [
         {
+          id: "backpack",
+          name: "Рюкзак",
+          price: 160,
+          desc: "Додає +6 слотів в інвентар (разом 12 слотів замість 6).",
+          ownedCheck: () => state.owned.backpack,
+          buy: () => {
+            state.owned.backpack = true;
+            normalizeSlotArraysToCapacity();
+          }
+        },
+        {
+          id: "bag",
+          name: "Сумка",
+          price: 180,
+          desc: "Додає +4 слоти до екіпіровки мопса (разом 8 слотів замість 4).",
+          ownedCheck: () => state.owned.bag,
+          buy: () => {
+            state.owned.bag = true;
+            normalizeSlotArraysToCapacity();
+          }
+        },
+        {
           id: "balaclava",
           name: "Балаклава",
           price: 35,
@@ -2930,11 +3683,22 @@
           id: "tracksuit",
           name: "Спортивний костюм",
           price: 50,
-          desc: "Потрібен для тепловозу (110 км/год) та загостреного Сапсану (250 км/год, від 2000 підписників). Відео з Сапсану дає x2.5.",
+          desc: "Чорний спортивний костюм з білими полосками. Потрібен та вдягнутий для тепловозу (110 км/год) і Сапсану (250 км/год).",
           ownedCheck: () => state.owned.tracksuit,
           buy: () => {
             state.owned.tracksuit = true;
             upgradeOrPlaceItem("tracksuit", null);
+          }
+        },
+        {
+          id: "snow_goggles",
+          name: "Очки для сніжного скейту",
+          price: 250,
+          desc: "Білі очки для сніжного скейту. Потрібні та вдягнуті, щоб розблокувати Сапсан (250 км/год).",
+          ownedCheck: () => state.owned.snow_goggles,
+          buy: () => {
+            state.owned.snow_goggles = true;
+            upgradeOrPlaceItem("snow_goggles", null);
           }
         },
         {
@@ -2985,6 +3749,28 @@
             upgradeOrPlaceItem("gopro_pro", prevCam);
           }
         }
+      ],
+      energy: [
+        {
+          id: "monster_classic",
+          name: "Класичний Monster",
+          price: 25,
+          desc: "Дає на 3 хв +5% до сили тапа Пробілом. Баф не стакається, але повторне вживання продовжує час на +3 хв.",
+          ownedCheck: () => false,
+          buy: () => {
+            upgradeOrPlaceItem("monster_classic", null);
+          }
+        },
+        {
+          id: "monster_green",
+          name: "Зелений Monster",
+          price: 25,
+          desc: "Дає на 3 хв x2 до удачі (шанс зальоту відео). Баф не стакається, але повторне вживання продовжує час на +3 хв.",
+          ownedCheck: () => false,
+          buy: () => {
+            upgradeOrPlaceItem("monster_green", null);
+          }
+        }
       ]
     };
 
@@ -3003,11 +3789,14 @@
     const headGoproCrack = document.getElementById("headGoproCrack");
     const headLensCrack = document.getElementById("headLensCrack");
     const pugBalaclava = document.getElementById("pugBalaclava");
+    const pugSnowGoggles = document.getElementById("pugSnowGoggles");
     const pugTracksuit = document.getElementById("pugTracksuit");
     const pugBareLegs = document.getElementById("pugBareLegs");
     const pugGloves = document.getElementById("pugGloves");
     const leftGloveShape = document.getElementById("leftGloveShape");
     const rightGloveShape = document.getElementById("rightGloveShape");
+    const equipZoneCaption = document.getElementById("equipZoneCaption");
+    const invZoneCaption = document.getElementById("invZoneCaption");
     const centerSlotsGrid = document.getElementById("centerSlotsGrid");
     const smallSlotsRow = document.getElementById("smallSlotsRow");
     const itemTooltip = document.getElementById("itemTooltip");
@@ -3059,6 +3848,7 @@
     const routeElectricBtn = document.getElementById("routeElectricBtn");
     const routeDieselCoalBtn = document.getElementById("routeDieselCoalBtn");
     const routeSapsanBtn = document.getElementById("routeSapsanBtn");
+    const routePlaneBtn = document.getElementById("routePlaneBtn");
     const journeyDifficultyLabel = document.getElementById("journeyDifficultyLabel");
     const routeReqNote = document.getElementById("routeReqNote");
     const startRideBtn = document.getElementById("startRideBtn");
@@ -3101,12 +3891,25 @@
     }
 
     function getSpaceTapGain() {
-      if (state.equipped.glovesGrip) return 25;
-      if (state.equipped.gloves) return 15;
-      return 10;
+      let base = 10;
+      if (state.equipped.glovesGrip) base = 25;
+      else if (state.equipped.gloves) base = 15;
+      if (hasSpaceBonusBuff()) base += 5;
+      return base;
+    }
+
+    // Літак: спочатку злітає і набирає 550 км/год, потім з'являється шкала, що спадає -100%, -120%, -145%
+    function getPlaneSpeedKmh(elapsedSec) {
+      const p = Math.min(1, elapsedSec / PLANE_TAKEOFF_SEC);
+      return PLANE_MAX_SPEED_KMH * (p * p * (3 - 2 * p));
     }
 
     function getCurrentDrainRate(slipElapsed) {
+      if (state.routeMode === "plane") {
+        if (slipElapsed >= 45) return 145;
+        if (slipElapsed >= 20) return 120;
+        return 100;
+      }
       if (state.routeMode === "sapsan") {
         if (slipElapsed >= 50) return 90;
         if (slipElapsed >= 25) return 80;
@@ -3135,8 +3938,16 @@
       return state.owned.tracksuit && state.equipped.tracksuit;
     }
 
+    function hasEquippedSnowGoggles() {
+      return state.owned.snow_goggles && state.equipped.snowGoggles;
+    }
+
     function canStartSapsanRide() {
-      return state.followers >= SAPSAN_REQUIRED_FOLLOWERS && canStartTracksuitRide();
+      return hasEquippedSnowGoggles() && canStartTracksuitRide();
+    }
+
+    function canStartPlaneRide() {
+      return Boolean(state.sapsanCompleted);
     }
 
     function checkRouteUnlockedForPlayer(mode) {
@@ -3165,14 +3976,22 @@
       }
       if (mode === "sapsan") {
         const reasons = [];
-        if (state.followers < SAPSAN_REQUIRED_FOLLOWERS) {
-          reasons.push(`потрібно 2000 підписників (зараз ${state.followers})`);
+        if (!state.owned.snow_goggles) {
+          reasons.push("купити очки для сніжного скейту ($250) у магазині");
+        } else if (!state.equipped.snowGoggles) {
+          reasons.push("вдягнути очки для сніжного скейту в інвентарі");
         }
         if (!canStartTracksuitRide()) {
-          reasons.push("потрібен та вдягнений спортивний костюм");
+          reasons.push("купити та вдягнути спортивний костюм ($50)");
         }
         if (reasons.length > 0) {
           return { ok: false, reason: "Не відкрито: " + reasons.join(" та ") + "." };
+        }
+        return { ok: true, reason: "" };
+      }
+      if (mode === "plane") {
+        if (!canStartPlaneRide()) {
+          return { ok: false, reason: "Не відкрито: спочатку пройди Сапсан до кінця (90 с)." };
         }
         return { ok: true, reason: "" };
       }
@@ -3258,7 +4077,7 @@
       if (!state.multiplayer.lobbyCode) {
         state.multiplayer.lobbyCode = generateLobbyCode();
       }
-      state.multiplayer.lobbyRoute = state.routeMode || "electric";
+      state.multiplayer.lobbyRoute = state.routeMode === "plane" ? "electric" : (state.routeMode || "electric");
       if (!state.multiplayer.players.length) {
         state.multiplayer.players = [me, "Рекс", "Боцман"];
       } else if (!state.multiplayer.players.includes(me)) {
@@ -3441,21 +4260,34 @@
     });
 
     function syncJourneyModalUI() {
-      const isElectric = state.routeMode === "electric";
-      const isDieselCoal = state.routeMode === "diesel_coal";
+      const isPlane = state.routeMode === "plane";
       const isSapsan = state.routeMode === "sapsan";
-      const isTrain = !isElectric && !isDieselCoal && !isSapsan;
+      const isDieselCoal = state.routeMode === "diesel_coal";
+      const isElectric = state.routeMode === "electric";
+      const isTrain = state.routeMode === "train";
 
       routeTrainBtn.classList.toggle("active", isTrain);
       routeElectricBtn.classList.toggle("active", isElectric);
       routeDieselCoalBtn.classList.toggle("active", isDieselCoal);
       routeSapsanBtn.classList.toggle("active", isSapsan);
+      routePlaneBtn.classList.toggle("active", isPlane);
 
-      if (isSapsan) {
+      if (isPlane) {
+        journeyDifficultyLabel.innerHTML = 'Складність: <span class="impossible-diff">Неможлива · 550 км/год</span>';
+        if (!canStartPlaneRide()) {
+          routeReqNote.textContent = "Щоб відкрити Літак, спочатку пройди Сапсан до кінця (90 с).";
+          startRideBtn.disabled = true;
+        } else {
+          routeReqNote.textContent = "";
+          startRideBtn.disabled = false;
+        }
+      } else if (isSapsan) {
         journeyDifficultyLabel.innerHTML = 'Складність: <span class="hard-diff">Максимум · 250 км/год · x2.5 відео</span>';
         const missing = [];
-        if (state.followers < SAPSAN_REQUIRED_FOLLOWERS) {
-          missing.push(`потрібно 2000 підписників (зараз ${state.followers})`);
+        if (!state.owned.snow_goggles) {
+          missing.push("купити очки для сніжного скейту ($250) у магазині");
+        } else if (!state.equipped.snowGoggles) {
+          missing.push("вдягнути очки для сніжного скейту в інвентарі");
         }
         if (!state.owned.tracksuit) {
           missing.push("купити спортивний костюм ($50) у магазині");
@@ -3463,7 +4295,7 @@
           missing.push("вдягнути спортивний костюм на мопса в інвентарі");
         }
         if (missing.length > 0) {
-          routeReqNote.textContent = "Для Сапсану: " + missing.join(" та ") + ".";
+          routeReqNote.textContent = "Для Сапсану потрібно: " + missing.join(" та ") + ".";
           startRideBtn.disabled = true;
         } else {
           routeReqNote.textContent = "";
@@ -3522,6 +4354,12 @@
       syncJourneyModalUI();
     });
 
+    routePlaneBtn.addEventListener("click", () => {
+      state.routeMode = "plane";
+      saveRegisteredProgress();
+      syncJourneyModalUI();
+    });
+
     closeJourneyBtn.addEventListener("click", () => {
       journeyOverlay.classList.remove("open");
     });
@@ -3545,6 +4383,7 @@
     }
 
     function getRouteVideoMultiplierValue(recMode) {
+      if (recMode === "plane") return 3.5;
       if (recMode === "sapsan") return 2.5;
       if (recMode === "diesel_coal") return 2.0;
       if (recMode === "electric") return 1.5;
@@ -3554,22 +4393,25 @@
     function applyVideoRewardMultipliers(baseReward, tier, recMode) {
       const camMult = getCameraMultiplierValue(tier);
       const routeMult = getRouteVideoMultiplierValue(recMode);
-      return Math.round(baseReward * camMult * routeMult);
+      const moneyBuffMult = hasMoneyBonusBuff() ? 2.0 : 1.0;
+      return Math.round(baseReward * camMult * routeMult * moneyBuffMult);
     }
 
     function formatRewardBreakdown(tier, recMode) {
       const parts = [];
       if (tier === "pro") parts.push("x1.8");
       else if (tier === "clean") parts.push("x1.3");
-      if (recMode === "sapsan") parts.push("x2.5 сапсан");
+      if (recMode === "plane") parts.push("x3.5 літак");
+      else if (recMode === "sapsan") parts.push("x2.5 сапсан");
       else if (recMode === "diesel_coal") parts.push("x2 тепловоз");
       else if (recMode === "electric") parts.push("x1.5 електричка");
+      if (hasMoneyBonusBuff()) parts.push("x2 гроші Monster");
       return parts.length ? " (" + parts.join(" · ") + ")" : "";
     }
 
     function positionTooltip(clientX, clientY) {
-      const x = Math.min(window.innerWidth - 296, Math.max(16, clientX + 16));
-      const y = Math.min(window.innerHeight - 165, Math.max(16, clientY - 12));
+      const x = Math.min(window.innerWidth - 310, Math.max(16, clientX + 16));
+      const y = Math.min(window.innerHeight - 175, Math.max(16, clientY - 12));
       itemTooltip.style.left = x + "px";
       itemTooltip.style.top = y + "px";
     }
@@ -3577,7 +4419,9 @@
     function showHoverTooltip(event, item, isEquippedSlot) {
       tooltipTitle.textContent = item.title;
       tooltipDesc.textContent = item.desc;
-      if (isEquippedSlot) {
+      if (ENERGY_ITEMS.includes(item.id)) {
+        tooltipActionHint.textContent = "Енергетик в інвентарі · Натисни, щоб випити (+3 хв, без стаку)";
+      } else if (isEquippedSlot) {
         tooltipActionHint.textContent = "В обладнанні мопса · Натисни, щоб зняти в інвентар";
       } else if (CAMERA_ITEMS.includes(item.id) && state.equipped.head) {
         tooltipActionHint.textContent = "В інвентарі · Натисни, щоб замінити камеру на мопсі";
@@ -3614,9 +4458,20 @@
 
     function renderSlots() {
       hideHoverTooltip();
+      normalizeSlotArraysToCapacity();
+
+      const maxInv = getMaxInventorySlots();
+      const maxEq = getMaxEquipmentSlots();
+
+      if (invZoneCaption) {
+        invZoneCaption.textContent = `Інвентар (${maxInv}) · Клік по енергетику — випити`;
+      }
+      if (equipZoneCaption) {
+        equipZoneCaption.textContent = `Обладнання мопса (${maxEq})`;
+      }
 
       centerSlotsGrid.innerHTML = "";
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < maxInv; i++) {
         const slot = document.createElement("div");
         slot.className = "slot-medium";
         const itemId = state.inventorySlots[i];
@@ -3628,7 +4483,7 @@
       }
 
       smallSlotsRow.innerHTML = "";
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < maxEq; i++) {
         const slot = document.createElement("div");
         slot.className = "slot-small";
         const itemId = state.equipmentSlots[i];
@@ -3665,6 +4520,7 @@
       }
 
       pugBalaclava.classList.toggle("equipped", state.equipped.balaclava);
+      pugSnowGoggles.classList.toggle("equipped", state.equipped.snowGoggles);
       pugTracksuit.classList.toggle("equipped", state.equipped.tracksuit);
       pugBareLegs.style.display = state.equipped.tracksuit ? "none" : "inline";
 
@@ -3683,9 +4539,9 @@
       inventoryScreen.classList.add("active");
       state.screen = "inventory";
       renderSlots();
+      syncEnergyBuffsHUD();
     });
 
-    // Реєстрація / вхід за ніком і паролем
     function submitRegistration() {
       const res = registerOrLoginWithPassword(regNickInput.value, regPassInput.value);
       if (!res.ok) {
@@ -3694,6 +4550,7 @@
         return;
       }
       renderSlots();
+      syncEnergyBuffsHUD();
       regStatusMsg.style.color = "#34d399";
       regStatusMsg.textContent = res.existed
         ? `З поверненням, ${state.username}! Пароль підтверджено, прогрес завантажено.`
@@ -3721,7 +4578,6 @@
       if (e.key === "Enter") submitRegistration();
     });
 
-    // Коди
     function redeemPromoCode() {
       const entered = codesInput.value.trim().toLowerCase();
       if (!entered) {
@@ -3730,17 +4586,30 @@
         return;
       }
       if (entered === "код код") {
-        if (state.usedCodes.includes("код код")) {
-          codesStatusMsg.style.color = "#ffb300";
-          codesStatusMsg.textContent = "Цей код вже активовано!";
-          return;
-        }
-        state.usedCodes.push("код код");
         state.money += 1000000;
         saveRegisteredProgress();
         syncInventoryVisuals();
         codesStatusMsg.style.color = "#34d399";
-        codesStatusMsg.textContent = "Код активовано! +$1,000,000 нараховано!";
+        codesStatusMsg.textContent = "Код активовано! +$1,000,000 нараховано.";
+        codesInput.value = "";
+      } else if (entered === "хряк123") {
+        if (state.usedCodes.includes("хряк123")) {
+          codesStatusMsg.style.color = "#ffb300";
+          codesStatusMsg.textContent = "Цей код можна активувати лише один раз за всю гру!";
+          return;
+        }
+        const freeSlot = state.inventorySlots.findIndex((s) => s === null);
+        if (freeSlot === -1) {
+          codesStatusMsg.style.color = "#ff5252";
+          codesStatusMsg.textContent = "Немає вільного слота в інвентарі!";
+          return;
+        }
+        state.usedCodes.push("хряк123");
+        state.inventorySlots[freeSlot] = "monster_pink";
+        saveRegisteredProgress();
+        renderSlots();
+        codesStatusMsg.style.color = "#f472b6";
+        codesStatusMsg.textContent = "Код активовано! Рожевий Monster додано в інвентар (одноразово).";
         codesInput.value = "";
       } else {
         codesStatusMsg.style.color = "#ff5252";
@@ -3765,7 +4634,6 @@
       }
     });
 
-    // Магазин
     let activeShopTab = "gear";
     function renderShopItems() {
       shopItemsList.innerHTML = "";
@@ -3790,7 +4658,9 @@
           state.money -= entry.price;
           entry.buy();
           saveRegisteredProgress();
-          khryakSpeech.textContent = `Хрю-хрю! Чудовий вибір — «${entry.name}» тепер у тебе!`;
+          khryakSpeech.textContent = ENERGY_ITEMS.includes(entry.id)
+            ? `Хрю! «${entry.name}» покладено в інвентар — натисни на нього, щоб випити!`
+            : `Хрю-хрю! Чудовий вибір — «${entry.name}» тепер у тебе!`;
           renderSlots();
           renderShopItems();
         });
@@ -3809,18 +4679,29 @@
 
     shopSideBtn.addEventListener("click", () => {
       hideHoverTooltip();
-      khryakSpeech.textContent = "Хрю! Що візьмемо для зацепу цього разу?";
+      khryakSpeech.textContent = "Хрю! Білі очки для сніжного скейту за $250 відкривають Сапсан, а після проходження Сапсану відкриється Літак!";
       renderShopItems();
       shopOverlay.classList.add("open");
     });
 
     closeShopBtn.addEventListener("click", () => shopOverlay.classList.remove("open"));
 
-    // TikTok
+    function getEffectiveViralChance() {
+      const baseChance = 0.55;
+      if (hasLuckBonusBuff()) {
+        return Math.min(0.95, baseChance * 2);
+      }
+      return baseChance;
+    }
+
     function syncTiktokUI() {
       document.getElementById("ttFollowersVal").textContent = formatFollowers(state.followers);
       document.getElementById("ttClipsVal").textContent = String(state.clipsRecorded);
       document.getElementById("ttViralVal").textContent = String(state.viralCount);
+      const chancePct = Math.round(getEffectiveViralChance() * 100);
+      document.getElementById("ttChancePill").textContent = hasLuckBonusBuff()
+        ? `Шанс: ${chancePct}% (x2 удача Monster)`
+        : `Шанс: ${chancePct}%`;
       const statusEl = document.getElementById("ttFootageStatus");
       if (state.hasRecordedFootage) {
         const extra = formatRewardBreakdown(state.recordedCameraTier, state.recordedRouteMode);
@@ -3849,7 +4730,7 @@
       state.hasRecordedFootage = false;
       state.recordedCameraTier = "broken";
       state.recordedRouteMode = "train";
-      const viral = Math.random() < 0.55;
+      const viral = Math.random() < getEffectiveViralChance();
       const baseReward = viral ? 35 : 15;
       const reward = applyVideoRewardMultipliers(baseReward, tier, recMode);
       const gainedSubs = viral ? 450 : 120;
@@ -3865,7 +4746,6 @@
       syncJourneyModalUI();
     });
 
-    // Подорож та запуск заїзду
     journeySideBtn.addEventListener("click", () => {
       hideHoverTooltip();
       syncJourneyModalUI();
@@ -3885,6 +4765,10 @@
           return;
         }
         if (state.routeMode === "sapsan" && !canStartSapsanRide()) {
+          syncJourneyModalUI();
+          return;
+        }
+        if (state.routeMode === "plane" && !canStartPlaneRide()) {
           syncJourneyModalUI();
           return;
         }
@@ -3922,6 +4806,7 @@
       goproBtnText.textContent = "Запис GoPro";
       lensOverlay.classList.remove("active", "clean-lens");
 
+      syncEnergyBuffsHUD();
       trainAudio.start();
     }
 
@@ -3941,7 +4826,7 @@
     goproToggleBtn.addEventListener("click", toggleGoproRecording);
 
     window.addEventListener("keydown", (e) => {
-      if (codesOverlay.classList.contains("open") || regOverlay.classList.contains("open") || mpOverlay.classList.contains("open")) return;
+      if (codesOverlay.classList.contains("open") || regOverlay.classList.contains("open") || mpOverlay.classList.contains("open") || achOverlay.classList.contains("open")) return;
       if (e.code === "KeyG") {
         toggleGoproRecording();
       }
@@ -3956,6 +4841,7 @@
     });
 
     function endRide(success) {
+      const completedRoute = state.routeMode;
       state.ride.active = false;
       state.ride.slipActive = false;
       state.ride.lastOutcome = success ? "win" : "fall";
@@ -3967,10 +4853,14 @@
       lensOverlay.classList.remove("active", "clean-lens");
 
       if (success) {
+        if (completedRoute === "sapsan") {
+          state.sapsanCompleted = true;
+        }
+        unlockRouteAchievement(completedRoute);
         if (state.goproRecording) {
           state.hasRecordedFootage = true;
           state.recordedCameraTier = getActiveCameraTier();
-          state.recordedRouteMode = state.routeMode;
+          state.recordedRouteMode = completedRoute;
           state.clipsRecorded += 1;
         }
         state.goproRecording = false;
@@ -3984,13 +4874,15 @@
 
       finishCard.classList.toggle("gameover", !success);
       if (success) {
-        finishTitle.textContent = "Станція досягнута!";
-        finishText.textContent = state.hasRecordedFootage
-          ? "Мопс протримався всі 90 секунд і зняв круте відео для TikTok! Прогрес збережено."
-          : "Мопс успішно протримався на даху всі 90 секунд. Прогрес збережено.";
+        finishTitle.textContent = "Маршрут пройдено!";
+        finishText.textContent = completedRoute === "sapsan"
+          ? "Сапсан пройдено! Тепер у меню подорожей відкритий Літак (550 км/год). Прогрес збережено."
+          : state.hasRecordedFootage
+            ? "Мопс протримався всі 90 секунд і зняв круте відео для TikTok! Прогрес збережено."
+            : "Мопс успішно протримався всі 90 секунд. Прогрес збережено.";
         finishActionBtn.textContent = "До інвентарю";
       } else {
-        finishTitle.textContent = "Пес впав з даху!";
+        finishTitle.textContent = "Пес впав!";
         finishText.textContent = "Шкала впала нижче нуля! Весь прогрес, гроші, підписники та речі обнулено.";
         finishActionBtn.textContent = "У меню";
       }
@@ -4014,7 +4906,7 @@
       }
     });
 
-    // ==================== РЕНДЕР СЦЕН, ПОТЯГІВ ТА МУЛЬТИПЛЕЄРНИХ ГРАВЦІВ ====================
+    // ==================== РЕНДЕР СЦЕН, ЛІТАКА, ПОТЯГІВ ТА МУЛЬТИПЛЕЄРУ ====================
     const trainCanvas = document.getElementById("trainCanvas");
     const miniTrainCanvas = document.getElementById("miniTrainCanvas");
     const rideCanvas = document.getElementById("rideCanvas");
@@ -4057,10 +4949,300 @@
       return `rgb(${Math.round(lerp(r1, r2, u))},${Math.round(lerp(g1, g2, u))},${Math.round(lerp(b1, b2, u))})`;
     }
 
-    function getSapsanDayFactor(elapsedSec) {
-      if (elapsedSec < 56) return 0;
-      if (elapsedSec < 67) return clamp01((elapsedSec - 56) / 11);
-      return 1;
+    function drawAirplaneScene(ctx, w, h, timeSec, speedKmh, elapsedSec, isRideMode, slipActive) {
+      const takeoffRatio = clamp01(elapsedSec / PLANE_TAKEOFF_SEC);
+      const altitudeLift = isRideMode ? Math.pow(takeoffRatio, 1.35) : 0.45;
+      const speedPx = Math.max(120, speedKmh * 5.2);
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, "#0ea5e9");
+      skyGrad.addColorStop(0.55, "#7dd3fc");
+      skyGrad.addColorStop(1, "#e0f2fe");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Хмари на висоті
+      const cloudScroll = (timeSec * speedPx * 0.25) % 320;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      for (let cx = -cloudScroll; cx < w + 320; cx += 320) {
+        const cy = h * (0.16 + ((Math.abs(Math.floor((cx + cloudScroll) / 320)) * 19) % 35) / 100);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 48, 15, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 24, cy - 5, 34, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Земля / злітна смуга внизу (опускається під час зльоту)
+      const groundBaseY = h * (0.82 + altitudeLift * 0.28);
+      if (groundBaseY < h + 40) {
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(0, groundBaseY, w, h - groundBaseY + 40);
+        const stripeStep = 90;
+        const stripeScroll = (timeSec * speedPx * 0.9) % stripeStep;
+        ctx.fillStyle = "#f8fafc";
+        for (let sx = -stripeScroll; sx < w + stripeStep; sx += stripeStep) {
+          ctx.fillRect(sx, groundBaseY + 10, 42, 4);
+        }
+      }
+
+      // Висотні лінії потоку
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 1.8;
+      for (let i = 0; i < 16; i++) {
+        const ly = h * (0.08 + i * 0.055);
+        const len = 120 + (i % 4) * 55;
+        const lx = w - ((timeSec * speedPx * (1.2 + (i % 5) * 0.14) + i * 170) % (w + len * 2));
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + len, ly);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Літак (боковий вигляд, дивиться праворуч)
+      const L = isRideMode ? Math.max(320, Math.min(540, w * 0.47)) : Math.max(210, Math.min(300, w * 0.6));
+      const pitchAngle = isRideMode ? -0.14 * Math.sin(takeoffRatio * Math.PI) : -0.05;
+      const hoverY = isRideMode
+        ? h * (0.62 - altitudeLift * 0.16) + Math.sin(timeSec * 28) * (slipActive ? 3.2 : 1.5)
+        : h * 0.52 + Math.sin(timeSec * 8) * 2.5;
+      const planeX = w * 0.48;
+
+      // Інверсійний слід за двигуном
+      if (speedKmh > 40) {
+        const trailLen = Math.min(w * 0.5, 160 + speedKmh * 0.5);
+        const trailY = hoverY + L * 0.12;
+        const trail = ctx.createLinearGradient(planeX - L * 0.05, 0, planeX - L * 0.05 - trailLen, 0);
+        trail.addColorStop(0, "rgba(255, 255, 255, 0.5)");
+        trail.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = trail;
+        ctx.fillRect(planeX - L * 0.05 - trailLen, trailY - 2, trailLen, 4);
+        ctx.fillRect(planeX - L * 0.05 - trailLen * 0.8, trailY + 5, trailLen * 0.8, 2.5);
+      }
+
+      ctx.save();
+      ctx.translate(planeX, hoverY);
+      ctx.rotate(pitchAngle);
+
+      // Дальнє крило та дальній стабілізатор
+      ctx.fillStyle = "#94a3b8";
+      ctx.beginPath();
+      ctx.moveTo(L * 0.1, -L * 0.03);
+      ctx.lineTo(-L * 0.1, -L * 0.03);
+      ctx.lineTo(-L * 0.31, -L * 0.13);
+      ctx.lineTo(-L * 0.24, -L * 0.13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.36, -L * 0.03);
+      ctx.lineTo(-L * 0.46, -L * 0.03);
+      ctx.lineTo(-L * 0.5, -L * 0.09);
+      ctx.lineTo(-L * 0.45, -L * 0.09);
+      ctx.closePath();
+      ctx.fill();
+
+      // Хвостове оперення (кіль)
+      const finGrad = ctx.createLinearGradient(0, -L * 0.2, 0, -L * 0.04);
+      finGrad.addColorStop(0, "#1d4ed8");
+      finGrad.addColorStop(1, "#1e3a8a");
+      ctx.fillStyle = finGrad;
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.28, -L * 0.055);
+      ctx.lineTo(-L * 0.41, -L * 0.205);
+      ctx.lineTo(-L * 0.485, -L * 0.205);
+      ctx.lineTo(-L * 0.47, -L * 0.04);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(-L * 0.435, -L * 0.14, L * 0.02, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.arc(-L * 0.435, -L * 0.14, L * 0.011, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Фюзеляж
+      const fuse = new Path2D();
+      fuse.moveTo(-L * 0.5, -L * 0.045);
+      fuse.bezierCurveTo(-L * 0.4, -L * 0.066, L * 0.2, -L * 0.07, L * 0.36, -L * 0.045);
+      fuse.bezierCurveTo(L * 0.46, -L * 0.03, L * 0.51, 0, L * 0.5, L * 0.02);
+      fuse.bezierCurveTo(L * 0.47, L * 0.05, L * 0.38, L * 0.068, L * 0.26, L * 0.07);
+      fuse.lineTo(-L * 0.2, L * 0.07);
+      fuse.bezierCurveTo(-L * 0.34, L * 0.066, -L * 0.46, L * 0.02, -L * 0.5, -L * 0.045);
+      fuse.closePath();
+
+      const fuseGrad = ctx.createLinearGradient(0, -L * 0.07, 0, L * 0.07);
+      fuseGrad.addColorStop(0, "#ffffff");
+      fuseGrad.addColorStop(0.6, "#e8edf4");
+      fuseGrad.addColorStop(1, "#9aa8ba");
+      ctx.fillStyle = fuseGrad;
+      ctx.fill(fuse);
+
+      ctx.save();
+      ctx.clip(fuse);
+      // лівреї
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.52, L * 0.02);
+      ctx.lineTo(L * 0.52, L * 0.012);
+      ctx.lineTo(L * 0.52, L * 0.03);
+      ctx.lineTo(-L * 0.52, L * 0.04);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.52, L * 0.042);
+      ctx.lineTo(L * 0.52, L * 0.032);
+      ctx.lineTo(L * 0.52, L * 0.04);
+      ctx.lineTo(-L * 0.52, L * 0.05);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.18)";
+      ctx.fillRect(-L * 0.52, L * 0.055, L * 1.04, L * 0.03);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.fillRect(-L * 0.3, -L * 0.064, L * 0.6, L * 0.004);
+      ctx.restore();
+
+      // Двері та ілюмінатори
+      ctx.strokeStyle = "rgba(100, 116, 139, 0.7)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(L * 0.27, -L * 0.04, L * 0.028, L * 0.055);
+      ctx.strokeRect(-L * 0.3, -L * 0.04, L * 0.028, L * 0.055);
+      const winR = Math.max(1.8, L * 0.0085);
+      for (let i = 0; i < 12; i++) {
+        const wx = -L * 0.24 + i * L * 0.04;
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.arc(wx, -L * 0.018, winR + 0.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.arc(wx, -L * 0.018, winR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Кабіна пілотів
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.moveTo(L * 0.345, -L * 0.042);
+      ctx.lineTo(L * 0.425, -L * 0.03);
+      ctx.lineTo(L * 0.41, -L * 0.006);
+      ctx.lineTo(L * 0.345, -L * 0.012);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "rgba(125, 211, 252, 0.7)";
+      ctx.beginPath();
+      ctx.moveTo(L * 0.352, -L * 0.037);
+      ctx.lineTo(L * 0.395, -L * 0.03);
+      ctx.lineTo(L * 0.352, -L * 0.02);
+      ctx.closePath();
+      ctx.fill();
+
+      // Горизонтальний стабілізатор (ближній)
+      ctx.fillStyle = "#cbd5e1";
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.36, L * 0.0);
+      ctx.lineTo(-L * 0.45, L * 0.0);
+      ctx.lineTo(-L * 0.5, L * 0.07);
+      ctx.lineTo(-L * 0.42, L * 0.07);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Шасі (поки на землі)
+      if (isRideMode && takeoffRatio < 0.45) {
+        const gearK = clamp01(1 - (takeoffRatio - 0.25) / 0.2);
+        const wheelR = L * 0.018;
+        const groundLocalY = groundBaseY - hoverY - wheelR;
+        const gearY = L * 0.07 + Math.max(0, groundLocalY - L * 0.07) * gearK;
+        if (gearY > L * 0.075) {
+          [L * 0.33, -L * 0.04].forEach((gx) => {
+            ctx.strokeStyle = "#475569";
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(gx, L * 0.07);
+            ctx.lineTo(gx, gearY);
+            ctx.stroke();
+            ctx.fillStyle = "#111827";
+            ctx.beginPath();
+            ctx.arc(gx, gearY, wheelR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#9ca3af";
+            ctx.beginPath();
+            ctx.arc(gx, gearY, wheelR * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+      }
+
+      // Ближнє крило
+      const wingGrad = ctx.createLinearGradient(0, L * 0.02, 0, L * 0.18);
+      wingGrad.addColorStop(0, "#f8fafc");
+      wingGrad.addColorStop(1, "#b8c3d1");
+      ctx.fillStyle = wingGrad;
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(L * 0.12, L * 0.03);
+      ctx.lineTo(-L * 0.12, L * 0.03);
+      ctx.lineTo(-L * 0.3, L * 0.18);
+      ctx.lineTo(-L * 0.21, L * 0.18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.moveTo(-L * 0.285, L * 0.172);
+      ctx.lineTo(-L * 0.215, L * 0.172);
+      ctx.lineTo(-L * 0.21, L * 0.18);
+      ctx.lineTo(-L * 0.3, L * 0.18);
+      ctx.closePath();
+      ctx.fill();
+
+      // Двигун під крилом
+      ctx.fillStyle = "#64748b";
+      ctx.fillRect(-L * 0.02, L * 0.065, L * 0.03, L * 0.04);
+      const engX = -L * 0.06;
+      const engY = L * 0.1;
+      const engGrad = ctx.createLinearGradient(0, engY, 0, engY + L * 0.055);
+      engGrad.addColorStop(0, "#e2e8f0");
+      engGrad.addColorStop(1, "#64748b");
+      ctx.fillStyle = engGrad;
+      ctx.beginPath();
+      ctx.roundRect(engX, engY, L * 0.14, L * 0.055, [L * 0.012, L * 0.027, L * 0.027, L * 0.012]);
+      ctx.fill();
+      const intakeX = engX + L * 0.135;
+      const intakeY = engY + L * 0.0275;
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.ellipse(intakeX, intakeY, L * 0.009, L * 0.024, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.2;
+      for (let k = 0; k < 3; k++) {
+        const ang = timeSec * 40 + k * (Math.PI * 2 / 3);
+        ctx.beginPath();
+        ctx.moveTo(intakeX, intakeY);
+        ctx.lineTo(intakeX + Math.cos(ang) * L * 0.004, intakeY + Math.sin(ang) * L * 0.021);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(251, 191, 36, 0.55)";
+      ctx.beginPath();
+      ctx.ellipse(engX - 2, intakeY, L * 0.012 + Math.sin(timeSec * 50) * 1.5, L * 0.012, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Мопс лежить на фюзеляжі (набагато менший за літак)
+      if (isRideMode) {
+        drawLyingPugOnRoof(ctx, -L * 0.02, -L * 0.066, timeSec, speedKmh, slipActive, "plane", {
+          isOtherPlayer: false,
+          labelText: state.multiplayer.activeRide ? (state.username || "Мопс") : ""
+        });
+      }
+
+      ctx.restore();
     }
 
     function drawFieldsBackground(ctx, w, h, timeSec, speedPx, dayFactor = 0.35) {
@@ -4295,54 +5477,349 @@
     }
 
     function drawPantograph(ctx, baseX, roofY, wireY, timeSec, speedKmh, indexSeed) {
-      const springJitter = speedKmh > 1 ? Math.sin(timeSec * 44 + indexSeed * 2.1) * 1.45 : 0;
-      const topY = wireY + springJitter;
-      const span = Math.max(16, Math.min(30, (roofY - topY) * 0.72));
-      const midY = topY + (roofY - topY) * 0.48;
-      const shoeHalf = Math.max(8, Math.min(15, span * 0.58));
+      const moving = speedKmh > 1;
+      const jitter = moving ? Math.sin(timeSec * 44 + indexSeed * 2.1) * 0.9 : 0;
+      const topY = wireY + 1.5 + jitter;
+      const baseY = roofY - 5;
+      const rise = Math.max(18, baseY - topY);
+      const lean = Math.min(15, rise * 0.3);
+      const kneeX = baseX - lean;
+      const kneeY = baseY - rise * 0.5;
+      const headX = baseX + 3;
+      const bx = baseX + 3;
 
       ctx.save();
-      ctx.fillStyle = "#1e293b";
-      ctx.fillRect(baseX - 9, roofY - 4, 18, 4);
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(baseX - 6, roofY - 6.5, 4, 2.5);
-      ctx.fillRect(baseX + 2, roofY - 6.5, 4, 2.5);
-
-      ctx.strokeStyle = "#cbd5e1";
-      ctx.lineWidth = Math.max(1.6, Math.min(2.6, (roofY - topY) * 0.055));
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
+      // основа та ізолятори
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(baseX - 11, roofY - 3.5, 22, 3.5);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(baseX - 8, roofY - 8, 4, 5);
+      ctx.fillRect(baseX + 4, roofY - 8, 4, 5);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(baseX - 8, roofY - 6, 4, 1.4);
+      ctx.fillRect(baseX + 4, roofY - 6, 4, 1.4);
+
+      // пружина-привід
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(baseX - 5, roofY - 6);
-      ctx.lineTo(baseX - span * 0.55, midY);
-      ctx.lineTo(baseX - shoeHalf * 0.65, topY + 2.5);
+      ctx.moveTo(baseX - 5, baseY + 1);
+      ctx.lineTo(kneeX + (bx - kneeX) * 0.08, kneeY + (baseY - kneeY) * 0.42);
       ctx.stroke();
 
+      // нижнє плече (подвійна рама)
       ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.moveTo(baseX + 5, roofY - 6);
-      ctx.lineTo(baseX + span * 0.55, midY);
-      ctx.lineTo(baseX + shoeHalf * 0.65, topY + 2.5);
+      ctx.moveTo(baseX - 6, baseY);
+      ctx.lineTo(kneeX, kneeY);
+      ctx.stroke();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, baseY);
+      ctx.lineTo(kneeX + 3, kneeY);
       ctx.stroke();
 
+      // верхнє плече
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(kneeX + 1.5, kneeY);
+      ctx.lineTo(headX, topY + 2);
+      ctx.stroke();
+
+      // шарнір
       ctx.fillStyle = "#f59e0b";
       ctx.beginPath();
-      ctx.arc(baseX, midY, Math.max(2.1, Math.min(3.4, (roofY - topY) * 0.07)), 0, Math.PI * 2);
+      ctx.arc(kneeX + 1.5, kneeY, 2.4, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.lineWidth = Math.max(2.2, Math.min(3.4, (roofY - topY) * 0.075));
+      // струмознімач
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 3.4;
       ctx.beginPath();
-      ctx.moveTo(baseX - shoeHalf, topY);
-      ctx.lineTo(baseX + shoeHalf, topY);
+      ctx.moveTo(headX - 13, topY + 0.5);
+      ctx.lineTo(headX + 13, topY + 0.5);
       ctx.stroke();
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(headX - 12, topY);
+      ctx.lineTo(headX + 12, topY);
+      ctx.stroke();
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(headX - 13, topY);
+      ctx.lineTo(headX - 15, topY + 3);
+      ctx.moveTo(headX + 13, topY);
+      ctx.lineTo(headX + 15, topY + 3);
+      ctx.stroke();
+
+      // маленькі блискавки по пантографу
+      if (moving) {
+        const pts = [
+          { x: baseX - 3, y: baseY },
+          { x: kneeX + 1.5, y: kneeY },
+          { x: headX, y: topY + 1 }
+        ];
+        const l1 = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const l2 = Math.hypot(pts[2].x - pts[1].x, pts[2].y - pts[1].y);
+        const total = l1 + l2;
+        const pointAt = (t) => {
+          const d = Math.max(0, Math.min(1, t)) * total;
+          if (d <= l1) {
+            const k = d / l1;
+            return { x: pts[0].x + (pts[1].x - pts[0].x) * k, y: pts[0].y + (pts[1].y - pts[0].y) * k };
+          }
+          const k = (d - l1) / l2;
+          return { x: pts[1].x + (pts[2].x - pts[1].x) * k, y: pts[1].y + (pts[2].y - pts[1].y) * k };
+        };
+        const frame = Math.floor(timeSec * 30);
+        const rnd = (k) => {
+          const v = Math.sin(frame * 12.9898 + k * 78.233 + indexSeed * 3.1) * 43758.5453;
+          return v - Math.floor(v);
+        };
+
+        const drawBolt = (startT, len, seedOffset) => {
+          const steps = 7;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const t = startT + (len * i) / steps;
+            if (t > 1) break;
+            const p = pointAt(t);
+            const off = (rnd(i + seedOffset) - 0.5) * 6;
+            const px = p.x + off;
+            const py = p.y + (rnd(i + seedOffset + 9) - 0.5) * 3;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 8;
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        };
+
+        const t1 = (timeSec * 1.7 + indexSeed * 0.37) % 1.25;
+        const t2 = 1.25 - ((timeSec * 1.3 + indexSeed * 0.21 + 0.6) % 1.25);
+        drawBolt(t1 - 0.12, 0.3, 0);
+        drawBolt(t2 - 0.12, 0.26, 20);
+
+        if (rnd(40) > 0.62) {
+          ctx.strokeStyle = "#fef9c3";
+          ctx.lineWidth = 1.3;
+          ctx.shadowColor = "#fde047";
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const ang = -Math.PI * (0.15 + 0.7 * rnd(50 + k));
+            const r = 3 + rnd(60 + k) * 5;
+            ctx.moveTo(headX + (rnd(70 + k) - 0.5) * 20, topY);
+            ctx.lineTo(headX + (rnd(70 + k) - 0.5) * 20 + Math.cos(ang) * r, topY + Math.sin(ang) * r);
+          }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+      }
 
       ctx.restore();
     }
 
-    // Електричка ПЛОСКА спереду, а Сапсан ЗАГОСТРЕНИЙ
+    function drawSapsanLeadCar(ctx, x, y, w, h, wheelAngle, timeSec, speedKmh, wireY) {
+      const vib = Math.sin(timeSec * 42) * (speedKmh > 0 ? 1.8 : 0.3);
+      const ly = y + vib;
+      const noseLen = Math.max(46, w * 0.32);
+      const tipX = x + w + noseLen;
+      const bodyBottom = ly + h - 7;
+
+      const beam = ctx.createLinearGradient(tipX, ly + h * 0.6, tipX + 210, ly + h * 0.9);
+      beam.addColorStop(0, "rgba(254, 249, 195, 0.4)");
+      beam.addColorStop(1, "rgba(254, 249, 195, 0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(tipX - 4, ly + h * 0.6);
+      ctx.lineTo(tipX + 210, ly + h * 0.5);
+      ctx.lineTo(tipX + 210, ly + h * 1.08);
+      ctx.lineTo(tipX - 4, ly + h * 0.82);
+      ctx.closePath();
+      ctx.fill();
+
+      const bogieW = Math.min(66, w * 0.24);
+      drawBogie(ctx, x + w * 0.14, ly + h, bogieW, wheelAngle, 2);
+      drawBogie(ctx, x + w * 0.68, ly + h, bogieW, wheelAngle, 2);
+
+      const body = new Path2D();
+      body.moveTo(x + 6, ly + 4);
+      body.lineTo(x + w * 0.62, ly + 3);
+      body.bezierCurveTo(x + w + noseLen * 0.25, ly + 3, tipX - noseLen * 0.38, ly + h * 0.3, tipX, ly + h * 0.68);
+      body.quadraticCurveTo(tipX + 1, ly + h * 0.88, tipX - noseLen * 0.3, bodyBottom);
+      body.lineTo(x + 6, bodyBottom);
+      body.quadraticCurveTo(x, bodyBottom, x, bodyBottom - 6);
+      body.lineTo(x, ly + 10);
+      body.quadraticCurveTo(x, ly + 4, x + 6, ly + 4);
+      body.closePath();
+
+      const bodyGrad = ctx.createLinearGradient(0, ly, 0, ly + h);
+      bodyGrad.addColorStop(0, "#ffffff");
+      bodyGrad.addColorStop(0.5, "#e8edf4");
+      bodyGrad.addColorStop(1, "#b8c3d1");
+      ctx.fillStyle = bodyGrad;
+      ctx.fill(body);
+
+      ctx.save();
+      ctx.clip(body);
+      const noseTint = ctx.createLinearGradient(x + w * 0.78, 0, tipX, 0);
+      noseTint.addColorStop(0, "rgba(220, 38, 38, 0)");
+      noseTint.addColorStop(1, "rgba(220, 38, 38, 0.92)");
+      ctx.fillStyle = noseTint;
+      ctx.fillRect(x + w * 0.78, ly + h * 0.46, noseLen + w, h);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(x, ly + h * 0.57, tipX - x + 4, Math.max(5, h * 0.11));
+      ctx.fillStyle = "#f97316";
+      ctx.fillRect(x, ly + h * 0.69, tipX - x + 4, 2.5);
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(x, ly + h * 0.76, tipX - x + 4, h);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+      ctx.fillRect(x, ly + 5, tipX - x, 1.6);
+      ctx.restore();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x + 4, bodyBottom, tipX - noseLen * 0.3 - x - 6, 7);
+
+      ctx.fillStyle = "#475569";
+      ctx.beginPath();
+      ctx.roundRect(x + 2, ly - 3, w * 0.72, 8, [5, 7, 0, 0]);
+      ctx.fill();
+
+      const glass = new Path2D();
+      glass.moveTo(x + w * 0.7, ly + 9);
+      glass.bezierCurveTo(x + w + noseLen * 0.15, ly + 8, tipX - noseLen * 0.42, ly + h * 0.3, tipX - 9, ly + h * 0.56);
+      glass.lineTo(x + w * 0.76, ly + h * 0.5);
+      glass.closePath();
+      ctx.fillStyle = "#0b1220";
+      ctx.fill(glass);
+      const glint = ctx.createLinearGradient(x + w * 0.7, ly, tipX, ly + h * 0.5);
+      glint.addColorStop(0, "rgba(125, 211, 252, 0.6)");
+      glint.addColorStop(0.6, "rgba(125, 211, 252, 0.08)");
+      glint.addColorStop(1, "rgba(125, 211, 252, 0)");
+      ctx.fillStyle = glint;
+      ctx.fill(glass);
+
+      const bandX = x + 12;
+      const bandW = w * 0.62 - 12;
+      const bandY = ly + h * 0.2;
+      const bandH = Math.min(22, h * 0.25);
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(bandX, bandY, bandW, bandH, 5);
+      ctx.fill();
+      const panes = Math.max(2, Math.floor(bandW / 30));
+      const paneW = bandW / panes - 4;
+      for (let i = 0; i < panes; i++) {
+        ctx.fillStyle = "#7dd3fc";
+        ctx.beginPath();
+        ctx.roundRect(bandX + 2 + i * (bandW / panes), bandY + 2, paneW, bandH - 4, 3);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.fillRect(bandX + 4 + i * (bandW / panes), bandY + 3, 3, bandH - 6);
+      }
+
+      if (typeof wireY === "number") {
+        drawPantograph(ctx, x + w * 0.4, ly - 3, wireY, timeSec, speedKmh, 1);
+      }
+
+      ctx.save();
+      ctx.shadowColor = "#fde68a";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#fefce8";
+      ctx.beginPath();
+      ctx.ellipse(tipX - 8, ly + h * 0.72, 5, 2.6, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(tipX - 14, ly + h * 0.82, 4, 2.2, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSapsanMidCar(ctx, x, y, w, h, wheelAngle, timeSec, variantIndex, wireY, speedKmh) {
+      const vib = Math.sin(timeSec * 42 + variantIndex * 1.1) * 1.8;
+      const cy = y + vib;
+      const bodyBottom = cy + h - 7;
+
+      const bogieW = Math.min(66, w * 0.24);
+      drawBogie(ctx, x + w * 0.12, cy + h, bogieW, wheelAngle, 2);
+      drawBogie(ctx, x + w * 0.88 - bogieW, cy + h, bogieW, wheelAngle, 2);
+
+      ctx.fillStyle = "#0b1220";
+      ctx.fillRect(x + w - 3, cy + 8, 17, h - 19);
+
+      const body = new Path2D();
+      body.roundRect(x, cy, w, bodyBottom - cy, [9, 9, 2, 2]);
+      const bodyGrad = ctx.createLinearGradient(0, cy, 0, cy + h);
+      bodyGrad.addColorStop(0, "#ffffff");
+      bodyGrad.addColorStop(0.5, "#e8edf4");
+      bodyGrad.addColorStop(1, "#b8c3d1");
+      ctx.fillStyle = bodyGrad;
+      ctx.fill(body);
+
+      ctx.save();
+      ctx.clip(body);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(x, cy + h * 0.57, w, Math.max(5, h * 0.11));
+      ctx.fillStyle = "#f97316";
+      ctx.fillRect(x, cy + h * 0.69, w, 2.5);
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(x, cy + h * 0.76, w, h);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+      ctx.fillRect(x, cy + 2, w, 1.6);
+      ctx.restore();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x + 4, bodyBottom, w - 8, 7);
+
+      ctx.fillStyle = "#475569";
+      ctx.beginPath();
+      ctx.roundRect(x + 2, cy - 5, w - 4, 7, [3, 8, 0, 0]);
+      ctx.fill();
+
+      if (typeof wireY === "number" && variantIndex === 0) {
+        drawPantograph(ctx, x + w * 0.26, cy - 5, wireY, timeSec, speedKmh || 0, variantIndex + 4);
+      }
+
+      const bandX = x + 12;
+      const bandW = w - 24;
+      const bandY = cy + h * 0.2;
+      const bandH = Math.min(22, h * 0.25);
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(bandX, bandY, bandW, bandH, 5);
+      ctx.fill();
+      const panes = Math.max(3, Math.floor(bandW / 30));
+      const paneW = bandW / panes - 4;
+      for (let i = 0; i < panes; i++) {
+        ctx.fillStyle = "#7dd3fc";
+        ctx.beginPath();
+        ctx.roundRect(bandX + 2 + i * (bandW / panes), bandY + 2, paneW, bandH - 4, 3);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.fillRect(bandX + 4 + i * (bandW / panes), bandY + 3, 3, bandH - 6);
+      }
+    }
+
     function drawElectricLeadCar(ctx, x, y, w, h, wheelAngle, timeSec, speedKmh, wireY, isSapsanStyle = false) {
+      if (isSapsanStyle) {
+        drawSapsanLeadCar(ctx, x, y, w, h, wheelAngle, timeSec, speedKmh, wireY);
+        return;
+      }
       const vib = Math.sin(timeSec * (isSapsanStyle ? 42 : 25)) * (speedKmh > 0 ? (isSapsanStyle ? 1.8 : 1.35) : 0.3);
       const ly = y + vib;
 
@@ -4475,8 +5952,11 @@
       ctx.fill();
     }
 
-    // Вагони: для електрички — плоскі прямокутні, для Сапсану — обтічні загострені стики
     function drawElectricMotorCar(ctx, x, y, w, h, wheelAngle, timeSec, variantIndex, wireY, speedKmh, isSapsanStyle = false) {
+      if (isSapsanStyle) {
+        drawSapsanMidCar(ctx, x, y, w, h, wheelAngle, timeSec, variantIndex, wireY, speedKmh);
+        return;
+      }
       const vib = Math.sin(timeSec * (isSapsanStyle ? 42 : 25) + variantIndex * 1.1) * (isSapsanStyle ? 1.8 : 1.25);
       const cy = y + vib;
 
@@ -4584,7 +6064,146 @@
       }
     }
 
+    function drawHeavyDieselLocomotive(ctx, x, y, w, h, wheelAngle, timeSec, speedKmh) {
+      const vib = Math.sin(timeSec * 36) * (speedKmh > 0 ? 1.8 : 0.25);
+      const ly = y + vib;
+
+      const beam = ctx.createLinearGradient(x + w, ly + h * 0.45, x + w + 190, ly + h * 0.85);
+      beam.addColorStop(0, "rgba(255, 240, 170, 0.4)");
+      beam.addColorStop(1, "rgba(255, 240, 170, 0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(x + w, ly + h * 0.2);
+      ctx.lineTo(x + w + 190, ly + h * 0.35);
+      ctx.lineTo(x + w + 190, ly + h * 1.1);
+      ctx.lineTo(x + w, ly + h * 0.8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#0b0f14";
+      ctx.beginPath();
+      ctx.roundRect(x + w * 0.3, ly + h - 4, w * 0.4, 14, 5);
+      ctx.fill();
+
+      drawBogie(ctx, x + w * 0.03, ly + h, w * 0.3, wheelAngle, 3);
+      drawBogie(ctx, x + w * 0.67, ly + h, w * 0.3, wheelAngle, 3);
+
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(x - 4, ly + h - 10, w + 10, 11);
+
+      ctx.fillStyle = "#475569";
+      ctx.beginPath();
+      ctx.moveTo(x + w + 2, ly + h - 10);
+      ctx.lineTo(x + w + 14, ly + h + 6);
+      ctx.lineTo(x + w - 2, ly + h + 6);
+      ctx.closePath();
+      ctx.fill();
+
+      const cabW = w * 0.3;
+
+      const bodyGrad = ctx.createLinearGradient(0, ly + 12, 0, ly + h);
+      bodyGrad.addColorStop(0, "#22c55e");
+      bodyGrad.addColorStop(0.5, "#15803d");
+      bodyGrad.addColorStop(1, "#052e16");
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.roundRect(x + cabW - 4, ly + 12, w - cabW + 4, h - 22, [4, 9, 2, 2]);
+      ctx.fill();
+
+      ctx.fillStyle = "#052e16";
+      for (let gx = x + cabW + 6; gx < x + w - 22; gx += 11) {
+        ctx.fillRect(gx, ly + 26, 6, h - 54);
+      }
+
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(x + cabW - 4, ly + h - 26, w - cabW + 4, 5);
+
+      const radX = x + w * 0.44;
+      const radW = w * 0.24;
+      ctx.fillStyle = "#14532d";
+      ctx.beginPath();
+      ctx.roundRect(radX, ly + 4, radW, 11, [3, 3, 0, 0]);
+      ctx.fill();
+      ctx.strokeStyle = "#86efac";
+      ctx.lineWidth = 1.2;
+      for (let k = 1; k < 5; k++) {
+        const lx = radX + (radW / 5) * k;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly + 6);
+        ctx.lineTo(lx, ly + 13);
+        ctx.stroke();
+      }
+
+      const cabGrad = ctx.createLinearGradient(0, ly - 6, 0, ly + h);
+      cabGrad.addColorStop(0, "#16a34a");
+      cabGrad.addColorStop(0.6, "#166534");
+      cabGrad.addColorStop(1, "#052e16");
+      ctx.fillStyle = cabGrad;
+      ctx.beginPath();
+      ctx.roundRect(x, ly - 4, cabW, h - 6, [8, 3, 2, 2]);
+      ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(x - 3, ly - 9, cabW + 6, 6, 3);
+      ctx.fill();
+
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(x, ly + h - 26, cabW, 5);
+
+      const winH2 = Math.min(24, h * 0.3);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(x + cabW * 0.14, ly + 6, cabW * 0.72, winH2 + 3);
+      ctx.fillStyle = "#bae6fd";
+      ctx.fillRect(x + cabW * 0.18, ly + 8, cabW * 0.64, winH2 - 1);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(x + cabW * 0.48, ly + 8, 2.5, winH2 - 1);
+
+      ctx.fillStyle = "#fef9c3";
+      ctx.beginPath();
+      ctx.arc(x + cabW * 0.5, ly - 12, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#e5e7eb";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x + w - 18, ly + 22);
+      ctx.lineTo(x + w - 18, ly + h - 12);
+      ctx.moveTo(x + w - 18, ly + 22);
+      ctx.lineTo(x + w - 2, ly + 28);
+      ctx.stroke();
+
+      const stackX = x + w * 0.84;
+      const stackBaseY = ly + 12;
+      const stackTopY = ly - 18;
+      ctx.fillStyle = "#1f2937";
+      ctx.fillRect(stackX - 5, stackTopY, 10, stackBaseY - stackTopY);
+      ctx.fillStyle = "#374151";
+      ctx.beginPath();
+      ctx.moveTo(stackX - 8, stackTopY);
+      ctx.lineTo(stackX + 8, stackTopY);
+      ctx.lineTo(stackX + 5, stackTopY - 5);
+      ctx.lineTo(stackX - 5, stackTopY - 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#4b5563";
+      ctx.fillRect(stackX - 6, stackBaseY - 4, 12, 4);
+
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.arc(x + w + 1, ly + 20, 4.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + w + 1, ly + h - 28, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      return { x: stackX, y: stackTopY - 6 };
+    }
+
     function drawDieselLocomotive(ctx, x, y, w, h, wheelAngle, timeSec, speedKmh, isHeavyCoalMode = false) {
+      if (isHeavyCoalMode) {
+        return drawHeavyDieselLocomotive(ctx, x, y, w, h, wheelAngle, timeSec, speedKmh);
+      }
       const vib = Math.sin(timeSec * (isHeavyCoalMode ? 36 : 16)) * (speedKmh > 0 ? (isHeavyCoalMode ? 1.8 : 0.65) : 0.25);
       const ly = y + vib;
 
@@ -4623,596 +6242,827 @@
       const hoodW = w * 0.68;
       const hoodGrad = ctx.createLinearGradient(0, ly + 8, 0, ly + h);
       hoodGrad.addColorStop(0, isHeavyCoalMode ? "#ea580c" : "#b91c1c");
-      hoodGrad.addColorStop(0.55, isHeavyCoalMode ? "#c2410c" : "#991b1b");
-      hoodGrad.addColorStop(1, isHeavyCoalMode ? "#7c2d12" : "#5c1111");
+      hoodGrad.addColorStop(0.55, isHeavyCoalMode ? "#9a3412" : "#7f1d1d");
+      hoodGrad.addColorStop(1, "#450a0a");
       ctx.fillStyle = hoodGrad;
       ctx.beginPath();
-      ctx.roundRect(x + 3, ly + 9, hoodW, h - 16, [6, 4, 0, 0]);
+      ctx.roundRect(x + w - hoodW, ly + 8, hoodW, h - 16, [3, 6, 2, 2]);
       ctx.fill();
 
-      ctx.fillStyle = "#1f2937";
-      for (let gx = x + 14; gx < x + hoodW - 18; gx += 24) {
-        ctx.fillRect(gx, ly + 16, 14, h * 0.34);
+      ctx.fillStyle = "#450a0a";
+      for (let gx = x + w - hoodW + 10; gx < x + w - 18; gx += 12) {
+        ctx.fillRect(gx, ly + 18, 7, h - 38);
       }
 
-      const stackX = x + hoodW * 0.56;
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(stackX, ly + 2, 10, 8);
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(x + w - hoodW, ly + h - 15, hoodW, 4);
 
-      if (Math.random() < (isHeavyCoalMode ? 0.55 : 0.38)) {
-        smokeParticles.push({
-          x: stackX + 5,
-          y: ly + 1,
-          vx: -38 - speedKmh * 1.3 - Math.random() * 16,
-          vy: -18 - Math.random() * 12,
-          r: 3.8 + Math.random() * 3.4,
-          alpha: 0.42
-        });
-      }
-
-      const cabX = x + hoodW;
-      const cabW = w - hoodW;
+      const cabX = x;
+      const cabW = w * 0.34;
       const cabGrad = ctx.createLinearGradient(0, ly, 0, ly + h);
       cabGrad.addColorStop(0, isHeavyCoalMode ? "#f97316" : "#dc2626");
-      cabGrad.addColorStop(1, isHeavyCoalMode ? "#9a3412" : "#7f1d1d");
+      cabGrad.addColorStop(0.65, isHeavyCoalMode ? "#c2410c" : "#991b1b");
+      cabGrad.addColorStop(1, "#450a0a");
       ctx.fillStyle = cabGrad;
       ctx.beginPath();
-      ctx.roundRect(cabX - 2, ly, cabW, h - 7, [6, 11, 0, 0]);
+      ctx.roundRect(cabX, ly, cabW, h - 8, [6, 4, 2, 2]);
       ctx.fill();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(cabX - 2, ly - 4, cabW + 4, 5);
 
       ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(x + 2, ly + h * 0.65, w - 2, 5);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x + 2, ly + h * 0.71, w - 2, 2);
+      ctx.fillRect(cabX, ly + h - 16, cabW, 5);
 
+      const winW = cabW * 0.34;
+      const winH = Math.min(22, h * 0.28);
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(cabX + cabW * 0.12, ly + 11, winW, winH);
+      ctx.fillRect(cabX + cabW * 0.54, ly + 11, winW, winH);
       ctx.fillStyle = "#bae6fd";
-      ctx.beginPath();
-      ctx.roundRect(cabX + cabW * 0.14, ly + 11, cabW * 0.35, h * 0.27, 3);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.roundRect(cabX + cabW * 0.55, ly + 11, cabW * 0.34, h * 0.27, 3);
-      ctx.fill();
+      ctx.fillRect(cabX + cabW * 0.14, ly + 13, winW - 4, winH - 4);
+      ctx.fillRect(cabX + cabW * 0.56, ly + 13, winW - 4, winH - 4);
 
       ctx.fillStyle = "#fef08a";
       ctx.beginPath();
-      ctx.arc(cabX + cabW - 2, ly + 9, 4, 0, Math.PI * 2);
+      ctx.arc(x + w + 1, ly + 18, 4.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(x + w - 1, ly + h * 0.67, 4, 0, Math.PI * 2);
+      ctx.arc(x + w + 1, ly + h - 22, 3.6, 0, Math.PI * 2);
       ctx.fill();
+
+      const stackX = x + w * 0.82;
+      const stackBaseY = ly + 8;
+      const stackTopY = stackBaseY - 17;
+      ctx.fillStyle = "#475569";
+      ctx.fillRect(stackX - 4.5, stackTopY, 9, stackBaseY - stackTopY);
+      ctx.fillStyle = "#94a3b8";
+      ctx.beginPath();
+      ctx.moveTo(stackX - 7, stackTopY);
+      ctx.lineTo(stackX + 7, stackTopY);
+      ctx.lineTo(stackX + 5, stackTopY - 5);
+      ctx.lineTo(stackX - 5, stackTopY - 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#4b5563";
+      ctx.fillRect(stackX - 5.5, stackBaseY - 3, 11, 3);
+
+      return { x: stackX, y: stackTopY - 6 };
     }
 
     function drawPassengerCar(ctx, x, y, w, h, wheelAngle, timeSec, variantIndex) {
-      const vib = Math.sin(timeSec * 15 + variantIndex * 1.1) * 0.65;
+      const vib = Math.sin(timeSec * 16 + variantIndex * 1.4) * 0.65;
       const cy = y + vib;
 
-      const bogieW = Math.min(68, w * 0.24);
+      const bogieW = Math.min(64, w * 0.24);
       drawBogie(ctx, x + w * 0.12, cy + h, bogieW, wheelAngle, 2);
       drawBogie(ctx, x + w * 0.88 - bogieW, cy + h, bogieW, wheelAngle, 2);
 
-      const palettes = [
-        ["#1d5e43", "#144531", "#0c2b1e"],
-        ["#22577a", "#173f59", "#0e2738"],
-        ["#2d6a4f", "#1b4332", "#0f291e"]
-      ];
-      const pal = palettes[variantIndex % palettes.length];
-
       const bodyGrad = ctx.createLinearGradient(0, cy, 0, cy + h);
-      bodyGrad.addColorStop(0, pal[0]);
-      bodyGrad.addColorStop(0.6, pal[1]);
-      bodyGrad.addColorStop(1, pal[2]);
+      bodyGrad.addColorStop(0, "#3b82f6");
+      bodyGrad.addColorStop(0.55, "#1d4ed8");
+      bodyGrad.addColorStop(1, "#1e3a8a");
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.roundRect(x, cy, w, h, [8, 8, 5, 5]);
+      ctx.roundRect(x, cy, w, h, [5, 5, 3, 3]);
       ctx.fill();
 
-      ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(x + 2, cy + h * 0.64, w - 4, 4.5);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x + 2, cy - 4, w - 4, 5);
 
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(x + 2, cy + h - 7, w - 4, 7);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(x + 1, cy + h * 0.62, w - 2, 4);
 
-      ctx.fillStyle = "#4b5563";
-      ctx.beginPath();
-      ctx.roundRect(x - 3, cy - 8, w + 6, 10, 4);
-      ctx.fill();
-
-      ctx.fillStyle = "#64748b";
-      for (let vx = x + 28; vx < x + w - 28; vx += 56) {
-        ctx.fillRect(vx, cy - 12, 12, 4);
-      }
-
-      const winCount = Math.max(2, Math.floor((w - 36) / 46));
-      const winW = Math.min(26, (w - 44) / (winCount + 1.3));
-      const winH = Math.min(24, h * 0.26);
-      const step = (w - 28) / winCount;
+      const winCount = Math.max(3, Math.floor((w - 28) / 36));
+      const winW = Math.min(22, (w - 36) / (winCount + 1.2));
+      const winH = Math.min(20, h * 0.24);
+      const step = (w - 24) / winCount;
 
       for (let i = 0; i < winCount; i++) {
-        const wx = x + 16 + i * step;
+        const wx = x + 14 + i * step;
         const wy = cy + h * 0.22;
 
         ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.roundRect(wx - 1.5, wy - 1.5, winW + 3, winH + 3, 3.5);
-        ctx.fill();
+        ctx.fillRect(wx - 1.5, wy - 1.5, winW + 3, winH + 3);
 
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.roundRect(wx, wy, winW, winH, 2);
-        ctx.fill();
+        ctx.fillStyle = "#bae6fd";
+        ctx.fillRect(wx, wy, winW, winH);
       }
     }
 
-    function drawLyingPugOnRoof(ctx, px, py, timeSec, speedKmh, slipActive, speedTier, opts = {}) {
-      const {
-        isOtherPlayer = false,
-        coatColor = "#38bdf8",
-        labelText = ""
-      } = opts;
+    function drawLyingPugOnRoof(ctx, pugX, roofTopY, timeSec, speedKmh, slipActive, mode = "train", mpOpts = null) {
+      const isPlane = mode === "plane";
+      const isSapsan = mode === "sapsan";
+      const isDieselCoal = mode === "diesel_coal";
+      const isElectric = mode === "electric";
+      const isOtherPlayer = Boolean(mpOpts && mpOpts.isOtherPlayer);
+      const scale = isPlane ? 0.6 : isSapsan ? 1.12 : isDieselCoal ? 1.1 : isElectric ? 1.08 : 1.0;
 
-      const freq = speedTier === "sapsan" ? 88 : speedTier === "diesel_coal" ? 72 : speedTier === "electric" ? 56 : 36;
-      const amp = slipActive
-        ? (speedTier === "sapsan" ? 3.5 : speedTier === "diesel_coal" ? 2.8 : speedTier === "electric" ? 2.1 : 1.1)
-        : speedKmh > 5
-          ? Math.sin(timeSec * (speedTier === "sapsan" ? 34 : speedTier === "diesel_coal" ? 28 : speedTier === "electric" ? 20 : 12)) * (speedTier === "sapsan" ? 1.4 : speedTier === "diesel_coal" ? 1.1 : speedTier === "electric" ? 0.75 : 0.35)
-          : 0;
-      const tremble = slipActive ? Math.sin(timeSec * freq) * amp : amp;
+      const shakeX = slipActive ? Math.sin(timeSec * 58) * (isPlane ? 3.4 : isSapsan ? 2.8 : 2.1) : 0;
+      const shakeY = slipActive ? Math.cos(timeSec * 46) * (isPlane ? 2.4 : isSapsan ? 1.8 : 1.3) : 0;
+      const bodyTilt = slipActive
+        ? Math.sin(timeSec * 24) * (isPlane ? 0.14 : isSapsan ? 0.11 : 0.08)
+        : (speedKmh > 1 ? -0.025 : 0);
+
       ctx.save();
-      ctx.translate(px + tremble, py);
+      ctx.translate(pugX + shakeX, roofTopY + shakeY);
+      ctx.scale(scale, scale);
+      ctx.rotate(bodyTilt);
 
-      ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+      const showTracksuit = isOtherPlayer ? false : state.equipped.tracksuit;
+      const showBalaclava = isOtherPlayer ? false : state.equipped.balaclava;
+      const showGoggles = isOtherPlayer ? false : state.equipped.snowGoggles;
+      const showGloves = isOtherPlayer ? false : state.equipped.gloves;
+      const showGripGloves = isOtherPlayer ? false : state.equipped.glovesGrip;
+      const showHeadGopro = isOtherPlayer ? false : state.equipped.head;
+      const showCleanOrProGopro = isOtherPlayer ? false : (state.equipped.headClean || state.equipped.headPro);
+
+      ctx.fillStyle = "#241c17";
       ctx.beginPath();
-      ctx.ellipse(0, -1, 26, 3.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(-28, -4, 7, 4.5, -0.15, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = isOtherPlayer ? coatColor : (state.equipped.tracksuit ? "#1e40af" : "#c8a06e");
+      ctx.fillStyle = showTracksuit ? "#111318" : "#c8a06e";
       ctx.beginPath();
-      ctx.roundRect(-28, -6.5, 13, 5, 2.5);
+      ctx.roundRect(-24, -10, 14, 8, 3);
       ctx.fill();
-
-      ctx.strokeStyle = "#211a16";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.arc(-21, -10.5, 3.6, 0, Math.PI * 1.7);
-      ctx.stroke();
-
-      ctx.fillStyle = isOtherPlayer ? coatColor : (state.equipped.tracksuit ? "#2563eb" : "#d8b484");
-      ctx.beginPath();
-      ctx.ellipse(-3, -7, 20, 6.2, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (!isOtherPlayer && state.equipped.tracksuit) {
-        ctx.strokeStyle = "#f8fafc";
-        ctx.lineWidth = 1.4;
+      if (showTracksuit) {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(-18, -7.5);
-        ctx.lineTo(10, -7.5);
+        ctx.moveTo(-22, -7);
+        ctx.lineTo(-12, -7);
         ctx.stroke();
       }
 
-      ctx.fillStyle = isOtherPlayer ? coatColor : (state.equipped.tracksuit ? "#1d4ed8" : "#c8a06e");
+      ctx.fillStyle = showTracksuit ? "#111318" : "#d8b484";
       ctx.beginPath();
-      ctx.roundRect(13, -6, 15, 5, 2.5);
+      ctx.ellipse(-6, -12, 22, 11.5, 0, 0, Math.PI * 2);
       ctx.fill();
-
-      if (!isOtherPlayer && state.equipped.gloves) {
-        ctx.fillStyle = state.equipped.glovesGrip ? "#f59e0b" : "#4ade80";
+      if (showTracksuit) {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(21, -6.8, 8.5, 6, 2.5);
-        ctx.fill();
+        ctx.moveTo(-22, -14);
+        ctx.lineTo(10, -14);
+        ctx.moveTo(-22, -9);
+        ctx.lineTo(10, -9);
+        ctx.stroke();
       }
 
+      const pawSwing = slipActive
+        ? Math.sin(timeSec * 38) * 5
+        : (speedKmh > 1 ? Math.sin(timeSec * 14) * 1.4 : 0);
+      ctx.fillStyle = showTracksuit ? "#181b22" : "#d8b484";
+      ctx.beginPath();
+      ctx.ellipse(8 + pawSwing * 0.4, -4 + pawSwing * 0.25, 9, 4.5, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (showGloves) {
+        ctx.fillStyle = showGripGloves ? "#f59e0b" : "#4ade80";
+        ctx.strokeStyle = showGripGloves ? "#78350f" : "#166534";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(13 + pawSwing * 0.4, -4 + pawSwing * 0.25, 6.2, 5.2, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      const headLiftY = slipActive ? -22 + Math.sin(timeSec * 28) * 1.5 : -19;
       ctx.fillStyle = "#d8b484";
       ctx.beginPath();
-      ctx.arc(16, -11, 9, 0, Math.PI * 2);
+      ctx.arc(16, headLiftY, 12.5, 0, Math.PI * 2);
       ctx.fill();
-
-      if (!isOtherPlayer && state.equipped.balaclava) {
-        ctx.fillStyle = "#1e293b";
-        ctx.beginPath();
-        ctx.arc(16, -11, 9.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
 
       ctx.fillStyle = "#211a16";
       ctx.beginPath();
-      ctx.ellipse(10.5, -14, 6, 3.5, -0.25, 0, Math.PI * 2);
+      ctx.ellipse(12, headLiftY - 9, 5, 7, -0.45, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = "#231b17";
       ctx.beginPath();
-      ctx.ellipse(22.5, -9.8, 4.5, 3.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(24, headLiftY + 2, 7.5, 5.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#141110";
+      ctx.fillStyle = "#0d0b0a";
       ctx.beginPath();
-      ctx.arc(18.5, -12, 2, 0, Math.PI * 2);
+      ctx.ellipse(28, headLiftY + 0.5, 2.6, 1.8, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      if (!isOtherPlayer && state.equipped.head) {
-        ctx.strokeStyle = "#1e293b";
-        ctx.lineWidth = 1.9;
+      if (showBalaclava) {
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(11.5, -18);
-        ctx.lineTo(14.5, -4.5);
+        ctx.arc(16, headLiftY, 13, Math.PI * 0.72, Math.PI * 2.15);
+        ctx.lineTo(20, headLiftY + 9);
+        ctx.lineTo(8, headLiftY + 8);
+        ctx.closePath();
+        ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = state.equipped.headPro ? "#fbbf24" : "#181d26";
-        ctx.fillRect(12.5, -23.5, 9.5, 6);
-        ctx.fillStyle = state.goproRecording ? "#ef4444" : "#38bdf8";
+        ctx.fillStyle = "#d8b484";
         ctx.beginPath();
-        ctx.arc(20.5, -20.5, 1.7, 0, Math.PI * 2);
+        ctx.ellipse(22, headLiftY + 2.5, 8.2, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#231b17";
+        ctx.beginPath();
+        ctx.ellipse(24.5, headLiftY + 2.5, 6, 3.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0d0b0a";
+        ctx.beginPath();
+        ctx.ellipse(28, headLiftY + 1, 2.3, 1.6, 0, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      if (labelText) {
-        ctx.font = "700 10px 'Segoe UI', sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(9, 12, 18, 0.72)";
-        ctx.fillRect(-26, -34, 52, 13);
-        ctx.fillStyle = isOtherPlayer ? "#f8fafc" : "#fbbf24";
-        ctx.fillText(labelText, 0, -24);
-      }
+      ctx.fillStyle = "#141110";
+      ctx.beginPath();
+      ctx.arc(20, headLiftY - 2.5, 2.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(20.8, headLiftY - 3.3, 1.0, 0, Math.PI * 2);
+      ctx.fill();
 
-      ctx.restore();
-    }
-
-    function drawWindEffect(ctx, w, h, timeSec, speedKmh, slipActive, speedTier) {
-      const speedNorm = Math.min(1, Math.max(0, speedKmh / SAPSAN_MAX_SPEED_KMH));
-      if (speedNorm <= 0.02) return;
-
-      const modeWindScale = speedTier === "sapsan" ? 2.2 : speedTier === "diesel_coal" ? 1.85 : speedTier === "electric" ? 1.35 : 0.55;
-      const intensity = (slipActive ? 1.45 : speedNorm * 0.72) * modeWindScale;
-      ctx.save();
-      ctx.strokeStyle = slipActive
-        ? `rgba(255, 255, 255, ${(speedTier === "sapsan" ? 0.55 : speedTier === "diesel_coal" ? 0.46 : speedTier === "electric" ? 0.34 : 0.16 + Math.sin(timeSec * 14) * 0.05).toFixed(3)})`
-        : `rgba(226, 232, 240, ${(0.15 * speedNorm * modeWindScale).toFixed(3)})`;
-      ctx.lineWidth = speedTier === "sapsan" ? 3.5 : speedTier === "diesel_coal" ? (slipActive ? 3.2 : 2.3) : slipActive && speedTier === "electric" ? 2.5 : (speedTier === "electric" ? 1.8 : 1.15);
-
-      const activeStreaks = speedTier === "sapsan" || speedTier === "diesel_coal" ? windStreaks : speedTier === "electric" ? windStreaks.slice(0, 44) : windStreaks.slice(0, 16);
-      activeStreaks.forEach((s) => {
-        const travel = ((timeSec * (360 + speedNorm * 2200) * s.speedMult) % (w + s.len * 2));
-        const x2 = w + s.len - travel;
-        const x1 = x2 + s.len * (0.75 + intensity * 0.85);
-        const y = h * s.yRatio + Math.sin(timeSec * (speedTier === "sapsan" ? 22 : speedTier === "diesel_coal" ? 18 : 12) + s.xRatio * 24) * (slipActive ? 14 : 4);
-
+      if (showGoggles) {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.6;
         ctx.beginPath();
-        ctx.moveTo(x1, y);
-        ctx.lineTo(x2, y + (slipActive ? 4.5 : 1.2));
-        ctx.stroke();
-      });
-
-      ctx.restore();
-    }
-
-    function drawTrainScene(canvas, timeSec, dt, mode) {
-      if (!canvas) return;
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
-        canvas.width = Math.floor(rect.width * dpr);
-        canvas.height = Math.floor(rect.height * dpr);
-      }
-
-      const ctx = canvas.getContext("2d");
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      const w = rect.width;
-      const h = rect.height;
-
-      const activeRoute = (mode === "ride" || mode === "mini") ? state.routeMode : "train";
-      const isSapsan = activeRoute === "sapsan";
-      const isElectric = activeRoute === "electric" || isSapsan;
-      const isDieselCoal = activeRoute === "diesel_coal";
-      const routeMax = getRouteMaxSpeed(activeRoute);
-      const currentSpeed = mode === "ride"
-        ? state.ride.speed
-        : mode === "mini" ? Math.round(routeMax * 0.88) : TRAIN_MAX_SPEED_KMH;
-      const isSlip = mode === "ride" && state.ride.slipActive;
-
-      const sapsanElapsed = mode === "ride" ? state.ride.elapsed : (mode === "mini" ? 70 : 0);
-      const sapsanDayFactor = getSapsanDayFactor(sapsanElapsed);
-
-      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
-      if (isSapsan) {
-        sky.addColorStop(0, lerpColor("#060a14", "#2563eb", sapsanDayFactor));
-        sky.addColorStop(0.6, lerpColor("#0f1c36", "#7dd3fc", sapsanDayFactor));
-        sky.addColorStop(1, lerpColor("#1e3254", "#e0f2fe", sapsanDayFactor));
-      } else if (isDieselCoal) {
-        sky.addColorStop(0, "#38bdf8");
-        sky.addColorStop(0.6, "#bae6fd");
-        sky.addColorStop(1, "#e0f2fe");
-      } else {
-        sky.addColorStop(0, "#0b1320");
-        sky.addColorStop(0.6, "#1a2f44");
-        sky.addColorStop(1, "#2f4f6b");
-      }
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h * 0.72);
-
-      const speedPx = isSapsan
-        ? (currentSpeed / SAPSAN_MAX_SPEED_KMH) * 2350
-        : isDieselCoal
-          ? (currentSpeed / DIESEL_COAL_MAX_SPEED_KMH) * 1560
-          : isElectric
-            ? (currentSpeed / ELECTRIC_MAX_SPEED_KMH) * 1020
-            : (currentSpeed / TRAIN_MAX_SPEED_KMH) * 440;
-
-      if (isSapsan) {
-        if (sapsanElapsed < 27) {
-          drawCityBackground(ctx, w, h, timeSec, speedPx, true, 0);
-        } else if (sapsanElapsed < 56) {
-          drawFieldsBackground(ctx, w, h, timeSec, speedPx, 0);
-        } else if (sapsanElapsed < 67) {
-          const tFade = clamp01((sapsanElapsed - 56) / 11);
-          ctx.save();
-          ctx.globalAlpha = 1 - tFade;
-          drawFieldsBackground(ctx, w, h, timeSec, speedPx, tFade);
-          ctx.restore();
-
-          ctx.save();
-          ctx.globalAlpha = tFade;
-          drawCityBackground(ctx, w, h, timeSec, speedPx, true, tFade);
-          ctx.restore();
-        } else {
-          drawCityBackground(ctx, w, h, timeSec, speedPx, true, 1);
-        }
-      } else if (isDieselCoal) {
-        drawDayForestBackground(ctx, w, h, timeSec, speedPx);
-      } else if (activeRoute === "electric") {
-        drawCityBackground(ctx, w, h, timeSec, speedPx, true, 0);
-      } else {
-        drawFieldsBackground(ctx, w, h, timeSec, speedPx, 0.35);
-      }
-
-      const carCount = mode === "mini" ? 2 : 3;
-      const gap = mode === "mini" ? 8 : 10;
-      const carH = Math.min(h * 0.32, mode === "mini" ? 62 : 122);
-      const maxTotalW = w * (mode === "mini" ? 0.9 : 0.88);
-      const locoRatio = isElectric ? 1.0 : 0.86;
-      const unitW = (maxTotalW - gap * carCount) / (carCount + locoRatio);
-      const passW = Math.max(80, unitW);
-      const locoW = Math.max(75, unitW * locoRatio);
-      const totalW = passW * carCount + locoW + gap * carCount;
-      const startX = (w - totalW) * 0.5;
-      const carY = h * 0.745 - carH - 12;
-      const wireY = isElectric ? Math.max(24, carY - Math.max(22, carH * 0.25)) : null;
-
-      const poleSpacing = isSapsan ? 120 : isDieselCoal ? 155 : isElectric ? 195 : 270;
-      const poleFactor = isSapsan ? 1.7 : isDieselCoal ? 1.45 : isElectric ? 1.2 : 0.52;
-      const poleScroll = (timeSec * speedPx * poleFactor) % poleSpacing;
-      for (let px = -poleScroll + 105; px < w + poleSpacing; px += poleSpacing) {
-        ctx.strokeStyle = isDieselCoal ? "#475569" : "#334155";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(px, h * 0.73);
-        ctx.lineTo(px, isElectric && wireY !== null ? wireY - 12 : h * 0.44);
+        ctx.moveTo(6, headLiftY - 4);
+        ctx.lineTo(27, headLiftY - 4);
         ctx.stroke();
 
-        if (isElectric && wireY !== null) {
-          ctx.strokeStyle = "#475569";
-          ctx.lineWidth = 2;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(14, headLiftY - 8.5, 11.5, 7.5, 2.5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.roundRect(15.5, headLiftY - 7.2, 8.5, 5, 1.5);
+        ctx.fill();
+      }
+
+      if (showHeadGopro) {
+        ctx.save();
+        ctx.translate(15, headLiftY - 14.5);
+        ctx.fillStyle = state.equipped.headPro ? "#18181b" : "#1e293b";
+        ctx.strokeStyle = state.equipped.headPro ? "#fbbf24" : (state.equipped.headClean ? "#38bdf8" : "#94a3b8");
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(-6, -5, 12, 8.5, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = state.equipped.headPro ? "#f59e0b" : "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(2.5, -0.8, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!showCleanOrProGopro) {
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 0.9;
           ctx.beginPath();
-          ctx.moveTo(px - 14, wireY - 4);
-          ctx.lineTo(px + 18, wireY - 4);
+          ctx.moveTo(0.8, -2.5);
+          ctx.lineTo(4.2, 0.9);
           ctx.stroke();
         }
+        ctx.restore();
       }
 
-      if (isElectric && wireY !== null) {
-        ctx.strokeStyle = "rgba(226, 232, 240, 0.82)";
-        ctx.lineWidth = 1.8;
+      if (mpOpts && mpOpts.labelText) {
+        ctx.font = "bold 11px 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        const tw = ctx.measureText(mpOpts.labelText).width + 10;
+        ctx.fillStyle = isOtherPlayer ? "rgba(15, 23, 42, 0.78)" : "rgba(255, 179, 0, 0.92)";
+        ctx.beginPath();
+        ctx.roundRect(6 - tw * 0.5, headLiftY - 34, tw, 15, 5);
+        ctx.fill();
+        ctx.fillStyle = isOtherPlayer ? "#7dd3fc" : "#0b0d10";
+        ctx.fillText(mpOpts.labelText, 6, headLiftY - 23);
+      }
+
+      ctx.restore();
+    }
+
+    function drawTrainScene(canvasEl, timeSec, speedKmh, opts = {}) {
+      const ctx = canvasEl.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvasEl.getBoundingClientRect();
+      const w = Math.max(1, rect.width);
+      const h = Math.max(1, rect.height);
+
+      if (canvasEl.width !== Math.round(w * dpr) || canvasEl.height !== Math.round(h * dpr)) {
+        canvasEl.width = Math.round(w * dpr);
+        canvasEl.height = Math.round(h * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const mode = opts.mode || "train";
+      const isRideMode = Boolean(opts.isRideMode);
+      const slipActive = Boolean(opts.slipActive);
+      const elapsedSec = typeof opts.elapsedSec === "number" ? opts.elapsedSec : 0;
+
+      if (mode === "plane") {
+        drawAirplaneScene(ctx, w, h, timeSec, speedKmh, elapsedSec, isRideMode, slipActive);
+        ctx.restore();
+        return;
+      }
+
+      const isElectric = mode === "electric";
+      const isDieselCoal = mode === "diesel_coal";
+      const isSapsan = mode === "sapsan";
+      const isDayTheme = isElectric || isDieselCoal || isSapsan;
+
+      const speedPx = speedKmh * 5.2;
+      const wheelAngle = timeSec * (speedPx / 11);
+
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.74);
+      if (isSapsan) {
+        sky.addColorStop(0, "#1d4ed8");
+        sky.addColorStop(0.55, "#60a5fa");
+        sky.addColorStop(1, "#dbeafe");
+      } else if (isDieselCoal) {
+        sky.addColorStop(0, "#0284c7");
+        sky.addColorStop(0.55, "#38bdf8");
+        sky.addColorStop(1, "#bae6fd");
+      } else if (isElectric) {
+        sky.addColorStop(0, "#0369a1");
+        sky.addColorStop(0.55, "#38bdf8");
+        sky.addColorStop(1, "#e0f2fe");
+      } else {
+        sky.addColorStop(0, "#121e2b");
+        sky.addColorStop(0.62, "#24394d");
+        sky.addColorStop(1, "#375269");
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h * 0.74);
+
+      if (isSapsan) {
+        drawDayForestBackground(ctx, w, h, timeSec, speedPx);
+      } else if (isDieselCoal) {
+        drawFieldsBackground(ctx, w, h, timeSec, speedPx, 0.9);
+      } else {
+        drawCityBackground(ctx, w, h, timeSec, speedPx, isElectric, isElectric ? 0.85 : 0.0);
+        drawFieldsBackground(ctx, w, h, timeSec, speedPx, isElectric ? 0.85 : 0.25);
+      }
+
+      const groundTop = h * 0.72;
+      const ground = ctx.createLinearGradient(0, groundTop, 0, h);
+      if (isSapsan) {
+        ground.addColorStop(0, "#475569");
+        ground.addColorStop(0.32, "#334155");
+        ground.addColorStop(1, "#1e293b");
+      } else if (isDieselCoal) {
+        ground.addColorStop(0, "#3f6212");
+        ground.addColorStop(0.28, "#3f3f46");
+        ground.addColorStop(1, "#18181b");
+      } else if (isElectric) {
+        ground.addColorStop(0, "#4d7c0f");
+        ground.addColorStop(0.26, "#475569");
+        ground.addColorStop(1, "#1e293b");
+      } else {
+        ground.addColorStop(0, "#24303c");
+        ground.addColorStop(0.3, "#1a222b");
+        ground.addColorStop(1, "#0f141a");
+      }
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, groundTop, w, h - groundTop);
+
+      const railY = h * 0.84;
+      const hasOverheadWire = isElectric || isSapsan;
+      const wireCarH = isRideMode ? Math.min(118, Math.max(76, h * 0.165)) : Math.min(92, Math.max(58, h * 0.21));
+      const wireY = hasOverheadWire ? railY - 8 - wireCarH - wireCarH * 0.55 : null;
+
+      const sleeperSpacing = 26;
+      const sleeperScroll = (timeSec * speedPx) % sleeperSpacing;
+      ctx.fillStyle = isDayTheme ? "#5c4033" : "#3a2b22";
+      for (let sx = -sleeperScroll - sleeperSpacing; sx < w + sleeperSpacing; sx += sleeperSpacing) {
+        ctx.fillRect(sx, railY - 2, 11, 16);
+      }
+
+      ctx.fillStyle = isDayTheme ? "#cbd5e1" : "#9fb0c2";
+      ctx.fillRect(0, railY - 3, w, 3.5);
+      ctx.fillStyle = isDayTheme ? "#64748b" : "#5c6d7e";
+      ctx.fillRect(0, railY + 9, w, 3);
+
+      const poleSpacing = hasOverheadWire ? 240 : 280;
+      const poleScroll = (timeSec * speedPx) % poleSpacing;
+
+      if (hasOverheadWire) {
+        ctx.strokeStyle = isSapsan ? "rgba(241, 245, 249, 0.72)" : "rgba(226, 232, 240, 0.62)";
+        ctx.lineWidth = isSapsan ? 2.2 : 1.8;
         ctx.beginPath();
         ctx.moveTo(0, wireY);
         ctx.lineTo(w, wireY);
         ctx.stroke();
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, wireY - 12);
+        ctx.lineTo(w, wireY - 12);
+        ctx.stroke();
       }
 
-      ctx.fillStyle = isDieselCoal ? "#4d7c0f" : isElectric ? "#1f2937" : "#385e24";
-      ctx.fillRect(0, h * 0.72, w, h * 0.28);
-      ctx.fillStyle = isDieselCoal ? "#78716c" : isElectric ? "#26323d" : "#4b5563";
-      ctx.fillRect(0, h * 0.72, w, h * 0.075);
-
-      const railScroll = (timeSec * speedPx) % 28;
-      const wheelAngle = (timeSec * speedPx) / (isSapsan ? 6.5 : isDieselCoal ? 8.5 : isElectric ? 11 : 15);
-
-      ctx.fillStyle = isDieselCoal ? "#451a03" : "#2d1e14";
-      for (let sx = -railScroll; sx < w + 28; sx += 20) {
-        ctx.fillRect(sx, h * 0.755, 9, 7);
-      }
-
-      ctx.fillStyle = isDieselCoal ? "#cbd5e1" : "#94a3b8";
-      ctx.fillRect(0, h * 0.745, w, 3.5);
-      ctx.fillRect(0, h * 0.778, w, 3.5);
-
-      let cursorX = startX;
-      const carPositions = [];
-      for (let c = 0; c < carCount; c++) {
-        if (c > 0) {
-          ctx.fillStyle = "#0f172a";
-          ctx.fillRect(cursorX - gap, carY + carH * 0.2, gap + 2, 10);
+      for (let px = -poleScroll + 120; px < w + poleSpacing; px += poleSpacing) {
+        ctx.fillStyle = isDayTheme ? "#475569" : "#2c3947";
+        const poleTop = hasOverheadWire ? wireY - 10 : railY - 150;
+        ctx.fillRect(px - 3, poleTop, 6, railY + 8 - poleTop);
+        if (hasOverheadWire) {
+          ctx.fillStyle = "#64748b";
+          ctx.fillRect(px - 26, wireY - 4, 34, 3.5);
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(px - 22, wireY - 1);
+          ctx.lineTo(px - 22, wireY + 2);
+          ctx.stroke();
         }
-        carPositions.push({ x: cursorX, w: passW });
-        if (isDieselCoal) {
-          drawCoalGonCar(ctx, cursorX, carY, passW, carH, wheelAngle, timeSec, c);
-        } else if (isElectric) {
-          drawElectricMotorCar(ctx, cursorX, carY, passW, carH, wheelAngle, timeSec, c, wireY, currentSpeed, isSapsan);
-        } else {
-          drawPassengerCar(ctx, cursorX, carY, passW, carH, wheelAngle, timeSec, c);
-        }
-        cursorX += passW + gap;
       }
 
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(cursorX - gap, carY + carH * 0.2, gap + 2, 10);
-      if (isElectric) {
-        drawElectricLeadCar(ctx, cursorX, carY, locoW, carH, wheelAngle, timeSec, currentSpeed, wireY, isSapsan);
-      } else {
-        drawDieselLocomotive(ctx, cursorX, carY, locoW, carH, wheelAngle, timeSec, currentSpeed, isDieselCoal);
-      }
+      let smokeSrc = null;
+      if (smokeParticles.length > 600) smokeParticles.splice(0, smokeParticles.length - 600);
 
       for (let i = smokeParticles.length - 1; i >= 0; i--) {
         const p = smokeParticles[i];
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.r += 12 * dt;
-        p.alpha -= 0.24 * dt;
-        if (p.alpha <= 0) {
+        if (p.c !== canvasEl) continue;
+        p.x += p.vx * (1 / 60);
+        p.y += p.vy * (1 / 60);
+        p.r += 14 * (1 / 60);
+        p.alpha -= 0.34 * (1 / 60);
+        if (p.alpha <= 0.02 || p.x < -60) {
           smokeParticles.splice(i, 1);
           continue;
         }
-        ctx.fillStyle = isDieselCoal ? `rgba(71, 85, 105, ${p.alpha.toFixed(3)})` : `rgba(203, 213, 225, ${p.alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(30, 41, 59, ${p.alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      const roofY = isDieselCoal ? (carY + 4) : (carY - (isElectric ? 5 : 8));
+      const carH = isRideMode ? Math.min(118, Math.max(76, h * 0.165)) : Math.min(92, Math.max(58, h * 0.21));
+      const carY = railY - carH - 8;
 
-      if (mode === "ride" && state.multiplayer.activeRide) {
-        const players = state.multiplayer.players.length ? state.multiplayer.players : [state.username || "Мопс", "Рекс"];
-        const myCar = carPositions[1] || carPositions[0];
-        drawLyingPugOnRoof(ctx, myCar.x + myCar.w * 0.65, roofY, timeSec, currentSpeed, isSlip, activeRoute, {
-          isOtherPlayer: false,
-          labelText: players[0] || "Ти"
+      if (isSapsan) {
+        const carCount = 4;
+        const leadW = isRideMode ? Math.min(280, Math.max(120, w * 0.155)) : Math.min(190, Math.max(70, w * 0.19));
+        const midW = isRideMode ? Math.min(255, Math.max(105, w * 0.14)) : Math.min(170, Math.max(62, w * 0.17));
+        const gap = isRideMode ? 10 : 6;
+        const totalTrainW = leadW + midW * carCount + gap * carCount;
+        const startX = isRideMode ? w * 0.5 - totalTrainW * 0.45 : w * 0.52 - totalTrainW * 0.5;
+
+        const carXs = [];
+        for (let i = 0; i < carCount; i++) carXs.push(startX + i * (midW + gap));
+        const car1X = carXs[0];
+        const car2X = carXs[carCount - 2];
+        const leadX = startX + carCount * (midW + gap);
+
+        carXs.forEach((cx, i) => {
+          drawElectricMotorCar(ctx, cx, carY, midW, carH, wheelAngle, timeSec, i, wireY, speedKmh, true);
         });
-        if (players[1]) {
-          drawLyingPugOnRoof(ctx, myCar.x + myCar.w * 0.26, roofY, timeSec + 0.5, currentSpeed, isSlip, activeRoute, {
-            isOtherPlayer: true,
-            coatColor: "#38bdf8",
-            labelText: players[1]
+        drawElectricLeadCar(ctx, leadX, carY, leadW, carH, wheelAngle, timeSec, speedKmh, wireY, true);
+
+        if (isRideMode) {
+          const mpPlayers = state.multiplayer.activeRide ? state.multiplayer.players : [];
+          const hasRearBuddy = mpPlayers.length >= 2;
+          const hasFrontBuddy = mpPlayers.length >= 3;
+
+          if (hasRearBuddy) {
+            drawLyingPugOnRoof(ctx, car1X + midW * 0.5, carY - 5, timeSec, speedKmh, false, "sapsan", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[1]
+            });
+          }
+          if (hasFrontBuddy) {
+            drawLyingPugOnRoof(ctx, leadX + leadW * 0.65, carY - 3, timeSec, speedKmh, false, "sapsan", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[2]
+            });
+          }
+          drawLyingPugOnRoof(ctx, car2X + midW * 0.5, carY - 5, timeSec, speedKmh, slipActive, "sapsan", {
+            isOtherPlayer: false,
+            labelText: state.multiplayer.activeRide ? (state.username || "Мопс") : ""
           });
         }
+      } else if (isDieselCoal) {
+        const carCount = 4;
+        const gonW = isRideMode ? Math.min(250, Math.max(100, w * 0.15)) : Math.min(165, Math.max(62, w * 0.17));
+        const locoW = isRideMode ? Math.min(220, Math.max(125, w * 0.145)) : Math.min(148, Math.max(70, w * 0.165));
+        const gap = isRideMode ? 12 : 6;
+        const totalTrainW = gonW * carCount + locoW + gap * carCount;
+        const startX = isRideMode ? w * 0.5 - totalTrainW * 0.45 : w * 0.52 - totalTrainW * 0.5;
 
-        const rearCar = carPositions[0];
-        if (rearCar) {
-          const rearPlayer = players[2] || players[1] || "Напарник";
-          drawLyingPugOnRoof(ctx, rearCar.x + rearCar.w * 0.52, roofY, timeSec + 1.1, currentSpeed, isSlip, activeRoute, {
-            isOtherPlayer: true,
-            coatColor: "#f472b6",
-            labelText: rearPlayer
+        const gonXs = [];
+        for (let i = 0; i < carCount; i++) gonXs.push(startX + i * (gonW + gap));
+        const gon1X = gonXs[0];
+        const gon2X = gonXs[carCount - 2];
+        const locoX = startX + carCount * (gonW + gap);
+
+        gonXs.forEach((gx, i) => {
+          drawCoalGonCar(ctx, gx, carY, gonW, carH, wheelAngle, timeSec, i);
+        });
+        smokeSrc = drawDieselLocomotive(ctx, locoX, carY, locoW, carH, wheelAngle, timeSec, speedKmh, true);
+
+        if (isRideMode) {
+          const mpPlayers = state.multiplayer.activeRide ? state.multiplayer.players : [];
+          const hasRearBuddy = mpPlayers.length >= 2;
+          const hasFrontBuddy = mpPlayers.length >= 3;
+
+          if (hasRearBuddy) {
+            drawLyingPugOnRoof(ctx, gon1X + gonW * 0.5, carY - 4, timeSec, speedKmh, false, "diesel_coal", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[1]
+            });
+          }
+          if (hasFrontBuddy) {
+            drawLyingPugOnRoof(ctx, locoX + locoW * 0.48, carY, timeSec, speedKmh, false, "diesel_coal", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[2]
+            });
+          }
+          drawLyingPugOnRoof(ctx, gon2X + gonW * 0.5, carY - 4, timeSec, speedKmh, slipActive, "diesel_coal", {
+            isOtherPlayer: false,
+            labelText: state.multiplayer.activeRide ? (state.username || "Мопс") : ""
           });
         }
+      } else if (isElectric) {
+        const carCount = 4;
+        const motorW = isRideMode ? Math.min(255, Math.max(105, w * 0.145)) : Math.min(170, Math.max(62, w * 0.17));
+        const leadW = isRideMode ? Math.min(265, Math.max(115, w * 0.15)) : Math.min(180, Math.max(66, w * 0.18));
+        const gap = isRideMode ? 10 : 6;
+        const totalTrainW = motorW * carCount + leadW + gap * carCount;
+        const startX = isRideMode ? w * 0.5 - totalTrainW * 0.45 : w * 0.52 - totalTrainW * 0.5;
 
-        const frontCar = carPositions[2] || { x: cursorX, w: locoW };
-        const frontPlayer = players[3] || players[2] || "Лідер";
-        drawLyingPugOnRoof(ctx, frontCar.x + frontCar.w * 0.5, roofY, timeSec + 1.7, currentSpeed, isSlip, activeRoute, {
-          isOtherPlayer: true,
-          coatColor: "#a78bfa",
-          labelText: frontPlayer
+        const motorXs = [];
+        for (let i = 0; i < carCount; i++) motorXs.push(startX + i * (motorW + gap));
+        const motor1X = motorXs[0];
+        const motor2X = motorXs[carCount - 2];
+        const leadX = startX + carCount * (motorW + gap);
+
+        motorXs.forEach((mx, i) => {
+          drawElectricMotorCar(ctx, mx, carY, motorW, carH, wheelAngle, timeSec, i, wireY, speedKmh, false);
         });
+        drawElectricLeadCar(ctx, leadX, carY, leadW, carH, wheelAngle, timeSec, speedKmh, wireY, false);
+
+        if (isRideMode) {
+          const mpPlayers = state.multiplayer.activeRide ? state.multiplayer.players : [];
+          const hasRearBuddy = mpPlayers.length >= 2;
+          const hasFrontBuddy = mpPlayers.length >= 3;
+
+          if (hasRearBuddy) {
+            drawLyingPugOnRoof(ctx, motor1X + motorW * 0.5, carY - 5, timeSec, speedKmh, false, "electric", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[1]
+            });
+          }
+          if (hasFrontBuddy) {
+            drawLyingPugOnRoof(ctx, leadX + leadW * 0.45, carY - 3, timeSec, speedKmh, false, "electric", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[2]
+            });
+          }
+          drawLyingPugOnRoof(ctx, motor2X + motorW * 0.5, carY - 5, timeSec, speedKmh, slipActive, "electric", {
+            isOtherPlayer: false,
+            labelText: state.multiplayer.activeRide ? (state.username || "Мопс") : ""
+          });
+        }
       } else {
-        const targetCarIdx = carCount >= 2 ? 1 : 0;
-        const pugCarX = startX + targetCarIdx * (passW + gap);
-        const pugX = pugCarX + passW * 0.55;
-        drawLyingPugOnRoof(ctx, pugX, roofY, timeSec, currentSpeed, isSlip, activeRoute);
+        const carCount = 4;
+        const carW = isRideMode ? Math.min(250, Math.max(100, w * 0.15)) : Math.min(165, Math.max(62, w * 0.17));
+        const locoW = isRideMode ? Math.min(215, Math.max(120, w * 0.14)) : Math.min(142, Math.max(70, w * 0.16));
+        const gap = isRideMode ? 12 : 6;
+        const totalTrainW = carW * carCount + locoW + gap * carCount;
+        const startX = isRideMode ? w * 0.5 - totalTrainW * 0.45 : w * 0.52 - totalTrainW * 0.5;
+
+        const carXs = [];
+        for (let i = 0; i < carCount; i++) carXs.push(startX + i * (carW + gap));
+        const car1X = carXs[0];
+        const car2X = carXs[carCount - 2];
+        const locoX = startX + carCount * (carW + gap);
+
+        carXs.forEach((cx, i) => {
+          drawPassengerCar(ctx, cx, carY, carW, carH, wheelAngle, timeSec, i);
+        });
+        smokeSrc = drawDieselLocomotive(ctx, locoX, carY, locoW, carH, wheelAngle, timeSec, speedKmh, false);
+
+        if (isRideMode) {
+          const mpPlayers = state.multiplayer.activeRide ? state.multiplayer.players : [];
+          const hasRearBuddy = mpPlayers.length >= 2;
+          const hasFrontBuddy = mpPlayers.length >= 3;
+
+          if (hasRearBuddy) {
+            drawLyingPugOnRoof(ctx, car1X + carW * 0.5, carY - 4, timeSec, speedKmh, false, "train", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[1]
+            });
+          }
+          if (hasFrontBuddy) {
+            drawLyingPugOnRoof(ctx, locoX + locoW * 0.48, carY, timeSec, speedKmh, false, "train", {
+              isOtherPlayer: true,
+              labelText: mpPlayers[2]
+            });
+          }
+          drawLyingPugOnRoof(ctx, car2X + carW * 0.5, carY - 4, timeSec, speedKmh, slipActive, "train", {
+            isOtherPlayer: false,
+            labelText: state.multiplayer.activeRide ? (state.username || "Мопс") : ""
+          });
+        }
       }
 
-      drawWindEffect(ctx, w, h, timeSec, currentSpeed, isSlip, activeRoute);
+      if (smokeSrc && speedKmh > 1 && Math.random() < Math.min(0.85, 0.25 + speedKmh / 220)) {
+        smokeParticles.push({
+          c: canvasEl,
+          x: smokeSrc.x,
+          y: smokeSrc.y,
+          r: (isDieselCoal ? 6 : 4) + Math.random() * (isDieselCoal ? 6 : 4),
+          alpha: isDieselCoal ? 0.45 : 0.38,
+          vx: -speedPx * 0.22 - (20 + Math.random() * 25),
+          vy: -(24 + Math.random() * 20)
+        });
+      }
+
+      if (speedKmh > 12) {
+        const windCount = slipActive ? 42 : 24;
+        ctx.save();
+        for (let i = 0; i < windCount; i++) {
+          const ws = windStreaks[i % windStreaks.length];
+          const wy = h * ws.yRatio;
+          const streakLen = ws.len * (0.65 + (speedKmh / PLANE_MAX_SPEED_KMH) * 0.9) * (slipActive ? 1.3 : 1);
+          const wx = w - ((timeSec * speedPx * (1.25 + ws.speedMult * 0.35) + i * 135) % (w + streakLen * 2));
+          const alpha = slipActive ? 0.36 : 0.17;
+          ctx.strokeStyle = isDayTheme
+            ? `rgba(255, 255, 255, ${(alpha * 1.15).toFixed(3)})`
+            : `rgba(226, 232, 240, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = slipActive ? 2.2 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.lineTo(wx + streakLen, wy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       ctx.restore();
     }
 
-    function loop(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+    function tickEnergyBuffs(dt) {
+      let changed = false;
+      ["classicSec", "greenSec", "pinkSec"].forEach((key) => {
+        if (state.energyBuffs[key] > 0) {
+          state.energyBuffs[key] = Math.max(0, state.energyBuffs[key] - dt);
+          changed = true;
+        }
+      });
+      if (changed) {
+        syncEnergyBuffsHUD();
+        if (tiktokOverlay.classList.contains("open")) {
+          syncTiktokUI();
+        }
+      }
+    }
+
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
       t += dt;
 
+      tickEnergyBuffs(dt);
+
       if (state.screen === "menu") {
-        trainAudio.update(dt, TRAIN_MAX_SPEED_KMH, false);
-        drawTrainScene(trainCanvas, t, dt, "menu");
-      } else if (state.screen === "inventory" && journeyOverlay.classList.contains("open")) {
-        drawTrainScene(miniTrainCanvas, t, dt, "mini");
+        drawTrainScene(trainCanvas, t, MENU_TRAIN_SPEED_KMH, { mode: "train", isRideMode: false });
+        trainAudio.update(dt, MENU_TRAIN_SPEED_KMH, false, false);
+      } else if (state.screen === "inventory") {
+        if (journeyOverlay.classList.contains("open")) {
+          const previewSpeed = state.routeMode === "plane" ? 260 : getRouteMaxSpeed(state.routeMode);
+          drawTrainScene(miniTrainCanvas, t, previewSpeed, {
+            mode: state.routeMode,
+            isRideMode: false,
+            elapsedSec: 6
+          });
+        }
+        trainAudio.update(dt, 0, false, false);
       } else if (state.screen === "ride") {
         if (state.ride.active) {
-          state.ride.elapsed += dt;
-          const progressPct = Math.min(100, (state.ride.elapsed / TOTAL_RIDE_DURATION) * 100);
+          state.ride.elapsed = Math.min(TOTAL_RIDE_DURATION, state.ride.elapsed + dt);
           const maxSpeed = getRouteMaxSpeed(state.routeMode);
-          const isSapsan = state.routeMode === "sapsan";
-          const isElectric = state.routeMode === "electric" || isSapsan;
-          const isDieselCoal = state.routeMode === "diesel_coal";
 
-          if (state.ride.elapsed < ACCEL_DURATION) {
-            state.ride.speed = (state.ride.elapsed / ACCEL_DURATION) * maxSpeed;
-          } else {
-            state.ride.speed = maxSpeed;
-          }
-
-          const reachedMaxSpeed = Math.round(state.ride.speed) >= maxSpeed;
-          if (reachedMaxSpeed) {
-            state.ride.speed = maxSpeed;
-          }
-
-          trainAudio.update(dt, state.ride.speed, state.ride.slipActive);
-
-          const windThreshold = isSapsan ? 45 : isDieselCoal ? 32 : isElectric ? 28 : 22;
-          if (state.ride.speed >= windThreshold) {
-            windOverlay.classList.add("active");
-          }
-
-          if (reachedMaxSpeed) {
-            if (!state.ride.slipActive) {
-              state.ride.slipActive = true;
+          if (state.routeMode === "plane") {
+            state.ride.speed = getPlaneSpeedKmh(state.ride.elapsed);
+            const takeoffDone = state.ride.elapsed >= PLANE_TAKEOFF_SEC;
+            state.ride.slipActive = takeoffDone;
+            slipHud.classList.toggle("visible", takeoffDone);
+            if (takeoffDone) {
+              state.ride.slipElapsed += dt;
+              const drainRate = getCurrentDrainRate(state.ride.slipElapsed);
+              state.ride.grip = Math.max(0, state.ride.grip - drainRate * dt);
+              const pct = Math.round(state.ride.grip);
+              slipPct.textContent = pct + "%";
+              slipFill.style.width = pct + "%";
+              slipLabelText.textContent = `Тапай ПРОБІЛ (+${getSpaceTapGain()}%) · Спад: -${drainRate}%/с`;
+              if (state.ride.grip <= 0) {
+                endRide(false);
+                requestAnimationFrame(frame);
+                return;
+              }
+            } else {
               state.ride.grip = INITIAL_GRIP_PCT;
-              state.ride.slipElapsed = 0;
-              slipHud.classList.add("visible");
-              if (isSapsan || isDieselCoal) {
-                windOverlay.classList.add("extreme");
-              } else if (isElectric) {
-                windOverlay.classList.add("heavy");
+              slipPct.textContent = INITIAL_GRIP_PCT + "%";
+              slipFill.style.width = INITIAL_GRIP_PCT + "%";
+            }
+          } else {
+            const accelRatio = Math.min(1, state.ride.elapsed / ACCEL_DURATION);
+            const eased = accelRatio * accelRatio * (3 - 2 * accelRatio);
+            state.ride.speed = maxSpeed * eased;
+
+            const slipStartsAt = state.routeMode === "sapsan" ? 12 : state.routeMode === "diesel_coal" ? 15 : 20;
+            const slipActive = state.ride.elapsed >= slipStartsAt;
+            state.ride.slipActive = slipActive;
+            slipHud.classList.toggle("visible", slipActive);
+
+            if (slipActive) {
+              state.ride.slipElapsed += dt;
+              const drainRate = getCurrentDrainRate(state.ride.slipElapsed);
+              state.ride.grip = Math.max(0, state.ride.grip - drainRate * dt);
+              const pct = Math.round(state.ride.grip);
+              slipPct.textContent = pct + "%";
+              slipFill.style.width = pct + "%";
+              slipLabelText.textContent = `Тапай ПРОБІЛ (+${getSpaceTapGain()}%) · Спад: -${drainRate}%/с`;
+
+              if (state.ride.grip <= 0) {
+                endRide(false);
+                requestAnimationFrame(frame);
+                return;
               }
             }
-
-            state.ride.slipElapsed += dt;
-            const drainRate = getCurrentDrainRate(state.ride.slipElapsed);
-            state.ride.grip -= drainRate * dt;
-
-            slipLabelText.textContent = `Тапай ПРОБІЛ (+${getSpaceTapGain()}%) · Спад: -${drainRate}%/с`;
-            const clampedGrip = Math.max(0, Math.min(100, state.ride.grip));
-            slipPct.textContent = Math.ceil(clampedGrip) + "%";
-            slipFill.style.width = clampedGrip + "%";
-
-            const shakeAmpX = isSapsan ? 6.4 : isDieselCoal ? 5.2 : isElectric ? 3.2 : 1.1;
-            const shakeAmpY = isSapsan ? 4.5 : isDieselCoal ? 3.8 : isElectric ? 2.3 : 0.75;
-            const shakeFreq = isSapsan ? 90 : isDieselCoal ? 76 : isElectric ? 58 : 34;
-            const shakeX = Math.sin(t * shakeFreq) * shakeAmpX;
-            const shakeY = Math.cos(t * (shakeFreq + 8)) * shakeAmpY;
-            rideViewport.style.transform = `translate3d(${shakeX.toFixed(2)}px, ${shakeY.toFixed(2)}px, 0)`;
-
-            if (state.ride.grip <= 0) {
-              endRide(false);
-            }
-          } else {
-            slipHud.classList.remove("visible");
           }
 
           speedValue.textContent = String(Math.round(state.ride.speed));
-          rideTimerText.textContent = `Час у дорозі: ${Math.min(TOTAL_RIDE_DURATION, Math.floor(state.ride.elapsed))} / ${TOTAL_RIDE_DURATION} с`;
-          progressText.textContent = Math.round(progressPct) + "%";
-          progressFill.style.width = progressPct + "%";
+          const secInt = Math.floor(state.ride.elapsed);
+          rideTimerText.textContent = `Час у дорозі: ${secInt} / ${TOTAL_RIDE_DURATION} с`;
 
-          if (state.ride.active && state.ride.elapsed >= TOTAL_RIDE_DURATION) {
+          const pctProgress = Math.min(100, (state.ride.elapsed / TOTAL_RIDE_DURATION) * 100);
+          progressFill.style.width = pctProgress.toFixed(1) + "%";
+          progressText.textContent = Math.round(pctProgress) + "%";
+
+          const speedRatio = state.ride.speed / PLANE_MAX_SPEED_KMH;
+          const isExtremeWind = state.routeMode === "plane" && state.ride.slipActive;
+          const isHeavyWind = !isExtremeWind && (state.ride.slipActive || state.routeMode === "sapsan" || state.routeMode === "diesel_coal");
+          const hasWind = isExtremeWind || isHeavyWind || speedRatio > 0.14;
+
+          windOverlay.classList.toggle("active", hasWind);
+          windOverlay.classList.toggle("heavy", isHeavyWind);
+          windOverlay.classList.toggle("extreme", isExtremeWind);
+
+          if (state.ride.slipActive) {
+            const vibAmp = isExtremeWind ? 6.2 : isHeavyWind ? 3.8 : 2.1;
+            const vx = Math.sin(t * 62) * vibAmp;
+            const vy = Math.cos(t * 53) * (vibAmp * 0.65);
+            rideViewport.style.transform = `translate3d(${vx.toFixed(1)}px, ${vy.toFixed(1)}px, 0)`;
+          } else {
+            rideViewport.style.transform = "translate3d(0, 0, 0)";
+          }
+
+          const isAirborne = state.routeMode === "plane" && state.ride.elapsed >= PLANE_TAKEOFF_SEC;
+          trainAudio.update(dt, state.ride.speed, state.ride.slipActive, isAirborne);
+
+          if (state.ride.elapsed >= TOTAL_RIDE_DURATION) {
             endRide(true);
           }
         }
-        drawTrainScene(rideCanvas, t, dt, "ride");
+
+        drawTrainScene(rideCanvas, t, state.ride.speed, {
+          mode: state.routeMode,
+          isRideMode: true,
+          slipActive: state.ride.slipActive,
+          elapsedSec: state.ride.elapsed
+        });
       }
 
-      requestAnimationFrame(loop);
+      requestAnimationFrame(frame);
     }
 
-    try {
-      const savedActiveUser = localStorage.getItem(STORAGE_ACTIVE_USER_KEY);
-      const profiles = readProfilesMap();
-      if (savedActiveUser && profiles[savedActiveUser]) {
-        applyProgressSnapshot(savedActiveUser, profiles[savedActiveUser]);
-      }
-    } catch (_) {}
+    (function initSavedActiveAccountOnLoad() {
+      try {
+        const lastNick = localStorage.getItem(STORAGE_ACTIVE_USER_KEY);
+        const profiles = readProfilesMap();
+        if (lastNick && profiles[lastNick]) {
+          applyProgressSnapshot(lastNick, profiles[lastNick]);
+        }
+      } catch (_) {}
+      normalizeSlotArraysToCapacity();
+      syncEquippedFlags();
+      updateProfileBadgeUI();
+      syncEnergyBuffsHUD();
+      ensureLobbyInitialized();
+    })();
 
-    syncJourneyModalUI();
-    renderSlots();
-    requestAnimationFrame(loop);
+    requestAnimationFrame(frame);
   </script>
 </body>
 </html>
