@@ -4611,6 +4611,19 @@
         codesStatusMsg.style.color = "#f472b6";
         codesStatusMsg.textContent = "Код активовано! Рожевий Monster додано в інвентар (одноразово).";
         codesInput.value = "";
+      } else if (entered === "нанили") {
+        if (state.usedCodes.includes("нанили")) {
+          codesStatusMsg.style.color = "#ffb300";
+          codesStatusMsg.textContent = "Цей код можна активувати лише один раз за всю гру!";
+          return;
+        }
+        state.usedCodes.push("нанили");
+        state.money += 400;
+        saveRegisteredProgress();
+        syncInventoryVisuals();
+        codesStatusMsg.style.color = "#34d399";
+        codesStatusMsg.textContent = "Код активовано! +$400 нараховано (одноразово).";
+        codesInput.value = "";
       } else {
         codesStatusMsg.style.color = "#ff5252";
         codesStatusMsg.textContent = "Невірний код!";
