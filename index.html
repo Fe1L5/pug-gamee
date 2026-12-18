@@ -1565,6 +1565,119 @@
       color: #8d99aa;
     }
 
+    .pug-fire-wings {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .pug-fire-wings.equipped { opacity: 1; }
+
+    .fire-wing {
+      transform-origin: 64px 150px;
+      animation: fireWingFlicker 0.4s ease-in-out infinite alternate;
+    }
+
+    .fire-wing.right { transform-origin: 96px 150px; animation-delay: 0.15s; }
+
+    @keyframes fireWingFlicker {
+      from { transform: scale(1, 1); filter: brightness(1); }
+      to { transform: scale(1.04, 1.07); filter: brightness(1.25); }
+    }
+
+    .fire-spark {
+      animation: fireRise 1.6s linear infinite;
+    }
+
+    @keyframes fireRise {
+      0% { transform: translateY(0px); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-46px); opacity: 0; }
+    }
+
+    .ach-btn.sell-active {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #ef4444;
+    }
+
+    .tap-proc-pop {
+      position: absolute;
+      left: 50%;
+      top: -8px;
+      transform: translateX(-50%);
+      font-size: 22px;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 0 10px #f97316, 0 2px 0 #7c2d12;
+      pointer-events: none;
+      animation: tapProcPop 0.8s ease-out forwards;
+    }
+
+    @keyframes tapProcPop {
+      from { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      to { opacity: 0; transform: translate(-50%, -46px) scale(1.3); }
+    }
+
+    .phoenix-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 6, 2, 0);
+      transition: background 0.45s ease;
+      pointer-events: none;
+    }
+
+    .phoenix-overlay.open { display: flex; }
+    .phoenix-overlay.dim { background: rgba(20, 6, 2, 0.78); }
+
+    .phoenix-stage {
+      width: min(360px, 60vh);
+      height: min(360px, 60vh);
+      filter: drop-shadow(0 0 22px rgba(249, 115, 22, 0.8));
+    }
+
+    .phoenix-stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .phoenix-flash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fde047 35%, #f97316 65%, rgba(249, 115, 22, 0) 72%);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .phoenix-text {
+      position: absolute;
+      left: 50%;
+      bottom: 12%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #fde047;
+      text-shadow: 0 0 18px #f97316;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    .phoenix-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 12px #f97316;
+    }
+
     .codes-overlay {
       position: fixed;
       inset: 0;
@@ -2549,6 +2662,21 @@
       <div class="left-character-zone">
         <div class="pug-stand">
           <svg class="pug-svg" viewBox="0 0 160 320" xmlns="http://www.w3.org/2000/svg">
+            <g class="pug-fire-wings" id="pugFireWings">
+              <defs>
+                <linearGradient id="fireWingGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#fde047" /><stop offset="0.55" stop-color="#f97316" /><stop offset="1" stop-color="#dc2626" />
+                </linearGradient>
+              </defs>
+              <g class="fire-wing"><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" fill="url(#fireWingGrad)" stroke="#9a3412" stroke-width="1.4" opacity="0.92" /><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" transform="translate(19.2,45) scale(0.7)" fill="#fde047" opacity="0.7" /></g>
+              <g class="fire-wing right"><g transform="translate(160,0) scale(-1,1)"><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" fill="url(#fireWingGrad)" stroke="#9a3412" stroke-width="1.4" opacity="0.92" /><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" transform="translate(19.2,45) scale(0.7)" fill="#fde047" opacity="0.7" /></g></g>
+              <ellipse class="fire-spark" cx="22" cy="96" rx="2.4" ry="3.6" fill="#fde047" style="animation-delay:0s" />
+              <ellipse class="fire-spark" cx="34" cy="120" rx="2" ry="3" fill="#fb923c" style="animation-delay:0.45s" />
+              <ellipse class="fire-spark" cx="16" cy="112" rx="1.8" ry="2.8" fill="#fde047" style="animation-delay:0.9s" />
+              <ellipse class="fire-spark" cx="138" cy="96" rx="2.4" ry="3.6" fill="#fde047" style="animation-delay:0.2s" />
+              <ellipse class="fire-spark" cx="126" cy="120" rx="2" ry="3" fill="#fb923c" style="animation-delay:0.65s" />
+              <ellipse class="fire-spark" cx="144" cy="112" rx="1.8" ry="2.8" fill="#fde047" style="animation-delay:1.1s" />
+            </g>
             <path d="M52 36 C30 32, 22 52, 34 70 C40 78, 52 70, 56 56 Z" fill="#211a16" />
             <path d="M50 42 C37 41, 33 53, 40 64" fill="none" stroke="#3b2f28" stroke-width="2" />
             <path d="M108 36 C130 32, 138 52, 126 70 C120 78, 108 70, 104 56 Z" fill="#211a16" />
@@ -2654,6 +2782,7 @@
       <div class="center-grid-zone">
         <div class="inv-caption-row">
           <button class="ach-btn" id="achBtn" type="button" title="Досягнення" aria-label="Досягнення"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M14 3 L22 22 L30 22 L24 3 Z" fill="#dc2626"/><path d="M34 3 L26 22 L18 22 L24 3 Z" fill="#2563eb"/><circle cx="24" cy="31" r="13" fill="#fbbf24" stroke="#b45309" stroke-width="2.2"/><circle cx="24" cy="31" r="9" fill="none" stroke="#f59e0b" stroke-width="1.6"/><path d="M24 24.5 L26.2 29 L31 29.6 L27.5 33 L28.4 37.8 L24 35.4 L19.6 37.8 L20.5 33 L17 29.6 L21.8 29 Z" fill="#fff7ed" stroke="#b45309" stroke-width="0.8" stroke-linejoin="round"/></svg></button>
+          <button class="ach-btn" id="sellModeBtn" type="button" title="Режим продажу артефактів" aria-label="Режим продажу артефактів"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="18" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="900" fill="#92400e">$</text></svg></button>
           <div class="zone-caption" id="invZoneCaption">Інвентар (6) · Клік по енергетику — випити</div>
         </div>
         <div class="center-slots-grid" id="centerSlotsGrid"></div>
@@ -2807,7 +2936,7 @@
           <div class="gacha-side">
             <div class="gacha-spins-label">Крутки</div>
             <div class="gacha-spins-count" id="gachaSpinsCount">0</div>
-            <div class="gacha-odds">Звичайні 70%<br>Рідкісні 20%<br>Епічні 10%</div>
+            <div class="gacha-odds">Звичайні 60%<br>Рідкісні 20%<br>Епічні 10%<br>Легендарні 7%<br>Міфічні 3%</div>
           </div>
         </div>
         <button class="gacha-spin-btn" id="gachaSpinBtn" type="button">Крутити</button>
@@ -2824,6 +2953,29 @@
         <div class="khryak-speech-bubble" id="kabitSpeech">Привіт! Я Кабіт. У мене свіже Revo — бери, поки не скінчилось!</div>
       </div>
     </div>
+  </div>
+
+  <!-- ФЕНІКС -->
+  <div class="phoenix-overlay" id="phoenixOverlay">
+    <div class="phoenix-flash" id="phoenixFlash"></div>
+    <div class="phoenix-stage" id="phoenixStage"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="phxGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fde047" /><stop offset="0.5" stop-color="#f97316" /><stop offset="1" stop-color="#dc2626" />
+          </linearGradient>
+          <radialGradient id="phxGlowGrad"><stop offset="0" stop-color="#fde047" stop-opacity="0.9" /><stop offset="1" stop-color="#f97316" stop-opacity="0" /></radialGradient>
+        </defs>
+        <circle id="phxGlow" cx="100" cy="100" r="80" fill="url(#phxGlowGrad)" style="transform-origin:100px 100px;" />
+        <g id="phxWingL" style="transform-origin:90px 98px;"><path d="M90 98 C62 94 34 74 8 36 C28 52 44 54 56 50 C44 62 36 72 26 86 C52 84 70 92 90 110 Z" fill="url(#phxGrad)" stroke="#7f1d1d" stroke-width="1.5" /></g>
+        <g id="phxWingR" style="transform-origin:110px 98px;"><g transform="translate(200,0) scale(-1,1)"><path d="M90 98 C62 94 34 74 8 36 C28 52 44 54 56 50 C44 62 36 72 26 86 C52 84 70 92 90 110 Z" fill="url(#phxGrad)" stroke="#7f1d1d" stroke-width="1.5" /></g></g>
+        <path d="M100 118 C88 150 86 172 94 196 C98 178 100 170 100 160 C100 170 102 178 106 196 C114 172 112 150 100 118 Z" fill="url(#phxGrad)" stroke="#7f1d1d" stroke-width="1.3" />
+        <ellipse cx="100" cy="102" rx="15" ry="30" fill="url(#phxGrad)" stroke="#7f1d1d" stroke-width="1.5" />
+        <circle cx="100" cy="66" r="12" fill="#f97316" stroke="#7f1d1d" stroke-width="1.5" />
+        <path d="M92 58 C90 46 96 40 100 36 C104 40 110 46 108 58 Z" fill="url(#phxGrad)" />
+        <path d="M110 66 L124 70 L110 74 Z" fill="#fde047" stroke="#92400e" stroke-width="1.2" />
+        <circle cx="105" cy="64" r="2.4" fill="#111827" />
+      </svg></div>
+    <div class="phoenix-text" id="phoenixText">Вогняне відродження!</div>
   </div>
 
   <!-- ВІДКРИТТЯ КАПСУЛИ -->
@@ -3157,7 +3309,7 @@
     }
 
     function getMaxEquipmentSlots() {
-      return BASE_EQUIPMENT_SLOTS + (state.owned.bag ? BAG_BONUS_SLOTS : 0);
+      return BASE_EQUIPMENT_SLOTS + (state.owned.bag ? BAG_BONUS_SLOTS : 0) + (state.equipmentSlots.includes("art_bracelet") ? 2 : 0);
     }
 
     function normalizeSlotArraysToCapacity() {
@@ -3308,7 +3460,8 @@
         ? [...snap.equipmentSlots]
         : [null, null, null, null];
       normalizeSlotArraysToCapacity();
-      state.inventorySlots = state.inventorySlots.map((it) => (it === "monster_yellow" ? null : it));
+      state.inventorySlots = state.inventorySlots.map((it) => (it === "monster_yellow" ? null : it === "art_barig" ? "art_sword" : it));
+      state.equipmentSlots = state.equipmentSlots.map((it) => (it === "art_barig" ? "art_sword" : it));
       state.energyBuffs = {
         classicSec: (snap.energyBuffs && typeof snap.energyBuffs.classicSec === "number") ? snap.energyBuffs.classicSec : 0,
         greenSec: (snap.energyBuffs && typeof snap.energyBuffs.greenSec === "number") ? snap.energyBuffs.greenSec : 0,
@@ -3622,7 +3775,19 @@
       if (id === "art_scales") {
         return open + '<rect x="22.8" y="10" width="2.4" height="30" fill="#b45309"/><rect x="14" y="40" width="20" height="4" rx="2" fill="#b45309"/><path d="M7 14 H41" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="10" r="3.2" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/><path d="M7 14 L3 29 M7 14 L12 29 M41 14 L36 29 M41 14 L45 29" stroke="#b45309" stroke-width="1.2" fill="none"/><path d="M2 29 Q7.5 36 13 29 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.4"/><path d="M35 29 Q40.5 36 46 29 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.4"/></svg>';
       }
-      return open + '<path d="M16 15 Q24 8 32 15 L34 21 Q43 31 38 40 Q24 46 10 40 Q5 31 14 21 Z" fill="#d4a373" stroke="#78350f" stroke-width="2"/><rect x="17" y="12" width="14" height="5" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.4"/><text x="24" y="37" text-anchor="middle" font-size="16" font-weight="900" fill="#78350f">$</text></svg>';
+      if (id === "art_sword") {
+        return open + '<path d="M40 8 L19 29" stroke="#64748b" stroke-width="7.2" stroke-linecap="round"/><path d="M40 8 L19 29" stroke="#e5e7eb" stroke-width="4.6" stroke-linecap="round"/><path d="M38 9 L20 27" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/><path d="M12 23 L24 35" stroke="#92400e" stroke-width="6" stroke-linecap="round"/><path d="M12 23 L24 35" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round"/><path d="M17 30 L9 38" stroke="#7c2d12" stroke-width="4.4" stroke-linecap="round"/><circle cx="7" cy="40" r="3.2" fill="#fbbf24" stroke="#92400e" stroke-width="1.2"/></svg>';
+      }
+      if (id === "art_bracelet") {
+        return open + '<ellipse cx="24" cy="27" rx="17" ry="13" fill="none" stroke="#92400e" stroke-width="8.4"/><ellipse cx="24" cy="27" rx="17" ry="13" fill="none" stroke="#fbbf24" stroke-width="5.6"/><path d="M10 22 Q14 15 24 14" fill="none" stroke="#fef3c7" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/><circle cx="24" cy="13.6" r="4" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.4"/><circle cx="23" cy="12.6" r="1.2" fill="#e0f2fe"/><circle cx="8.4" cy="24" r="2.2" fill="#f43f5e" stroke="#7f1d1d" stroke-width="0.8"/><circle cx="39.6" cy="24" r="2.2" fill="#f43f5e" stroke="#7f1d1d" stroke-width="0.8"/></svg>';
+      }
+      if (id === "art_mask") {
+        return open + '<path d="M24 4 C13 4 10 14 11 24 C12 34 17 43 24 43 C31 43 36 34 37 24 C38 14 35 4 24 4 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><path d="M14 16 Q18 12 22 15 M34 16 Q30 12 26 15" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/><path d="M15 19.5 Q18.5 17 22 19.5 Q18.5 22 15 19.5 Z M26 19.5 Q29.5 17 33 19.5 Q29.5 22 26 19.5 Z" fill="#111827"/><circle cx="15.5" cy="27" r="3.2" fill="#fca5a5" opacity="0.85"/><circle cx="32.5" cy="27" r="3.2" fill="#fca5a5" opacity="0.85"/><path d="M11.5 30 Q17 26.5 24 31 Q31 26.5 36.5 30 Q31 33.4 24 32.4 Q17 33.4 11.5 30 Z" fill="#111827"/><path d="M17 36 Q24 40.4 31 36" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/><path d="M22 38.4 L24 42.6 L26 38.4 Z" fill="#111827"/></svg>';
+      }
+      if (id === "art_axe") {
+        return open + '<path d="M12 42 L33 10" stroke="#451a03" stroke-width="5.6" stroke-linecap="round"/><path d="M12 42 L33 10" stroke="#9a5b2a" stroke-width="3.4" stroke-linecap="round"/><path d="M27 5 Q44 3 46 19 Q39 14 34 21 L27 14 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 7.6 Q41 7.6 43.4 15.6" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.8" stroke-linecap="round"/><path d="M26.6 17.4 L32 21.8" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/><path d="M27 5 L25 1.5 L31 4 Z" fill="#94a3b8" stroke="#475569" stroke-width="1"/></svg>';
+      }
+      return open + '<path d="M13 6 Q24 20 35 6" fill="none" stroke="#fbbf24" stroke-width="1.8"/><circle cx="24" cy="29" r="15" fill="#fbbf24" stroke="#b45309" stroke-width="2.4"/><circle cx="24" cy="29" r="11" fill="#7c2d12"/><path d="M24 38 C15.6 36 12 28 14 21 C17 25 20 26 22 25 C21 21 23 17 24 15 C25 17 27 21 26 25 C28 26 31 25 34 21 C36 28 32.4 36 24 38 Z" fill="#f97316"/><path d="M24 35 C19.6 34 18.4 29.6 20.6 26 C21.8 28 23 28.2 24 27 C25 28.2 26.2 28 27.4 26 C29.6 29.6 28.4 34 24 35 Z" fill="#fde047"/></svg>';
     }
 
     function makeRevoCanSvg(bodyColor, accentColor, textColor, bonusLabel) {
@@ -3794,26 +3959,50 @@
       art_cabbage: {
         id: "art_cabbage",
         title: "Капуста Петрика",
-        desc: "Звичайний артефакт. Коли вдягнений: +5% до максимуму шкали хвату (замість 100% буде 105%). На мопсі не видно.",
+        desc: "Звичайний артефакт. Коли вдягнений: +5% до максимуму шкали хвату (замість 100% буде 105%). На мопсі не видно. Ціна продажу: $25.",
         iconHtml: artIconSvg("art_cabbage")
       },
       art_glue: {
         id: "art_glue",
         title: "Супер клей",
-        desc: "Звичайний артефакт. Коли вдягнений: +5% до сили тапа Пробілом. На мопсі не видно.",
+        desc: "Звичайний артефакт. Коли вдягнений: +5% до сили тапа Пробілом. На мопсі не видно. Ціна продажу: $25.",
         iconHtml: artIconSvg("art_glue")
       },
       art_scales: {
         id: "art_scales",
         title: "Терези",
-        desc: "Рідкісний артефакт. Коли вдягнені: +10% до максимуму шкали хвату (110%) та +5% до Пробілу. На мопсі не видно.",
+        desc: "Рідкісний артефакт. Коли вдягнені: +10% до максимуму шкали хвату (110%) та +5% до Пробілу. На мопсі не видно. Ціна продажу: $50.",
         iconHtml: artIconSvg("art_scales")
       },
-      art_barig: {
-        id: "art_barig",
-        title: "Барига",
-        desc: "Епічний артефакт. Коли вдягнений: -10% до вартості всіх товарів у магазині Хряка. На мопсі не видно.",
-        iconHtml: artIconSvg("art_barig")
+      art_sword: {
+        id: "art_sword",
+        title: "Меч",
+        desc: "Епічний артефакт. Коли вдягнений: на кожному тапі Пробілом 25% шанс отримати +15% до Пробілу (лише на цей тап). На мопсі не видно. Ціна продажу: $150.",
+        iconHtml: artIconSvg("art_sword")
+      },
+      art_bracelet: {
+        id: "art_bracelet",
+        title: "Браслет",
+        desc: "Рідкісний артефакт. Коли вдягнений: +2 слоти екіпіровки. На мопсі не видно. Ціна продажу: $50.",
+        iconHtml: artIconSvg("art_bracelet")
+      },
+      art_mask: {
+        id: "art_mask",
+        title: "Маска Анонімуса",
+        desc: "Легендарний артефакт. Коли вдягнена: +50% до максимуму шкали хвату (замість 100% буде 150%). На мопсі не видно. Ціна продажу: $500.",
+        iconHtml: artIconSvg("art_mask")
+      },
+      art_axe: {
+        id: "art_axe",
+        title: "Топор воїна",
+        desc: "Легендарний артефакт. Коли вдягнений: на кожному тапі Пробілом 25% шанс отримати +50% до Пробілу (лише на цей тап). На мопсі не видно. Ціна продажу: $500.",
+        iconHtml: artIconSvg("art_axe")
+      },
+      art_phoenix: {
+        id: "art_phoenix",
+        title: "Амулет Феникса",
+        desc: "Міфічний артефакт. Коли вдягнений: +1 життя на одну подорож. Якщо мопс падає — його воскрешає феникс, і шкала починається знову зі 100%. Позаду мопса в інвентарі з'являються вогняні крила. Ціна продажу: $2000.",
+        iconHtml: artIconSvg("art_phoenix")
       },
       revo_white: {
         id: "revo_white",
@@ -4104,6 +4293,13 @@
       if (a) unlockAchievement(a.id);
     }
 
+    const sellModeBtn = document.getElementById("sellModeBtn");
+    sellModeBtn.addEventListener("click", () => {
+      state.sellMode = !state.sellMode;
+      sellModeBtn.classList.toggle("sell-active", state.sellMode);
+      renderSlots();
+    });
+
     achBtn.addEventListener("click", () => {
       hideHoverTooltip();
       renderAchievements();
@@ -4196,12 +4392,23 @@
       { id: "art_cabbage", rarity: "common", title: "Капуста Петрика", ability: "+5% до максимуму шкали хвату (100% → 105%)" },
       { id: "art_glue", rarity: "common", title: "Супер клей", ability: "+5% до сили тапа Пробілом" },
       { id: "art_scales", rarity: "rare", title: "Терези", ability: "+10% до максимуму шкали хвату (110%) і +5% до Пробілу" },
-      { id: "art_barig", rarity: "epic", title: "Барига", ability: "Коли вдягнений: -10% до вартості в магазині Хряка" }
+      { id: "art_bracelet", rarity: "rare", title: "Браслет", ability: "+2 слоти екіпіровки" },
+      { id: "art_sword", rarity: "epic", title: "Меч", ability: "25% шанс на кожному тапі отримати +15% до Пробілу" },
+      { id: "art_mask", rarity: "legendary", title: "Маска Анонімуса", ability: "+50% до максимуму шкали хвату (100% → 150%)" },
+      { id: "art_axe", rarity: "legendary", title: "Топор воїна", ability: "25% шанс на кожному тапі отримати +50% до Пробілу" },
+      { id: "art_phoenix", rarity: "mythic", title: "Амулет Феникса", ability: "+1 життя на одну подорож: феникс воскрешає мопса, шкала починається зі 100%" }
     ];
+    const ART_SELL = { common: 25, rare: 50, epic: 150, legendary: 500, mythic: 2000 };
+    function getArtifactSellPrice(id) {
+      const a = ARTIFACTS.find((x) => x.id === id);
+      return a ? ART_SELL[a.rarity] : 0;
+    }
     const ART_RARITY = {
       common: { label: "Звичайний", color: "#9ca3af", top: "#e5e7eb", bottom: "#9ca3af" },
       rare: { label: "Рідкісний", color: "#38bdf8", top: "#7dd3fc", bottom: "#0284c7" },
-      epic: { label: "Епічний", color: "#c084fc", top: "#d8b4fe", bottom: "#7e22ce" }
+      epic: { label: "Епічний", color: "#c084fc", top: "#d8b4fe", bottom: "#7e22ce" },
+      legendary: { label: "Легендарний", color: "#fbbf24", top: "#fde68a", bottom: "#d97706" },
+      mythic: { label: "Міфічний", color: "#fb7185", top: "#fda4af", bottom: "#be123c" }
     };
     const GACHA_PRICE_1 = 250;
     const GACHA_PRICE_5 = 750;
@@ -4260,7 +4467,7 @@
 
     function rollArtifact() {
       const r = Math.random();
-      const rarity = r < 0.7 ? "common" : r < 0.9 ? "rare" : "epic";
+      const rarity = r < 0.6 ? "common" : r < 0.8 ? "rare" : r < 0.9 ? "epic" : r < 0.97 ? "legendary" : "mythic";
       const pool = ARTIFACTS.filter((a) => a.rarity === rarity);
       return pool[Math.floor(Math.random() * pool.length)];
     }
@@ -4371,6 +4578,81 @@
     gachaBuy1.addEventListener("click", () => buyGachaSpins(1, GACHA_PRICE_1));
     gachaBuy5.addEventListener("click", () => buyGachaSpins(5, GACHA_PRICE_5));
     gachaTakeBtn.addEventListener("click", closeGachaReveal);
+
+    // ---------- Амулет Феникса ----------
+    const phoenixOverlay = document.getElementById("phoenixOverlay");
+    const phoenixStage = document.getElementById("phoenixStage");
+    const phoenixFlash = document.getElementById("phoenixFlash");
+    const phoenixText = document.getElementById("phoenixText");
+    const phxWingL = document.getElementById("phxWingL");
+    const phxWingR = document.getElementById("phxWingR");
+    const phxGlow = document.getElementById("phxGlow");
+
+    function tryPhoenixRevive() {
+      if (!isArtifactEquipped("art_phoenix") || state.ride.phoenixUsed) return false;
+      state.ride.phoenixUsed = true;
+      state.ride.dialogOpen = true;
+      slipHud.classList.remove("visible");
+      playPhoenixRevive();
+      return true;
+    }
+
+    async function playPhoenixRevive() {
+      phoenixOverlay.classList.add("open");
+      phoenixText.style.opacity = "0";
+      phoenixFlash.style.opacity = "0";
+      phoenixStage.style.opacity = "0";
+      phxWingL.style.transform = "rotate(62deg)";
+      phxWingR.style.transform = "rotate(-62deg)";
+      await sleepMs(30);
+      phoenixOverlay.classList.add("dim");
+
+      phoenixStage.animate([
+        { opacity: 0, transform: "scale(0.3) translateY(40px)" },
+        { opacity: 1, transform: "scale(1) translateY(0px)" }
+      ], { duration: 700, easing: "ease-out", fill: "forwards" });
+      phoenixText.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 300, fill: "forwards" });
+      await sleepMs(750);
+
+      const openOpts = { duration: 850, easing: "cubic-bezier(0.2, 1.4, 0.4, 1)", fill: "forwards" };
+      phxWingL.animate([{ transform: "rotate(62deg)" }, { transform: "rotate(0deg)" }], openOpts);
+      phxWingR.animate([{ transform: "rotate(-62deg)" }, { transform: "rotate(0deg)" }], openOpts);
+      phxGlow.animate([{ opacity: 0.25, transform: "scale(0.8)" }, { opacity: 0.95, transform: "scale(1.25)" }], { duration: 850, fill: "forwards" });
+      await sleepMs(1100);
+
+      phoenixFlash.animate([
+        { opacity: 1, transform: "translate(-50%, -50%) scale(0.1)" },
+        { opacity: 1, transform: "translate(-50%, -50%) scale(9)", offset: 0.5 },
+        { opacity: 0, transform: "translate(-50%, -50%) scale(16)" }
+      ], { duration: 900, easing: "ease-out", fill: "forwards" });
+      phoenixStage.animate([
+        { opacity: 1, transform: "scale(1)" },
+        { opacity: 0, transform: "scale(1.7)" }
+      ], { duration: 500, easing: "ease-in", fill: "forwards" });
+      phoenixText.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
+      for (let i = 0; i < 30; i++) {
+        const sp = document.createElement("div");
+        sp.className = "phoenix-spark";
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 160 + Math.random() * 280;
+        phoenixOverlay.appendChild(sp);
+        sp.animate([
+          { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+          { opacity: 0, transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(0.2)` }
+        ], { duration: 700 + Math.random() * 400, easing: "ease-out", fill: "forwards" }).finished.then(() => sp.remove());
+      }
+      await sleepMs(900);
+
+      phoenixOverlay.classList.remove("dim");
+      await sleepMs(450);
+      phoenixOverlay.classList.remove("open");
+      [phoenixStage, phoenixFlash, phoenixText, phxWingL, phxWingR, phxGlow].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+
+      state.ride.grip = 100;
+      slipPct.textContent = "100%";
+      slipFill.style.width = gripFillWidth(100);
+      state.ride.dialogOpen = false;
+    }
 
     // ---------- Діалог з коалою ----------
     const koalaDialog = document.getElementById("koalaDialog");
@@ -4513,6 +4795,7 @@
       let m = 100;
       if (isArtifactEquipped("art_cabbage")) m += 5;
       if (isArtifactEquipped("art_scales")) m += 10;
+      if (isArtifactEquipped("art_mask")) m += 50;
       return m;
     }
 
@@ -4521,7 +4804,23 @@
     }
 
     function getShopPrice(entry) {
-      return isArtifactEquipped("art_barig") ? Math.round(entry.price * 0.9) : entry.price;
+      return entry.price;
+    }
+
+    function rollTapProcBonus() {
+      let extra = 0;
+      if (isArtifactEquipped("art_sword") && Math.random() < 0.25) extra += 15;
+      if (isArtifactEquipped("art_axe") && Math.random() < 0.25) extra += 50;
+      if (extra > 0) showTapProcPop(extra);
+      return extra;
+    }
+
+    function showTapProcPop(extra) {
+      const pop = document.createElement("div");
+      pop.className = "tap-proc-pop";
+      pop.textContent = `+${extra}%!`;
+      slipHud.appendChild(pop);
+      setTimeout(() => pop.remove(), 800);
     }
 
     function getSpaceBuffBonus() {
@@ -4597,9 +4896,36 @@
       return false;
     }
 
+    function sellArtifactFromSlot(invIndex) {
+      const itemId = state.inventorySlots[invIndex];
+      const price = getArtifactSellPrice(itemId);
+      if (!price) return;
+      state.inventorySlots[invIndex] = null;
+      state.money += price;
+      saveRegisteredProgress();
+      renderSlots();
+      syncInventoryVisuals();
+      if (invZoneCaption) {
+        invZoneCaption.textContent = `Продано «${itemsCatalog[itemId].title}» за $${price}`;
+      }
+    }
+
     function moveItemToEquipment(invIndex) {
       const itemId = state.inventorySlots[invIndex];
       if (!itemId) return;
+
+      if (state.sellMode) {
+        if (itemId.startsWith("art_")) sellArtifactFromSlot(invIndex);
+        return;
+      }
+
+      if (itemId.startsWith("art_") && state.equipmentSlots.includes(itemId)) {
+        if (invZoneCaption) {
+          invZoneCaption.textContent = "Такий артефакт уже вдягнений — однакові не стакаються!";
+          setTimeout(() => renderSlots(), 2500);
+        }
+        return;
+      }
 
       if (drinkEnergyFromSlot(invIndex)) {
         return;
@@ -4628,6 +4954,25 @@
       if (!itemId) return;
       const freeInvIndex = state.inventorySlots.findIndex((s) => s === null);
       if (freeInvIndex === -1) return;
+
+      if (itemId === "art_bracelet") {
+        const others = state.equipmentSlots.filter((x, i) => x && i !== eqIndex);
+        const newCap = state.equipmentSlots.length - 2;
+        if (others.length > newCap) {
+          if (invZoneCaption) {
+            invZoneCaption.textContent = "Звільни 2 слоти екіпіровки, щоб зняти Браслет!";
+            setTimeout(() => renderSlots(), 2500);
+          }
+          return;
+        }
+        state.equipmentSlots = [...others];
+        while (state.equipmentSlots.length < newCap) state.equipmentSlots.push(null);
+        state.inventorySlots[freeInvIndex] = itemId;
+        syncEquippedFlags();
+        saveRegisteredProgress();
+        renderSlots();
+        return;
+      }
 
       state.equipmentSlots[eqIndex] = null;
       state.inventorySlots[freeInvIndex] = itemId;
@@ -4783,6 +5128,7 @@
     const headLensCrack = document.getElementById("headLensCrack");
     const pugBalaclava = document.getElementById("pugBalaclava");
     const pugSnowGoggles = document.getElementById("pugSnowGoggles");
+    const pugFireWings = document.getElementById("pugFireWings");
     const pugTracksuit = document.getElementById("pugTracksuit");
     const pugBareLegs = document.getElementById("pugBareLegs");
     const pugGloves = document.getElementById("pugGloves");
@@ -5460,7 +5806,9 @@
       const maxEq = getMaxEquipmentSlots();
 
       if (invZoneCaption) {
-        invZoneCaption.textContent = `Інвентар (${maxInv}) · Клік по енергетику — випити`;
+        invZoneCaption.textContent = state.sellMode
+          ? "РЕЖИМ ПРОДАЖУ · клік по артефакту — продати"
+          : `Інвентар (${maxInv}) · Клік по енергетику — випити`;
       }
       if (equipZoneCaption) {
         equipZoneCaption.textContent = `Обладнання мопса (${maxEq})`;
@@ -5517,6 +5865,7 @@
 
       pugBalaclava.classList.toggle("equipped", state.equipped.balaclava);
       pugSnowGoggles.classList.toggle("equipped", state.equipped.snowGoggles);
+      pugFireWings.classList.toggle("equipped", state.equipmentSlots.includes("art_phoenix"));
       pugTracksuit.classList.toggle("equipped", state.equipped.tracksuit);
       pugBareLegs.style.display = state.equipped.tracksuit ? "none" : "inline";
 
@@ -5606,6 +5955,19 @@
         renderSlots();
         codesStatusMsg.style.color = "#f472b6";
         codesStatusMsg.textContent = "Код активовано! Рожевий Monster додано в інвентар (одноразово).";
+        codesInput.value = "";
+      } else if (entered === "кабіт1234") {
+        if (state.usedCodes.includes("кабіт1234")) {
+          codesStatusMsg.style.color = "#ffb300";
+          codesStatusMsg.textContent = "Цей код можна активувати лише один раз за всю гру!";
+          return;
+        }
+        state.usedCodes.push("кабіт1234");
+        state.artifactSpins = (state.artifactSpins || 0) + 10;
+        saveRegisteredProgress();
+        syncInventoryVisuals();
+        codesStatusMsg.style.color = "#34d399";
+        codesStatusMsg.textContent = "Код активовано! +10 круток артефактів (одноразово).";
         codesInput.value = "";
       } else if (entered === "кабіт123") {
         if (state.usedCodes.includes("кабіт123")) {
@@ -5819,6 +6181,7 @@
       state.ride.slipActive = false;
       state.goproRecording = false;
       state.ride.dialogOpen = false;
+      state.ride.phoenixUsed = false;
       closeKoalaDialog();
       state.ride.koala = (!isMultiplayer && !state.multiplayer.activeRide && state.routeMode === "electric" && !state.kabitUnlocked && Math.random() < 0.25)
         ? { present: true, talked: false }
@@ -5869,7 +6232,7 @@
         if (state.screen === "ride" && state.ride.active && state.ride.slipActive) {
           e.preventDefault();
           if (!e.repeat) {
-            state.ride.grip = Math.min(getMaxGrip(), state.ride.grip + getSpaceTapGain());
+            state.ride.grip = Math.min(getMaxGrip(), state.ride.grip + getSpaceTapGain() + rollTapProcBonus());
           }
         }
       }
@@ -8106,7 +8469,7 @@
               slipFill.style.width = gripFillWidth(pct);
               slipLabelText.textContent = `Тапай ПРОБІЛ (+${getSpaceTapGain()}%) · Спад: -${drainRate}%/с`;
               if (state.ride.grip <= 0) {
-                endRide(false);
+                if (!tryPhoenixRevive()) endRide(false);
                 requestAnimationFrame(frame);
                 return;
               }
@@ -8135,7 +8498,7 @@
               slipLabelText.textContent = `Тапай ПРОБІЛ (+${getSpaceTapGain()}%) · Спад: -${drainRate}%/с`;
 
               if (state.ride.grip <= 0) {
-                endRide(false);
+                if (!tryPhoenixRevive()) endRide(false);
                 requestAnimationFrame(frame);
                 return;
               }
