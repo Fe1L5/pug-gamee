@@ -3255,6 +3255,229 @@
       border-radius: 10px;
       cursor: pointer;
     }
+
+    /* ===== UI POLISH (магазин Хряка, подорож, модалки) ===== */
+    .shop-overlay, .journey-overlay, .tiktok-overlay, .forge-overlay, .codes-overlay, .ach-overlay, .reg-overlay {
+      background: radial-gradient(ellipse at 50% 30%, rgba(30, 41, 59, 0.78), rgba(3, 5, 9, 0.93));
+      backdrop-filter: blur(9px) saturate(1.1);
+    }
+    .shop-overlay.open .shop-card, .journey-overlay.open .journey-modal-card {
+      animation: uiPop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+    @keyframes uiPop { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+    .shop-card {
+      width: min(640px, 95vw);
+      background: linear-gradient(160deg, #151c29 0%, #0e1219 60%, #121a1a 100%);
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      border-radius: 24px;
+      padding: 22px 26px 20px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 28px 80px rgba(0,0,0,0.9), 0 0 60px rgba(16,185,129,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .shop-card::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+      background: linear-gradient(90deg, #34d399, #ffc400, #ff9eb5, #34d399);
+      background-size: 200% 100%; animation: uiShine 6s linear infinite;
+    }
+    @keyframes uiShine { to { background-position: 200% 0; } }
+    .shop-title { font-size: 23px; background: linear-gradient(90deg, #6ee7b7, #fde047); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .shop-money-pill { font-size: 16px; padding: 6px 14px; box-shadow: 0 0 14px rgba(52,211,153,0.25); }
+    .shop-money-pill::before { content: "💰 "; }
+    .shop-close-btn, .journey-close-btn { transition: all 0.15s ease; }
+    .shop-close-btn:hover, .journey-close-btn:hover { background: rgba(255,82,82,0.2); border-color: #ff5252; color: #fff; }
+
+    .shop-tabs { background: rgba(255,255,255,0.04); padding: 5px; border-radius: 14px; gap: 6px; }
+    .shop-tab-btn { border: none; background: transparent; transition: all 0.18s ease; }
+    .shop-tab-btn:hover:not(.active) { background: rgba(255,255,255,0.08); color: #fff; }
+    .shop-tab-btn.active { box-shadow: 0 4px 14px rgba(255,170,0,0.4); }
+
+    .shop-items-list { max-height: min(340px, 42vh); gap: 11px; padding: 2px 6px 2px 2px; scrollbar-width: thin; scrollbar-color: #34d399 transparent; }
+    .shop-items-list::-webkit-scrollbar { width: 6px; }
+    .shop-items-list::-webkit-scrollbar-thumb { background: #34d399; border-radius: 6px; }
+    .shop-item-row {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-left: 4px solid #34d399;
+      border-radius: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .shop-item-row:hover { transform: translateX(3px); border-color: rgba(52,211,153,0.6); box-shadow: 0 6px 22px rgba(16,185,129,0.15); }
+    .shop-item-name { font-size: 16.5px; letter-spacing: 0.2px; }
+    .shop-buy-btn {
+      min-width: 118px; padding: 11px 14px; border-radius: 12px; font-size: 12.5px; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(16,185,129,0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .shop-buy-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 20px rgba(16,185,129,0.5); filter: brightness(1.08); }
+    .shop-buy-btn:active:not(:disabled) { transform: scale(0.96); }
+    .shop-buy-btn:disabled { box-shadow: none; background: linear-gradient(135deg, #475569, #334155); color: #cbd5e1; }
+
+    .khryak-zone { border-top: 1px dashed rgba(255,158,181,0.3); }
+    .khryak-avatar-wrap svg { filter: drop-shadow(0 4px 10px rgba(255,117,151,0.5)); animation: khryakBob 2.6s ease-in-out infinite; }
+    @keyframes khryakBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+    .khryak-speech-bubble { position: relative; background: linear-gradient(135deg, rgba(255,158,181,0.14), rgba(255,158,181,0.05)); border-radius: 16px; }
+    .khryak-speech-bubble::before {
+      content: ""; position: absolute; left: -8px; bottom: 16px; width: 14px; height: 14px;
+      background: #1a1620; border-left: 1.5px solid rgba(255,158,181,0.38); border-bottom: 1.5px solid rgba(255,158,181,0.38);
+      transform: rotate(45deg);
+    }
+
+    /* Подорож */
+    .journey-modal-card {
+      width: min(600px, 96vw);
+      background: linear-gradient(165deg, #161d2a 0%, #0e1219 100%);
+      border: 1.5px solid rgba(255,179,0,0.55);
+      border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.9), 0 0 60px rgba(255,160,0,0.12);
+    }
+    .journey-modal-header { padding: 13px 20px; background: linear-gradient(90deg, rgba(255,179,0,0.16), rgba(255,255,255,0.02)); }
+    .journey-modal-title { font-size: 17px; letter-spacing: 1.2px; }
+    .journey-modal-title::before { content: "🚆 "; }
+    .journey-modal-body { padding: 20px 24px 24px; gap: 15px; }
+    .route-selector { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .route-option-btn {
+      padding: 11px 6px; font-size: 13px; line-height: 1.35; border-radius: 13px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .route-option-btn:hover:not(.active):not(:disabled) { transform: translateY(-2px); border-color: rgba(255,196,0,0.7); color: #fff; box-shadow: 0 6px 16px rgba(255,170,0,0.18); }
+    .route-option-btn.active { box-shadow: 0 6px 20px rgba(255,170,0,0.45); transform: translateY(-1px); }
+    .route-option-btn:disabled, .route-option-btn.locked { opacity: 0.5; }
+    .difficulty-label { font-size: 17px; padding: 8px 14px; border-radius: 12px; background: rgba(255,255,255,0.04); width: 100%; box-sizing: border-box; }
+    .modal-journey-btn {
+      font-size: 19px; padding: 16px 22px; border-radius: 14px;
+      box-shadow: 0 8px 26px rgba(255,145,0,0.4);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .modal-journey-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255,145,0,0.6); }
+    .modal-journey-btn:active:not(:disabled) { transform: scale(0.98); }
+
+    /* Спільні кнопки сайдбару */
+    .shop-side-btn, .journey-side-btn, .xmas-shop-btn { transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+    .shop-side-btn:hover, .journey-side-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    @media (max-width: 520px) {
+      .shop-card { padding: 16px 14px; }
+      .shop-item-row { flex-direction: column; align-items: stretch; }
+      .shop-buy-btn { width: 100%; }
+      .route-option-btn { font-size: 12px; }
+    }
+
+    /* ===== UI POLISH 2 ===== */
+    .shop-card { background:
+        radial-gradient(circle at 12% 8%, rgba(52,211,153,0.16), transparent 42%),
+        radial-gradient(circle at 92% 90%, rgba(255,158,181,0.14), transparent 45%),
+        linear-gradient(160deg, #161e2c 0%, #0d1118 100%); }
+    .shop-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+      background-image: radial-gradient(2px 2px at 20% 30%, #fde047, transparent), radial-gradient(1.5px 1.5px at 70% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 60%, #6ee7b7, transparent), radial-gradient(1.5px 1.5px at 35% 80%, #ffc4d3, transparent);
+      animation: uiTwinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes uiTwinkle { from { opacity: 0.15; } to { opacity: 0.6; } }
+    .shop-card > * { position: relative; z-index: 1; }
+    .shop-item-row { gap: 14px; padding: 12px 14px; justify-content: flex-start; }
+    .shop-item-row .shop-item-info { flex: 1; min-width: 0; }
+    .shop-item-icon {
+      width: 56px; height: 56px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; border-radius: 14px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.16), rgba(255,255,255,0.03));
+      border: 1.5px solid rgba(255,255,255,0.14);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4), inset 0 0 14px rgba(52,211,153,0.12);
+      transition: transform 0.2s ease;
+    }
+    .shop-item-icon svg { width: 38px; height: 38px; max-width: 100%; max-height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+    .shop-item-row:hover .shop-item-icon { transform: scale(1.1) rotate(-4deg); }
+    .shop-item-row.tab-cameras { border-left-color: #60a5fa; }
+    .shop-item-row.tab-energy { border-left-color: #f472b6; }
+    .shop-item-row.is-owned { border-left-color: #fbbf24; background: linear-gradient(135deg, rgba(251,191,36,0.1), rgba(255,255,255,0.015)); }
+    .shop-item-row.is-owned .shop-item-icon { border-color: rgba(251,191,36,0.6); box-shadow: 0 0 16px rgba(251,191,36,0.3); }
+    .shop-item-row.is-poor .shop-item-name { color: #cbd5e1; }
+    .shop-owned-tag { display: inline-block; margin-left: 6px; width: 20px; height: 20px; line-height: 20px; text-align: center; font-size: 12px; border-radius: 50%; background: #fbbf24; color: #3b2a00; vertical-align: middle; }
+    .shop-item-row:not(.is-owned):not(.is-poor) .shop-buy-btn { animation: uiBuyPulse 2.2s ease-in-out infinite; }
+    @keyframes uiBuyPulse { 0%,100% { box-shadow: 0 4px 14px rgba(16,185,129,0.35); } 50% { box-shadow: 0 4px 26px rgba(52,211,153,0.75); } }
+    .shop-item-row.is-owned .shop-buy-btn { background: linear-gradient(135deg, #78560a, #5b4208); color: #fde68a; }
+
+    .route-option-btn { position: relative; overflow: hidden; padding: 12px 6px 11px; }
+    .route-option-btn .ro-ic { display: block; font-size: 24px; margin-bottom: 3px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)); transition: transform 0.2s ease; }
+    .route-option-btn:hover .ro-ic { transform: scale(1.2) translateY(-2px); }
+    .route-option-btn.active .ro-ic { transform: scale(1.15); }
+    .route-option-btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ro, #34d399); opacity: 0.75; }
+    #routeTrainBtn { --ro: #34d399; } #routeElectricBtn { --ro: #34d399; } #routeDieselCoalBtn { --ro: #a3e635; }
+    #routeSapsanBtn { --ro: #fbbf24; } #routePlaneBtn { --ro: #fb923c; } #routeRocketBtn { --ro: #ff2d6c; }
+    .journey-modal-card::before {
+      content: ""; display: block; height: 4px;
+      background: linear-gradient(90deg, #ffc400, #ff9100, #ff2d6c, #ffc400); background-size: 200% 100%; animation: uiShine 5s linear infinite;
+    }
+    .mini-train-box { box-shadow: inset 0 -30px 40px -20px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.04); }
+    .route-req-note:not(:empty) { padding: 8px 12px; border-radius: 10px; background: rgba(255,82,82,0.1); border: 1px solid rgba(255,82,82,0.3); }
+    .modal-journey-btn { background: linear-gradient(135deg, #ffd23f 0%, #ff9100 55%, #ff6a00 100%); position: relative; overflow: hidden; }
+    .modal-journey-btn:not(:disabled)::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 60px; left: -80px;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); transform: skewX(-20deg);
+      animation: uiSweep 3s ease-in-out infinite;
+    }
+    @keyframes uiSweep { 0% { left: -80px; } 60%, 100% { left: 120%; } }
+
+    /* ===== БАТЛ ПАС ===== */
+    .event-tabs { display: flex; gap: 8px; width: 100%; padding: 5px; background: rgba(255,255,255,0.06); border-radius: 14px; }
+    .event-tab { flex: 1; padding: 10px 8px; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; color: #cbd5e1; background: transparent; border: none; border-radius: 10px; cursor: pointer; transition: all 0.15s ease; }
+    .event-tab.active { color: #0b0d10; background: linear-gradient(135deg, #fde047, #f59e0b); box-shadow: 0 4px 14px rgba(245,158,11,0.45); }
+    .event-pane { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #eventPaneBp { gap: 12px; align-items: stretch; text-align: left; }
+    .bp-dot { display: inline-block; min-width: 20px; padding: 0 5px; line-height: 20px; border-radius: 10px; background: #ef4444; color: #fff; font-size: 12px; text-align: center; margin-left: 4px; }
+    .bp-level { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(185,28,28,0.35), rgba(21,128,61,0.3)); border: 1.5px solid rgba(255,255,255,0.3); }
+    .bp-level-badge { width: 54px; height: 54px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #3b2a00; background: radial-gradient(circle at 30% 25%, #fff7c2, #f59e0b); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 18px rgba(251,191,36,0.7); }
+    .bp-level-info { flex: 1; }
+    .bp-level-top { display: flex; justify-content: space-between; font-size: 14px; color: #fff; margin-bottom: 6px; }
+    .bp-level-top span { color: #fde68a; font-weight: 800; }
+    .bp-bar { height: 8px; background: rgba(255,255,255,0.12); border-radius: 6px; overflow: hidden; }
+    .bp-bar.big { height: 14px; }
+    .bp-bar-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #fde047); border-radius: 6px; transition: width 0.4s ease; }
+    .bp-section-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: #fde68a; margin-top: 4px; }
+    .bp-reset { font-size: 10.5px; font-weight: 600; text-transform: none; letter-spacing: 0; color: #94a3b8; }
+    .bp-quests { display: flex; flex-direction: column; gap: 8px; }
+    .bp-quest { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.12); }
+    .bp-quest.done { border-color: rgba(34,197,94,0.6); background: rgba(34,197,94,0.1); }
+    .bp-quest-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 700; color: #f1f5f9; margin-bottom: 6px; }
+    .bp-quest-xp { color: #fde047; font-weight: 900; white-space: nowrap; }
+    .bp-quest-prog { margin-top: 4px; font-size: 11.5px; color: #94a3b8; }
+    .bp-claim-all { padding: 6px 12px; font-size: 12px; font-weight: 900; color: #0b0d10; background: linear-gradient(135deg, #34d399, #10b981); border: none; border-radius: 9px; cursor: pointer; animation: uiBuyPulse 1.6s ease-in-out infinite; }
+    .bp-tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .bp-tier { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 3px; border-radius: 11px; font-family: inherit; color: #e2e8f0; background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.12); cursor: default; }
+    .bp-tier.big { border-color: rgba(251,191,36,0.55); background: rgba(251,191,36,0.08); }
+    .bp-tier.locked { opacity: 0.55; }
+    .bp-tier.ready { cursor: pointer; border-color: #22c55e; background: rgba(34,197,94,0.16); box-shadow: 0 0 14px rgba(34,197,94,0.5); animation: uiBuyPulse 1.8s ease-in-out infinite; }
+    .bp-tier.claimed { opacity: 0.75; border-color: rgba(251,191,36,0.6); }
+    .bp-tier-n { font-size: 10.5px; font-weight: 900; color: #fde68a; }
+    .bp-tier-ic { height: 32px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .bp-tier-ic svg { width: 30px; height: 30px; }
+    .bp-tier-t { font-size: 10px; line-height: 1.2; text-align: center; min-height: 24px; }
+    .bp-tier-st { font-size: 10px; font-weight: 800; color: #86efac; }
+    .bp-tier.locked .bp-tier-st { color: #94a3b8; }
+    .bp-toast { position: fixed; left: 50%; top: 22px; transform: translate(-50%, -80px); z-index: 99999; padding: 12px 22px; border-radius: 14px; font-size: 15px; font-weight: 800; color: #0b0d10; background: linear-gradient(135deg, #fde047, #f59e0b); box-shadow: 0 10px 30px rgba(0,0,0,0.6); opacity: 0; pointer-events: none; }
+    .bp-toast.show { animation: bpToastIn 3s ease forwards; }
+    @keyframes bpToastIn { 0% { opacity: 0; transform: translate(-50%, -80px); } 10%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -80px); } }
+    @media (max-width: 520px) { .bp-tiers { grid-template-columns: repeat(3, 1fr); } }
+
+    #eventPaneQ { gap: 10px; align-items: stretch; text-align: left; }
+    .bp-tiers-scroll { overflow-x: auto; padding: 6px 2px 10px; scrollbar-width: thin; scrollbar-color: #f59e0b rgba(255,255,255,0.08); }
+    .bp-tiers-scroll::-webkit-scrollbar { height: 8px; }
+    .bp-tiers-scroll::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 6px; }
+    .bp-tiers-row { display: flex; width: max-content; }
+    .bp-col { width: 108px; flex-shrink: 0; padding: 0 5px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; }
+    .bp-tier { width: 100%; padding: 10px 4px; }
+    .bp-tier-ic { height: 44px; font-size: 32px; }
+    .bp-tier-ic svg { width: 40px; height: 40px; }
+    .bp-tier-t { font-size: 11px; min-height: 28px; }
+    .bp-track { position: relative; height: 10px; margin: 0 -5px; background: rgba(255,255,255,0.14); }
+    .bp-track-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #fde047); box-shadow: 0 0 10px rgba(253,224,71,0.6); }
+    .bp-node { position: absolute; right: -11px; top: 50%; transform: translateY(-50%); z-index: 2; width: 22px; height: 22px; line-height: 18px; text-align: center; font-size: 10px; font-weight: 900; color: #cbd5e1; background: #1e293b; border: 2px solid #475569; border-radius: 50%; }
+    .bp-node.on { color: #3b2a00; background: #fde047; border-color: #fff; box-shadow: 0 0 10px rgba(253,224,71,0.8); }
+    .bp-reset { display: block; }
   </style>
 </head>
 <body>
@@ -3527,6 +3750,12 @@
     <div class="event-card">
       <div class="lolli-pill" title="Новорічна валюта">🍭 <span id="lollipopVal">0</span></div>
       <div class="event-title">❄ Новорічний івент ❄</div>
+      <div class="event-tabs">
+        <button class="event-tab active" id="eventTabMain" type="button">🎅 Санта</button>
+        <button class="event-tab" id="eventTabQ" type="button">🎯 Квести</button>
+        <button class="event-tab" id="eventTabBp" type="button">🎫 Батл пас</button>
+      </div>
+      <div class="event-pane" id="eventPaneMain">
       <div class="event-mini-box"><canvas id="eventMiniCanvas"></canvas></div>
       <div class="event-diff">Складність: <span class="event-diff-val">Івент · 350 км/год</span> · спад шкали -180% / -200%</div>
       <div class="event-timer" id="eventTimer"></div>
@@ -3534,6 +3763,9 @@
       <button class="xmas-shop-btn" id="xmasShopBtn" type="button">🎄 Новорічний магазин</button>
       <div class="event-gifts" id="eventGiftsBox"></div>
       <button class="xmas-shop-btn event-start-btn" id="eventStartBtn" type="button">У дорогу</button>
+      </div>
+      <div class="event-pane" id="eventPaneQ" style="display:none;"></div>
+      <div class="event-pane" id="eventPaneBp" style="display:none;"></div>
       <button class="shop-close-btn" id="closeEventBtn" type="button">Закрити</button>
     </div>
   </div>
@@ -3837,12 +4069,12 @@
 
       <div class="journey-modal-body" id="journeyTransportPanel">
         <div class="route-selector">
-          <button class="route-option-btn" id="routeTrainBtn" type="button">Потяг<br/>50 км/год</button>
-          <button class="route-option-btn active" id="routeElectricBtn" type="button">Електричка<br/>85 км/год</button>
-          <button class="route-option-btn" id="routeDieselCoalBtn" type="button">Тепловоз<br/>110 км/год</button>
-          <button class="route-option-btn" id="routeSapsanBtn" type="button">Сапсан<br/>250 км/год</button>
-          <button class="route-option-btn" id="routePlaneBtn" type="button">Літак<br/>550 км/год</button>
-          <button class="route-option-btn" id="routeRocketBtn" type="button">Ракета<br/>5000 км/год</button>
+          <button class="route-option-btn" id="routeTrainBtn" type="button"><span class="ro-ic">🚂</span>Потяг<br/>50 км/год</button>
+          <button class="route-option-btn active" id="routeElectricBtn" type="button"><span class="ro-ic">🚋</span>Електричка<br/>85 км/год</button>
+          <button class="route-option-btn" id="routeDieselCoalBtn" type="button"><span class="ro-ic">🚜</span>Тепловоз<br/>110 км/год</button>
+          <button class="route-option-btn" id="routeSapsanBtn" type="button"><span class="ro-ic">🚄</span>Сапсан<br/>250 км/год</button>
+          <button class="route-option-btn" id="routePlaneBtn" type="button"><span class="ro-ic">✈️</span>Літак<br/>550 км/год</button>
+          <button class="route-option-btn" id="routeRocketBtn" type="button"><span class="ro-ic">🚀</span>Ракета<br/>5000 км/год</button>
         </div>
 
         <div class="difficulty-label" id="journeyDifficultyLabel">Складність: <span>Легка · 85 км/год</span></div>
@@ -3963,6 +4195,7 @@
       moonVisited: false,
       eventGifts: 0,
       lollipops: 0,
+      bp: null,
       totalGifts: 0,
       achievements: {},
       energyDrunk: 0,
@@ -4112,6 +4345,7 @@
         routeMode: (state.routeMode === "plane" || state.routeMode === "rocket" || state.routeMode === "santa") ? "electric" : state.routeMode,
         eventGifts: state.eventGifts || 0,
         lollipops: state.lollipops || 0,
+        bp: state.bp ? JSON.parse(JSON.stringify(state.bp)) : null,
         totalGifts: state.totalGifts || 0,
         sapsanCompleted: Boolean(state.sapsanCompleted),
         planeCompleted: Boolean(state.planeCompleted),
@@ -4147,6 +4381,7 @@
       state.moonVisited = Boolean(snap.moonVisited);
       state.eventGifts = typeof snap.eventGifts === "number" ? snap.eventGifts : 0;
       state.lollipops = typeof snap.lollipops === "number" ? snap.lollipops : 0;
+      state.bp = snap.bp && typeof snap.bp === "object" ? JSON.parse(JSON.stringify(snap.bp)) : null;
       state.totalGifts = typeof snap.totalGifts === "number" ? snap.totalGifts : 0;
       state.planeCompleted = snap.planeCompleted !== undefined ? Boolean(snap.planeCompleted) : Boolean(snap.achievements && snap.achievements.immortal);
       state.achievements = (snap.achievements && typeof snap.achievements === "object") ? { ...snap.achievements } : {};
@@ -4759,7 +4994,7 @@
       art_boot: {
         id: "art_boot",
         title: "Сапог",
-        desc: "Новорічний артефакт. Коли вдягнений: +10% до сили тапа Пробілом. Продається лише в Новорічному магазині, не продається назад. На мопсі не видно.",
+        desc: "Новорічний артефакт. Коли вдягнений: +35% до сили тапа Пробілом, але ТІЛЬКИ в Новорічному івенті (в інших подорожах бафа немає). Продається лише в Новорічному магазині, не продається назад. На мопсі не видно.",
         iconHtml: artIconSvg("art_boot")
       },
       art_cabbage: {
@@ -5200,7 +5435,7 @@
         price: 50,
         cur: "lolli",
         kind: "item",
-        desc: "Новорічний артефакт (червоно-білий): +10% до Пробілу. Не продається назад."
+        desc: "Новорічний артефакт (червоно-білий): +35% до Пробілу, але тільки в Новорічному івенті. В інших подорожах бафа немає. Не продається назад."
       },
       {
         id: "gloves_xmas",
@@ -5645,8 +5880,221 @@
       }
     });
 
+    // ---------- Новорічний Батл Пас ----------
+    const BP_TIERS = 30;
+    const BP_TIER_XP = 100;
+    const BP_ITEM_CYCLE = ["monster_classic", "revo_white", "monster_green", "revo_red", "revo_yellow", "revo_black"];
+    const BP_QUEST_TYPES = [
+      { type: "ride", targets: [1, 2, 3], xp: [40, 70, 100], text: (t) => `Пройди подорожей: ${t}` },
+      { type: "ride_train", targets: [1], xp: [60], text: () => "Пройди подорож на Потязі (50 км/год)" },
+      { type: "money", targets: [100, 200, 400], xp: [50, 70, 100], text: (t) => `Зароби $${t}` },
+      { type: "time", targets: [180, 300, 600], xp: [40, 60, 90], text: (t) => `Проведи в грі ${t / 60} хв` },
+      { type: "taps", targets: [150, 300, 600], xp: [40, 60, 90], text: (t) => `Натисни Пробіл ${t} разів під час поїздки` },
+      { type: "drink", targets: [1, 2, 3], xp: [40, 60, 80], text: (t) => `Випий енергетиків: ${t}` },
+      { type: "video", targets: [1], xp: [60], text: () => "Опублікуй відео в TikTok" },
+      { type: "gifts", targets: [2, 3, 5], xp: [70, 90, 120], text: (t) => `Вкради подарунків у Санти: ${t}` }
+    ];
+    let bpDirty = false;
+
+    function bpReward(i) {
+      const kind = ["lolli", "money", "item", "spin"][(i - 1) % 4];
+      if (i === 30) return { kind: "aura", n: 2, icon: "✨", text: "2 крутки аур" };
+      if (i === 15) return { kind: "spin", n: 2, icon: "🎰", text: "2 крутки артефактів" };
+      if (kind === "lolli") return { kind: "lolli", n: 5 + i, icon: "🍭", text: `${5 + i} льодяників` };
+      if (kind === "money") return { kind: "money", n: 40 + i * 8, icon: "💵", text: `$${40 + i * 8}` };
+      if (kind === "item") {
+        const id = BP_ITEM_CYCLE[Math.floor((i - 3) / 4) % BP_ITEM_CYCLE.length];
+        return { kind: "item", id, icon: "🥤", text: itemsCatalog[id].title };
+      }
+      if (i % 8 === 0) return { kind: "aura", n: 1, icon: "✨", text: "1 крутка аур" };
+      return { kind: "spin", n: 1, icon: "🎰", text: "1 крутка артефактів" };
+    }
+
+    function bpKyivDate() {
+      try {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      } catch (e) {
+        try {
+          return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kiev", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        } catch (e2) { return new Date().toISOString().slice(0, 10); }
+      }
+    }
+
+    function bpMakeQuests(day) {
+      let h = 2166136261;
+      for (let i = 0; i < day.length; i++) { h ^= day.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const rnd = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const pool = BP_QUEST_TYPES.slice();
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      return pool.slice(0, 5).map((q, idx) => {
+        const k = Math.floor(rnd() * q.targets.length);
+        return { id: idx, type: q.type, target: q.targets[k], xp: q.xp[k], text: q.text(q.targets[k]), progress: 0, done: false };
+      });
+    }
+
+    function bpEnsure() {
+      if (!state.bp || typeof state.bp !== "object") state.bp = { xp: 0, claimed: {}, day: "", quests: [] };
+      if (!state.bp.claimed) state.bp.claimed = {};
+      const day = bpKyivDate();
+      if (state.bp.day !== day) {
+        state.bp.day = day;
+        state.bp.quests = bpMakeQuests(day);
+        bpDirty = true;
+      }
+      return state.bp;
+    }
+
+    function bpToast(text) {
+      let el = document.getElementById("bpToast");
+      if (!el) { el = document.createElement("div"); el.id = "bpToast"; el.className = "bp-toast"; document.body.appendChild(el); }
+      el.textContent = text;
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+
+    function bpNote(type, n, extra) {
+      const bp = bpEnsure();
+      let changed = false;
+      bp.quests.forEach((q) => {
+        if (q.done || q.type !== type) return;
+        q.progress = Math.min(q.target, q.progress + n);
+        changed = true;
+        if (q.progress >= q.target) {
+          q.done = true;
+          bp.xp += q.xp;
+          bpToast(`✅ Квест виконано: +${q.xp} XP Батл пасу`);
+          saveRegisteredProgress();
+          bpDirty = false;
+          bpRefreshIfOpen(true);
+        }
+      });
+      if (changed) bpDirty = true;
+    }
+
+    function bpClaimableCount() {
+      const bp = bpEnsure();
+      let c = 0;
+      for (let i = 1; i <= BP_TIERS; i++) if (bp.xp >= i * BP_TIER_XP && !bp.claimed[i]) c++;
+      return c;
+    }
+
+    function bpClaim(i) {
+      const bp = bpEnsure();
+      if (bp.claimed[i] || bp.xp < i * BP_TIER_XP) return false;
+      const r = bpReward(i);
+      if (r.kind === "item") {
+        const free = state.inventorySlots.findIndex((x) => x === null);
+        if (free === -1) { bpToast("Немає вільного місця в інвентарі!"); return false; }
+        state.inventorySlots[free] = r.id;
+      } else if (r.kind === "lolli") state.lollipops = (state.lollipops || 0) + r.n;
+      else if (r.kind === "money") state.money += r.n;
+      else if (r.kind === "spin") state.artifactSpins = (state.artifactSpins || 0) + r.n;
+      else if (r.kind === "aura") state.auraSpins = (state.auraSpins || 0) + r.n;
+      bp.claimed[i] = true;
+      bpToast(`🎁 Нагорода: ${r.text}`);
+      saveRegisteredProgress();
+      try { renderSlots(); } catch (e) {}
+      try { lollipopVal.textContent = (state.lollipops || 0).toLocaleString("uk-UA"); } catch (e) {}
+      return true;
+    }
+
+    function bpRender() {
+      const pane = document.getElementById("eventPaneBp");
+      const qPane = document.getElementById("eventPaneQ");
+      if (!pane || !qPane) return;
+      const bp = bpEnsure();
+      const level = Math.min(BP_TIERS, Math.floor(bp.xp / BP_TIER_XP));
+      const into = level >= BP_TIERS ? BP_TIER_XP : bp.xp % BP_TIER_XP;
+      const claimable = bpClaimableCount();
+      const done = bp.quests.filter((q) => q.done).length;
+      const questsHtml = bp.quests.map((q) => {
+        const pct = Math.round(q.progress / q.target * 100);
+        const shown = q.type === "time" ? `${Math.floor(q.progress / 60)}/${q.target / 60} хв` : `${q.progress}/${q.target}`;
+        return `<div class="bp-quest ${q.done ? "done" : ""}">
+          <div class="bp-quest-top"><span class="bp-quest-text">${q.done ? "✅ " : "🎯 "}${q.text}</span><span class="bp-quest-xp">+${q.xp} XP</span></div>
+          <div class="bp-bar"><div class="bp-bar-fill" style="width:${pct}%"></div></div>
+          <div class="bp-quest-prog">${shown}</div></div>`;
+      }).join("");
+      const qHtml = `
+        <div class="bp-section-title">Квести на сьогодні · ${done}/5</div>
+        <div class="bp-reset">Оновляться о 00:00 за Києвом. За квести дають XP для Батл пасу.</div>
+        <div class="bp-quests">${questsHtml}</div>`;
+      let tiersHtml = "";
+      for (let i = 1; i <= BP_TIERS; i++) {
+        const r = bpReward(i);
+        const unlocked = bp.xp >= i * BP_TIER_XP;
+        const claimed = !!bp.claimed[i];
+        const icon = r.kind === "item" ? itemsCatalog[r.id].iconHtml : r.icon;
+        const seg = Math.max(0, Math.min(1, (bp.xp - (i - 1) * BP_TIER_XP) / BP_TIER_XP));
+        tiersHtml += `<div class="bp-col">
+          <button type="button" class="bp-tier ${claimed ? "claimed" : unlocked ? "ready" : "locked"} ${i % 5 === 0 ? "big" : ""}" data-tier="${i}">
+            <div class="bp-tier-ic">${icon}</div>
+            <div class="bp-tier-t">${r.text}</div>
+            <div class="bp-tier-st">${claimed ? "✓ Забрано" : unlocked ? "Забрати" : "🔒"}</div></button>
+          <div class="bp-track"><div class="bp-track-fill" style="width:${Math.round(seg * 100)}%"></div><div class="bp-node ${unlocked ? "on" : ""}">${i}</div></div>
+        </div>`;
+      }
+      const bpHtml = `
+        <div class="bp-level">
+          <div class="bp-level-badge">${level}</div>
+          <div class="bp-level-info">
+            <div class="bp-level-top"><b>Рівень ${level} / ${BP_TIERS}</b><span>${level >= BP_TIERS ? "МАКС" : into + " / " + BP_TIER_XP + " XP"}</span></div>
+            <div class="bp-bar big"><div class="bp-bar-fill" style="width:${Math.round(into / BP_TIER_XP * 100)}%"></div></div>
+          </div>
+        </div>
+        <div class="bp-section-title">Нагороди ${claimable ? `<button type="button" class="bp-claim-all" id="bpClaimAll">Забрати все (${claimable})</button>` : ""}</div>
+        <div class="bp-tiers-scroll" id="bpScroll"><div class="bp-tiers-row">${tiersHtml}</div></div>
+        <div class="bp-reset">Гортай нагороди вбік. Шкала під нагородами показує твій XP.</div>`;
+      if (qPane._bpHtml !== qHtml) { qPane._bpHtml = qHtml; qPane.innerHTML = qHtml; }
+      const tab = document.getElementById("eventTabBp");
+      if (tab) tab.innerHTML = `🎫 Батл пас${claimable ? ` <span class="bp-dot">${claimable}</span>` : ""}`;
+      if (pane._bpHtml === bpHtml) return;
+      const oldScroll = pane.querySelector("#bpScroll");
+      const keep = oldScroll ? oldScroll.scrollLeft : -1;
+      pane._bpHtml = bpHtml;
+      pane.innerHTML = bpHtml;
+      const sc = pane.querySelector("#bpScroll");
+      if (sc) {
+        if (keep >= 0) sc.scrollLeft = keep;
+        else sc.scrollLeft = Math.max(0, (Math.min(level, BP_TIERS - 1)) * 108 - 120);
+      }
+      pane.querySelectorAll(".bp-tier.ready").forEach((b) => b.addEventListener("click", () => { if (bpClaim(Number(b.dataset.tier))) bpRender(); }));
+      const ca = document.getElementById("bpClaimAll");
+      if (ca) ca.addEventListener("click", () => {
+        for (let i = 1; i <= BP_TIERS; i++) { if (!bpClaim(i)) { if (state.bp.xp >= i * BP_TIER_XP && !state.bp.claimed[i]) break; } }
+        bpRender();
+      });
+    }
+
+    function bpRefreshIfOpen(force) {
+      const open = eventOverlay.classList.contains("open") && document.getElementById("eventTabMain").classList.contains("active") === false;
+      if (open) bpRender();
+      else if (force) { const tab = document.getElementById("eventTabBp"); const c = bpClaimableCount(); if (tab) tab.innerHTML = `🎫 Батл пас${c ? ` <span class="bp-dot">${c}</span>` : ""}`; }
+    }
+
+    function eventShowTab(which) {
+      document.getElementById("eventPaneMain").style.display = which === "main" ? "" : "none";
+      document.getElementById("eventPaneQ").style.display = which === "q" ? "flex" : "none";
+      document.getElementById("eventPaneBp").style.display = which === "bp" ? "flex" : "none";
+      document.getElementById("eventTabMain").classList.toggle("active", which === "main");
+      document.getElementById("eventTabQ").classList.toggle("active", which === "q");
+      document.getElementById("eventTabBp").classList.toggle("active", which === "bp");
+      if (which !== "main") bpRender(); else bpRefreshIfOpen(true);
+    }
+    document.getElementById("eventTabQ").addEventListener("click", () => eventShowTab("q"));
+    document.getElementById("eventTabMain").addEventListener("click", () => eventShowTab("main"));
+    document.getElementById("eventTabBp").addEventListener("click", () => eventShowTab("bp"));
+
+    setInterval(() => {
+      if (!document.hidden) bpNote("time", 1);
+      if (bpDirty) { bpDirty = false; saveRegisteredProgress(); }
+      if (eventOverlay.classList.contains("open") && document.getElementById("eventTabMain").classList.contains("active") === false) bpRender();
+    }, 1000);
+
     eventBtn.addEventListener("click", () => {
       hideHoverTooltip();
+      eventShowTab("main");
       renderEventUI();
       fillSnow(eventOverlay, 60, { min: 10, max: 26, durMin: 6, durMax: 14 });
       updateEventClockUI();
@@ -5668,7 +6116,7 @@
       art_mask: "Улучшена Маска Анонімуса: ті самі ефекти (+50% до шкали). Разом з Читером+ відкриває на F «Читерський режим».",
       aura_cheater: "Улучшений Читер: ті самі ефекти, цифрова аура з розгортками. Разом з Маскою+ відкриває на F «Читерський режим»: 2 с шкала не падає, 7 с до шкали +200%.",
       art_phoenix: "Улучшений Амулет Феникса: те саме воскресіння, а крила стають золотими й пишнішими. Разом з Всплеском феникса+ відкриває на F «Вогняне відродження».",
-      aura_phoenix_burst: "Улучшена аура Всплеск феникса: ті самі ефекти, навколо мопса велике полум'я. Разом з Амулетом+ відкриває на F «Вогняне відродження»: 5 с шкала не нижче 10%, потім 2 с +75% до Пробілу."
+      aura_phoenix_burst: "Улучшена аура Всплеск феникса: ті самі ефекти, навколо мопса велике полум'я. Разом з Амулетом+ відкриває на F «Вогняне відродження»: 5 с шкала не падає нижче 100%, потім 2 с +75% до Пробілу."
     };
 
     function upgradeIconSvg(svg) {
@@ -5688,7 +6136,7 @@
     const FORGE_RECIPES = [
       { id: "fury", title: "Ярость + Топор воїна", a: "art_axe", b: "aura_rage", price: 1500, ability: "F · Критичний шторм: 3 с усі шанси критів = 100%" },
       { id: "cheat", title: "Читер + Маска Анонімуса", a: "art_mask", b: "aura_cheater", price: 1500, ability: "F · Читерський режим: 2 с шкала не падає, 7 с до шкали +200%" },
-      { id: "phoenix", title: "Всплеск феникса + Амулет Феникса", a: "art_phoenix", b: "aura_phoenix_burst", price: 2000, ability: "F · Вогняне відродження: 5 с шкала не нижче 10%, потім 2 с +75% до Пробілу" }
+      { id: "phoenix", title: "Всплеск феникса + Амулет Феникса", a: "art_phoenix", b: "aura_phoenix_burst", price: 2000, ability: "F · Вогняне відродження: 5 с шкала не падає нижче 100%, потім 2 с +75% до Пробілу" }
     ];
 
     const forgeOverlay = document.getElementById("forgeOverlay");
@@ -5914,7 +6362,7 @@
       { id: "art_glue", rarity: "common", title: "Супер клей", ability: "+5% до сили тапа Пробілом" },
       { id: "art_scales", rarity: "rare", title: "Терези", ability: "+10% до максимуму шкали хвату (110%) і +5% до Пробілу" },
       { id: "art_bracelet", rarity: "rare", title: "Браслет", ability: "+2 слоти екіпіровки" },
-      { id: "art_boot", rarity: "newyear", title: "Сапог", ability: "+10% до сили тапа Пробілом" },
+      { id: "art_boot", rarity: "newyear", title: "Сапог", ability: "+35% до сили тапа Пробілом (тільки в Новорічному івенті)" },
       { id: "art_sword", rarity: "epic", title: "Меч", ability: "25% шанс на кожному тапі отримати +15% до Пробілу" },
       { id: "art_mask", rarity: "legendary", title: "Маска Анонімуса", ability: "+50% до максимуму шкали хвату (100% → 150%)" },
       { id: "art_axe", rarity: "legendary", title: "Топор воїна", ability: "25% шанс на кожному тапі отримати +50% до Пробілу" },
@@ -6423,6 +6871,7 @@
       state.inventorySlots[invIndex] = null;
       state.energyDrunk = (state.energyDrunk || 0) + 1;
       if (state.energyDrunk >= 10) unlockAchievement("inserted");
+      bpNote("drink", 1);
       saveRegisteredProgress();
       renderSlots();
       syncEnergyBuffsHUD();
@@ -6476,7 +6925,7 @@
         }
       }
       let g = r.grip - rate * dt;
-      if (ab && ab.floorT > 0) g = Math.max(10, g);
+      if (ab && ab.floorT > 0) g = Math.max(100, g);
       r.grip = Math.max(0, g);
     }
 
@@ -6720,7 +7169,7 @@
         state.owned[id] = false;
       }
       if (val.cur === "lolli") state.lollipops = (state.lollipops || 0) + val.amount;
-      else state.money += val.amount;
+      else { state.money += val.amount; bpNote("money", val.amount); }
       saveRegisteredProgress();
       syncEquippedFlags();
       renderSlots();
@@ -7071,7 +7520,7 @@
       base += getSpaceBuffBonus();
       if (isArtifactEquipped("art_glue")) base += 5;
       if (isArtifactEquipped("art_scales")) base += 5;
-      if (isArtifactEquipped("art_boot")) base += 10;
+      if (isArtifactEquipped("art_boot") && state.routeMode === "santa") base += 35;
       if (auraBase() === "aura_phoenix_burst" && state.ride && state.ride.burstT > 0) base += 50;
       if (state.ride && state.ride.abil && state.ride.abil.afterT > 0) base += 75;
       if (state.auraSlot === "aura_snow") base += 10;
@@ -7670,9 +8119,16 @@
         const canAfford = state.money >= shopPrice;
         const row = document.createElement("div");
         row.className = "shop-item-row";
+        const catItem = itemsCatalog[entry.id] || itemsCatalog[String(entry.id).replace(/_x$/, "")];
+        const fallbackEmoji = activeShopTab === "cameras" ? "📷" : activeShopTab === "energy" ? "⚡" : "🎒";
+        const iconInner = catItem && catItem.iconHtml ? catItem.iconHtml : fallbackEmoji;
+        row.classList.add("tab-" + activeShopTab);
+        if (alreadyOwned) row.classList.add("is-owned");
+        else if (!canAfford) row.classList.add("is-poor");
         row.innerHTML = `
+          <div class="shop-item-icon">${iconInner}</div>
           <div class="shop-item-info">
-            <div class="shop-item-name">${entry.name}</div>
+            <div class="shop-item-name">${entry.name}${alreadyOwned ? ' <span class="shop-owned-tag">✓</span>' : ""}</div>
             <div class="shop-item-desc">${entry.desc}</div>
           </div>
           <button class="shop-buy-btn" type="button" ${alreadyOwned || !canAfford ? "disabled" : ""}>
@@ -7769,6 +8225,8 @@
       const reward = applyVideoRewardMultipliers(baseReward, tier, recMode);
       const gainedSubs = viral ? 450 : 120;
       state.money += reward;
+      bpNote("money", reward);
+      bpNote("video", 1);
       state.followers += gainedSubs;
       if (viral) state.viralCount += 1;
       saveRegisteredProgress();
@@ -7891,6 +8349,7 @@
           e.preventDefault();
           if (!e.repeat) {
             state.ride.grip = Math.min(getMaxGrip(), state.ride.grip + getSpaceTapGain() + rollTapProcBonus());
+            bpNote("taps", 1);
           }
         }
       }
@@ -7929,6 +8388,9 @@
           state.moonVisited = true;
         }
         unlockRouteAchievement(completedRoute);
+        bpNote("ride", 1);
+        if (completedRoute === "train") bpNote("ride_train", 1);
+        if (completedRoute === "santa" && santaStolen > 0) bpNote("gifts", santaStolen);
         if (completedRoute === "santa") {
           state.eventGifts = (state.eventGifts || 0) + santaStolen;
           state.totalGifts = (state.totalGifts || 0) + santaStolen;
