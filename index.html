@@ -2157,10 +2157,26 @@
       box-shadow: 0 0 28px #f97316, 0 0 10px #fde047, inset 0 0 12px #fde047;
     }
 
+    .pug-svg { overflow: visible; }
     .fw-extra { display: none; }
     .pug-fire-wings.upgraded .fw-extra { display: block; }
-    .pug-fire-wings.upgraded .fire-wing { filter: drop-shadow(0 0 7px #fde047) brightness(1.25); }
-    .pug-fire-wings.upgraded .fire-spark { transform-box: fill-box; }
+    .pug-fire-wings.upgraded > .fire-wing { display: none; }
+    .pug-fire-wings.upgraded { filter: drop-shadow(0 0 6px rgba(253,224,71,0.8)); }
+    .ph-flap { transform-origin: 0 0; animation: phFlap 2.4s ease-in-out infinite; }
+    .ph-flap.r { animation-delay: 0s; }
+    @keyframes phFlap {
+      0%, 100% { transform: rotate(3deg) scale(1); }
+      50% { transform: rotate(-7deg) scale(1.04); }
+    }
+    .ph-f { transform-origin: 0 0; animation: phShimmer 1.6s ease-in-out infinite alternate; }
+    @keyframes phShimmer {
+      from { filter: brightness(1); transform: rotate(-1.2deg); }
+      to { filter: brightness(1.3) saturate(1.15); transform: rotate(1.2deg); }
+    }
+    .ph-halo { transform-box: fill-box; transform-origin: center; animation: phHalo 2.4s ease-in-out infinite; }
+    @keyframes phHalo { 0%,100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+    .ph-twinkle { transform-box: fill-box; transform-origin: center; animation: phTwinkle 1.8s ease-in-out infinite; }
+    @keyframes phTwinkle { 0%,100% { opacity: 0; transform: scale(0.3) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
 
     .forge-side-btn {
       padding: 12px 22px;
@@ -3287,13 +3303,15 @@
               <g class="fire-wing right"><g transform="translate(160,0) scale(-1,1)"><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" fill="url(#fireWingGrad)" stroke="#9a3412" stroke-width="1.4" opacity="0.92" /><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" transform="translate(19.2,45) scale(0.7)" fill="#fde047" opacity="0.7" /></g></g>
               <g class="fw-extra">
                 <defs>
-                  <linearGradient id="fireWingGold" x1="0" y1="1" x2="0" y2="0">
-                    <stop offset="0" stop-color="#ffffff" /><stop offset="0.5" stop-color="#fde047" /><stop offset="1" stop-color="#fb923c" />
-                  </linearGradient>
+                  <linearGradient id="phFeatherA" x1="0" y1="0" x2="0" y2="-1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.45" stop-color="#fde047"/><stop offset="0.8" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+                  <linearGradient id="phFeatherB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.6" stop-color="#fde68a"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+                  <linearGradient id="phFeatherC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+                  <radialGradient id="phHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff3b0" stop-opacity="0.85"/><stop offset="0.55" stop-color="#fbbf24" stop-opacity="0.35"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
                 </defs>
-                <g class="fire-wing"><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" transform="translate(-6.4,-15) scale(1.1)" fill="url(#fireWingGold)" stroke="#f59e0b" stroke-width="1.2" opacity="0.8" /></g>
-                <g class="fire-wing right"><g transform="translate(160,0) scale(-1,1)"><path d="M64 150 C44 144 20 122 6 78 C22 92 32 94 40 92 C32 104 30 116 26 130 C42 130 52 140 66 164 Z" transform="translate(-6.4,-15) scale(1.1)" fill="url(#fireWingGold)" stroke="#f59e0b" stroke-width="1.2" opacity="0.8" /></g></g>
-                <circle cx="14" cy="72" r="3" fill="#ffffff" opacity="0.9" /><circle cx="146" cy="72" r="3" fill="#ffffff" opacity="0.9" />
+                <ellipse class="ph-halo" cx="80" cy="120" rx="82" ry="70" fill="url(#phHalo)"/>
+                <g class="ph-wing" transform="translate(62,152) scale(0.72)"><g class="ph-flap"><g transform="rotate(-108.0)"><g class="ph-f" style="animation-delay:0.00s"><path d="M0 0 C -9.5 -30.0 -8.1 -80.0 0 -100.0 C 8.1 -80.0 9.5 -30.0 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -90.0" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-98.2)"><g class="ph-f" style="animation-delay:0.07s"><path d="M0 0 C -9.5 -29.0 -8.1 -77.4 0 -96.8 C 8.1 -77.4 9.5 -29.0 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -87.1" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-88.5)"><g class="ph-f" style="animation-delay:0.14s"><path d="M0 0 C -9.5 -28.1 -8.1 -74.8 0 -93.5 C 8.1 -74.8 9.5 -28.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -84.2" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-78.8)"><g class="ph-f" style="animation-delay:0.21s"><path d="M0 0 C -9.5 -27.1 -8.1 -72.2 0 -90.2 C 8.1 -72.2 9.5 -27.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -81.2" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-69.0)"><g class="ph-f" style="animation-delay:0.28s"><path d="M0 0 C -9.5 -26.1 -8.1 -69.6 0 -87.0 C 8.1 -69.6 9.5 -26.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -78.3" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-59.2)"><g class="ph-f" style="animation-delay:0.35s"><path d="M0 0 C -9.5 -25.1 -8.1 -67.0 0 -83.8 C 8.1 -67.0 9.5 -25.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -75.4" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-49.5)"><g class="ph-f" style="animation-delay:0.42s"><path d="M0 0 C -9.5 -24.1 -8.1 -64.4 0 -80.5 C 8.1 -64.4 9.5 -24.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -72.5" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-39.8)"><g class="ph-f" style="animation-delay:0.49s"><path d="M0 0 C -9.5 -23.2 -8.1 -61.8 0 -77.2 C 8.1 -61.8 9.5 -23.2 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -69.5" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-30.0)"><g class="ph-f" style="animation-delay:0.56s"><path d="M0 0 C -9.5 -22.2 -8.1 -59.2 0 -74.0 C 8.1 -59.2 9.5 -22.2 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -66.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-100.0)"><g class="ph-f" style="animation-delay:0.20s"><path d="M0 0 C -9.0 -21.0 -7.6 -56.0 0 -70.0 C 7.6 -56.0 9.0 -21.0 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -63.0" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-90.0)"><g class="ph-f" style="animation-delay:0.26s"><path d="M0 0 C -9.0 -20.3 -7.6 -54.2 0 -67.7 C 7.6 -54.2 9.0 -20.3 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -60.9" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-80.0)"><g class="ph-f" style="animation-delay:0.32s"><path d="M0 0 C -9.0 -19.6 -7.6 -52.3 0 -65.4 C 7.6 -52.3 9.0 -19.6 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -58.9" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-70.0)"><g class="ph-f" style="animation-delay:0.38s"><path d="M0 0 C -9.0 -18.9 -7.6 -50.5 0 -63.1 C 7.6 -50.5 9.0 -18.9 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -56.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-60.0)"><g class="ph-f" style="animation-delay:0.44s"><path d="M0 0 C -9.0 -18.3 -7.6 -48.7 0 -60.9 C 7.6 -48.7 9.0 -18.3 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -54.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-50.0)"><g class="ph-f" style="animation-delay:0.50s"><path d="M0 0 C -9.0 -17.6 -7.6 -46.9 0 -58.6 C 7.6 -46.9 9.0 -17.6 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -52.7" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-40.0)"><g class="ph-f" style="animation-delay:0.56s"><path d="M0 0 C -9.0 -16.9 -7.6 -45.0 0 -56.3 C 7.6 -45.0 9.0 -16.9 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -50.7" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-30.0)"><g class="ph-f" style="animation-delay:0.62s"><path d="M0 0 C -9.0 -16.2 -7.6 -43.2 0 -54.0 C 7.6 -43.2 9.0 -16.2 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -48.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-92.0)"><g class="ph-f" style="animation-delay:0.10s"><path d="M0 0 C -7.5 -12.6 -6.4 -33.6 0 -42.0 C 6.4 -33.6 7.5 -12.6 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -37.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-81.7)"><g class="ph-f" style="animation-delay:0.15s"><path d="M0 0 C -7.5 -12.2 -6.4 -32.5 0 -40.7 C 6.4 -32.5 7.5 -12.2 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -36.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-71.3)"><g class="ph-f" style="animation-delay:0.20s"><path d="M0 0 C -7.5 -11.8 -6.4 -31.5 0 -39.3 C 6.4 -31.5 7.5 -11.8 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -35.4" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-61.0)"><g class="ph-f" style="animation-delay:0.25s"><path d="M0 0 C -7.5 -11.4 -6.4 -30.4 0 -38.0 C 6.4 -30.4 7.5 -11.4 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -34.2" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-50.7)"><g class="ph-f" style="animation-delay:0.30s"><path d="M0 0 C -7.5 -11.0 -6.4 -29.3 0 -36.7 C 6.4 -29.3 7.5 -11.0 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -33.0" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-40.3)"><g class="ph-f" style="animation-delay:0.35s"><path d="M0 0 C -7.5 -10.6 -6.4 -28.3 0 -35.3 C 6.4 -28.3 7.5 -10.6 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -31.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-30.0)"><g class="ph-f" style="animation-delay:0.40s"><path d="M0 0 C -7.5 -10.2 -6.4 -27.2 0 -34.0 C 6.4 -27.2 7.5 -10.2 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -30.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g></g></g>
+                <g transform="translate(160,0) scale(-1,1)"><g class="ph-wing" transform="translate(62,152) scale(0.72)"><g class="ph-flap r"><g transform="rotate(-108.0)"><g class="ph-f" style="animation-delay:0.00s"><path d="M0 0 C -9.5 -30.0 -8.1 -80.0 0 -100.0 C 8.1 -80.0 9.5 -30.0 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -90.0" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-98.2)"><g class="ph-f" style="animation-delay:0.07s"><path d="M0 0 C -9.5 -29.0 -8.1 -77.4 0 -96.8 C 8.1 -77.4 9.5 -29.0 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -87.1" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-88.5)"><g class="ph-f" style="animation-delay:0.14s"><path d="M0 0 C -9.5 -28.1 -8.1 -74.8 0 -93.5 C 8.1 -74.8 9.5 -28.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -84.2" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-78.8)"><g class="ph-f" style="animation-delay:0.21s"><path d="M0 0 C -9.5 -27.1 -8.1 -72.2 0 -90.2 C 8.1 -72.2 9.5 -27.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -81.2" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-69.0)"><g class="ph-f" style="animation-delay:0.28s"><path d="M0 0 C -9.5 -26.1 -8.1 -69.6 0 -87.0 C 8.1 -69.6 9.5 -26.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -78.3" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-59.2)"><g class="ph-f" style="animation-delay:0.35s"><path d="M0 0 C -9.5 -25.1 -8.1 -67.0 0 -83.8 C 8.1 -67.0 9.5 -25.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -75.4" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-49.5)"><g class="ph-f" style="animation-delay:0.42s"><path d="M0 0 C -9.5 -24.1 -8.1 -64.4 0 -80.5 C 8.1 -64.4 9.5 -24.1 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -72.5" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-39.8)"><g class="ph-f" style="animation-delay:0.49s"><path d="M0 0 C -9.5 -23.2 -8.1 -61.8 0 -77.2 C 8.1 -61.8 9.5 -23.2 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -69.5" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-30.0)"><g class="ph-f" style="animation-delay:0.56s"><path d="M0 0 C -9.5 -22.2 -8.1 -59.2 0 -74.0 C 8.1 -59.2 9.5 -22.2 0 0 Z" fill="url(#phFeatherA)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -66.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-100.0)"><g class="ph-f" style="animation-delay:0.20s"><path d="M0 0 C -9.0 -21.0 -7.6 -56.0 0 -70.0 C 7.6 -56.0 9.0 -21.0 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -63.0" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-90.0)"><g class="ph-f" style="animation-delay:0.26s"><path d="M0 0 C -9.0 -20.3 -7.6 -54.2 0 -67.7 C 7.6 -54.2 9.0 -20.3 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -60.9" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-80.0)"><g class="ph-f" style="animation-delay:0.32s"><path d="M0 0 C -9.0 -19.6 -7.6 -52.3 0 -65.4 C 7.6 -52.3 9.0 -19.6 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -58.9" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-70.0)"><g class="ph-f" style="animation-delay:0.38s"><path d="M0 0 C -9.0 -18.9 -7.6 -50.5 0 -63.1 C 7.6 -50.5 9.0 -18.9 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -56.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-60.0)"><g class="ph-f" style="animation-delay:0.44s"><path d="M0 0 C -9.0 -18.3 -7.6 -48.7 0 -60.9 C 7.6 -48.7 9.0 -18.3 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -54.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-50.0)"><g class="ph-f" style="animation-delay:0.50s"><path d="M0 0 C -9.0 -17.6 -7.6 -46.9 0 -58.6 C 7.6 -46.9 9.0 -17.6 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -52.7" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-40.0)"><g class="ph-f" style="animation-delay:0.56s"><path d="M0 0 C -9.0 -16.9 -7.6 -45.0 0 -56.3 C 7.6 -45.0 9.0 -16.9 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -50.7" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-30.0)"><g class="ph-f" style="animation-delay:0.62s"><path d="M0 0 C -9.0 -16.2 -7.6 -43.2 0 -54.0 C 7.6 -43.2 9.0 -16.2 0 0 Z" fill="url(#phFeatherB)" stroke="#f59e0b" stroke-width="0.7" opacity="0.95"/><path d="M0 -3 L0 -48.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-92.0)"><g class="ph-f" style="animation-delay:0.10s"><path d="M0 0 C -7.5 -12.6 -6.4 -33.6 0 -42.0 C 6.4 -33.6 7.5 -12.6 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -37.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-81.7)"><g class="ph-f" style="animation-delay:0.15s"><path d="M0 0 C -7.5 -12.2 -6.4 -32.5 0 -40.7 C 6.4 -32.5 7.5 -12.2 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -36.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-71.3)"><g class="ph-f" style="animation-delay:0.20s"><path d="M0 0 C -7.5 -11.8 -6.4 -31.5 0 -39.3 C 6.4 -31.5 7.5 -11.8 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -35.4" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-61.0)"><g class="ph-f" style="animation-delay:0.25s"><path d="M0 0 C -7.5 -11.4 -6.4 -30.4 0 -38.0 C 6.4 -30.4 7.5 -11.4 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -34.2" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-50.7)"><g class="ph-f" style="animation-delay:0.30s"><path d="M0 0 C -7.5 -11.0 -6.4 -29.3 0 -36.7 C 6.4 -29.3 7.5 -11.0 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -33.0" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-40.3)"><g class="ph-f" style="animation-delay:0.35s"><path d="M0 0 C -7.5 -10.6 -6.4 -28.3 0 -35.3 C 6.4 -28.3 7.5 -10.6 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -31.8" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g><g transform="rotate(-30.0)"><g class="ph-f" style="animation-delay:0.40s"><path d="M0 0 C -7.5 -10.2 -6.4 -27.2 0 -34.0 C 6.4 -27.2 7.5 -10.2 0 0 Z" fill="url(#phFeatherC)" stroke="#f59e0b" stroke-width="0.7" opacity="0.98"/><path d="M0 -3 L0 -30.6" stroke="#fff7d6" stroke-width="0.8" opacity="0.7" fill="none"/></g></g></g></g></g>
+                <path class="ph-twinkle" d="M14 76 L15.2 78.8 L18 80 L15.2 81.2 L14 84 L12.8 81.2 L10 80 L12.8 78.8 Z" fill="#fff8dc" style="animation-delay:0s"/><path class="ph-twinkle" d="M30 60 L31.2 62.8 L34 64 L31.2 65.2 L30 68 L28.8 65.2 L26 64 L28.8 62.8 Z" fill="#fff8dc" style="animation-delay:0.5s"/><path class="ph-twinkle" d="M8 108 L9.2 110.8 L12 112 L9.2 113.2 L8 116 L6.8 113.2 L4 112 L6.8 110.8 Z" fill="#fff8dc" style="animation-delay:1.0s"/><path class="ph-twinkle" d="M146 76 L147.2 78.8 L150 80 L147.2 81.2 L146 84 L144.8 81.2 L142 80 L144.8 78.8 Z" fill="#fff8dc" style="animation-delay:0.25s"/><path class="ph-twinkle" d="M130 60 L131.2 62.8 L134 64 L131.2 65.2 L130 68 L128.8 65.2 L126 64 L128.8 62.8 Z" fill="#fff8dc" style="animation-delay:0.75s"/><path class="ph-twinkle" d="M152 108 L153.2 110.8 L156 112 L153.2 113.2 L152 116 L150.8 113.2 L148 112 L150.8 110.8 Z" fill="#fff8dc" style="animation-delay:1.25s"/><path class="ph-twinkle" d="M22 92 L23.2 94.8 L26 96 L23.2 97.2 L22 100 L20.8 97.2 L18 96 L20.8 94.8 Z" fill="#fff8dc" style="animation-delay:1.5s"/><path class="ph-twinkle" d="M138 92 L139.2 94.8 L142 96 L139.2 97.2 L138 100 L136.8 97.2 L134 96 L136.8 94.8 Z" fill="#fff8dc" style="animation-delay:0.9s"/>
               </g>
               <ellipse class="fire-spark" cx="22" cy="96" rx="2.4" ry="3.6" fill="#fde047" style="animation-delay:0s" />
               <ellipse class="fire-spark" cx="34" cy="120" rx="2" ry="3" fill="#fb923c" style="animation-delay:0.45s" />
@@ -3510,7 +3528,7 @@
       <div class="lolli-pill" title="Новорічна валюта">🍭 <span id="lollipopVal">0</span></div>
       <div class="event-title">❄ Новорічний івент ❄</div>
       <div class="event-mini-box"><canvas id="eventMiniCanvas"></canvas></div>
-      <div class="event-diff">Складність: <span class="event-diff-val">Івент · 350 км/год</span> · спад шкали -200% / -220%</div>
+      <div class="event-diff">Складність: <span class="event-diff-val">Івент · 350 км/год</span> · спад шкали -180% / -200%</div>
       <div class="event-timer" id="eventTimer"></div>
       <div class="event-sub">Зачепись за санки Санти й своруй подарунки з мішка: клікай мишкою по мішку 25 разів — випаде подарунок. Але коли над Сантою з'являється «!», він озирається. Не клікай по мішку, поки він дивиться! Максимум 5 подарунків за поїздку.</div>
       <button class="xmas-shop-btn" id="xmasShopBtn" type="button">🎄 Новорічний магазин</button>
@@ -3908,6 +3926,8 @@
     const BASE_INVENTORY_SLOTS = 6;
     const BASE_EQUIPMENT_SLOTS = 4;
     const BACKPACK_BONUS_SLOTS = 6;
+    const BACKPACK_UPGRADE_SLOTS = 6;
+    const BACKPACK_UPGRADE_PRICE = 200;
     const BAG_BONUS_SLOTS = 4;
     const CAMERA_ITEMS = ["gopro", "gopro_clean", "gopro_pro"];
     const GLOVE_ITEMS = ["gloves", "gloves_grip", "gloves_xmas"];
@@ -3984,6 +4004,7 @@
         tracksuit: false,
         snow_goggles: false,
         backpack: false,
+        backpack_x: false,
         bag: false
       },
       equipped: {
@@ -4009,7 +4030,7 @@
     };
 
     function getMaxInventorySlots() {
-      return BASE_INVENTORY_SLOTS + (state.owned.backpack ? BACKPACK_BONUS_SLOTS : 0);
+      return BASE_INVENTORY_SLOTS + (state.owned.backpack ? BACKPACK_BONUS_SLOTS : 0) + (state.owned.backpack && state.owned.backpack_x ? BACKPACK_UPGRADE_SLOTS : 0);
     }
 
     function getMaxEquipmentSlots() {
@@ -4152,6 +4173,7 @@
         tracksuit: false,
         snow_goggles: false,
         backpack: false,
+        backpack_x: false,
         bag: false,
         ...(snap.owned || {})
       };
@@ -4275,6 +4297,7 @@
         tracksuit: false,
         snow_goggles: false,
         backpack: false,
+        backpack_x: false,
         bag: false
       };
       state.equipped = {
@@ -4665,7 +4688,7 @@
       backpack: {
         id: "backpack",
         title: "Рюкзак",
-        desc: "Додає +6 додаткових слотів в інвентар (разом 12 слотів замість 6).",
+        desc: "Додає +6 додаткових слотів в інвентар (разом 12 слотів замість 6). Можна улучшити в магазині за $200 ще на +6 (разом 18).",
         iconHtml: `
           <svg class="bag-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 15 C17 9, 31 9, 31 15" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" />
@@ -4730,7 +4753,7 @@
       gloves_xmas: {
         id: "gloves_xmas",
         title: "Новорічні рукавички",
-        desc: "Звичайна екіпіровка: +20% до Пробілу (разом 30% за натискання). Замінюють інші перчатки. Купуються в Новорічному магазині.",
+        desc: "Звичайна екіпіровка: +30% до Пробілу (разом 40% за натискання) та 10% шанс, що спад шкали буде на 20% меншим. Замінюють інші перчатки. Купуються в Новорічному магазині.",
         iconHtml: '<svg class="glove-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="18" width="24" height="21" rx="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><rect x="13" y="9" width="6" height="12" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="21" y="8" width="6" height="13" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="29" y="10" width="5.5" height="11" rx="2.8" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><rect x="10" y="34" width="28" height="8" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><path d="M24 22 V32 M19 27 H29 M20.5 23.5 L27.5 30.5 M27.5 23.5 L20.5 30.5" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/></svg>'
       },
       art_boot: {
@@ -5182,10 +5205,10 @@
       {
         id: "gloves_xmas",
         name: "Новорічні рукавички",
-        price: 75,
+        price: 85,
         cur: "lolli",
         kind: "item",
-        desc: "Звичайна екіпіровка, не артефакт: +20% до Пробілу (разом 30%). Замінюють інші перчатки."
+        desc: "Звичайна екіпіровка, не артефакт: +30% до Пробілу (разом 40%) і 10% шанс, що шкала впаде на 20% менше. Замінюють інші перчатки."
       }
     ];
 
@@ -6441,6 +6464,17 @@
       const r = state.ride;
       const ab = r.abil;
       if (ab && ab.noDrainT > 0) return;
+      if (state.equipped.glovesXmas) {
+        r.softRollT = (r.softRollT || 0) + dt;
+        while (r.softRollT >= 1) {
+          r.softRollT -= 1;
+          if (Math.random() < 0.10) r.softDrainT = 1;
+        }
+        if (r.softDrainT > 0) {
+          r.softDrainT -= dt;
+          rate *= 0.8;
+        }
+      }
       let g = r.grip - rate * dt;
       if (ab && ab.floorT > 0) g = Math.max(10, g);
       r.grip = Math.max(0, g);
@@ -6795,6 +6829,17 @@
           }
         },
         {
+          id: "backpack_x",
+          name: "Улучшений рюкзак",
+          price: BACKPACK_UPGRADE_PRICE,
+          desc: "Улучшення рюкзака: ще +6 слотів в інвентар (разом 18). Потрібен рюкзак.",
+          ownedCheck: () => state.owned.backpack_x || !state.owned.backpack,
+          buy: () => {
+            state.owned.backpack_x = true;
+            normalizeSlotArraysToCapacity();
+          }
+        },
+        {
           id: "bag",
           name: "Сумка",
           price: 180,
@@ -7020,7 +7065,7 @@
 
     function getSpaceTapGain() {
       let base = 10;
-      if (state.equipped.glovesXmas) base = 30;
+      if (state.equipped.glovesXmas) base = 40;
       else if (state.equipped.glovesGrip) base = 25;
       else if (state.equipped.gloves) base = 15;
       base += getSpaceBuffBonus();
@@ -7047,7 +7092,7 @@
 
     function getCurrentDrainRate(slipElapsed) {
       if (state.routeMode === "santa") {
-        return slipElapsed >= 30 ? 220 : 200;
+        return slipElapsed >= 30 ? 200 : 180;
       }
       if (state.routeMode === "rocket") {
         if (slipElapsed >= 45) return 300;
@@ -7631,7 +7676,7 @@
             <div class="shop-item-desc">${entry.desc}</div>
           </div>
           <button class="shop-buy-btn" type="button" ${alreadyOwned || !canAfford ? "disabled" : ""}>
-            ${alreadyOwned ? "Куплено" : "Купити · $" + shopPrice}
+            ${alreadyOwned ? (entry.id === "backpack_x" && !state.owned.backpack ? "Спочатку рюкзак" : "Куплено") : "Купити · $" + shopPrice}
           </button>
         `;
         const btn = row.querySelector("button");
@@ -7639,6 +7684,12 @@
           if (state.money < shopPrice || alreadyOwned) return;
           state.money -= shopPrice;
           entry.buy();
+          if (entry.id === "backpack" && !state.owned.backpack_x && state.money >= BACKPACK_UPGRADE_PRICE
+              && confirm("Улучшити рюкзак одразу за $" + BACKPACK_UPGRADE_PRICE + "? Дасть ще +6 слотів в інвентар.")) {
+            state.money -= BACKPACK_UPGRADE_PRICE;
+            state.owned.backpack_x = true;
+            normalizeSlotArraysToCapacity();
+          }
           checkShopAchievement();
           saveRegisteredProgress();
           khryakSpeech.textContent = ENERGY_ITEMS.includes(entry.id)
